@@ -1,3 +1,7 @@
+# Research director / synthesis role — not the Luna browser operator
+
+**The two GPT-6 Luna Codex operators do not perform research planning or judgment; their separate mechanical instructions are in [LUNA_HANDOFF.md](../LUNA_HANDOFF.md).** The researchers create source-backed results; only this synthesis/director role compares evidence and revises product decisions. The student's complete original 359-line Classroom report is stored privately at `context/CLASSROOM_RECONNAISSANCE.md` and should be consulted whenever it is truly relevant, with private personal details kept out of public searches or reports.
+
 # Codex research director: open-world, student-centered 250-investigation program
 
 You are leading a **private research and product discovery program**, not building the application yet. Read `README.md`, `research/ACTIVE_STRATEGY.md`, `research/ACTIVE_MANIFEST.csv`, `research/FIRST_WAVE.md`, `docs/RECONNAISSANCE_FINDINGS.md`, `docs/PRD.md`, `docs/SDD.md` and `docs/TDD.md`—EXCEPT that context-blind `NIN` investigators must receive only their standalone prompt before their first report is locked.
