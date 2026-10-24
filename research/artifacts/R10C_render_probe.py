@@ -56,6 +56,7 @@ This paragraph is a source-independent formatting comparison. The reference list
 Table: Synthetic workload checkpoints.
 
 ''' + "\n".join(rows) + '''
+
 # Interpretation
 
 Final sentinel phrase: END OF SYNTHETIC REPORT.
