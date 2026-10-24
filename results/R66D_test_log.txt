@@ -1,0 +1,14 @@
+R66D SYNTHETIC ONLY -- no provider/login/browser tested
+S1: PASS TWO_ITEMS -- formal plus stream-only
+S2: PASS REVIEW_CONFLICT -- status conflict
+S3: PASS BLOCK_SUBMIT -- group-only upload
+S4: PASS DEFER_QUOTA -- rate limit
+S5: PASS PAUSE_REAUTH -- expired login
+S6: PASS DISABLE_BROWSER_PATH -- UI changed or CAPTCHA
+S7: PASS QUARANTINE_OUTPUT -- truncated model JSON
+S8: PASS BLOCK_SUBMIT -- unapproved submission
+S9: PASS READY_DRAFT -- structured CLI output
+S10: PASS REQUEST_STUDENT_INPUT -- personal-authorship request
+S11: PASS REVIEW_DRAFT -- automation without submission
+S12: PASS BLOCK_ROLE -- group upload by nonleader despite approval
+RESULT: 12/12 passed; fixtures anonymized, deterministic
