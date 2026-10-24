@@ -1,5 +1,13 @@
 # Academic Agent — independent research, real Classroom evidence & provisional SDD/TDD
 
+## Run with two GPT-6 Luna copy/paste operators
+
+**Start with [LUNA_HANDOFF.md](LUNA_HANDOFF.md).** It adapts the owner's GoWhiX and GuroHQ browser research operation: lane 1 Brave, lane 2 Chrome, five fresh research chats per lane, a 10-minute wait between checks, `node tools/next.mjs <lane> 5 <running IDs>`, `node tools/get.mjs <ID>` to paste unchanged, and `node tools/check.mjs <ID>` to confirm the result exists. Routine access confirmations are checked; expanded account/school permissions are escalated to the owner. No special hourly pause is included.
+
+**Primary original source:** [Private Classroom reconnaissance](context/CLASSROOM_RECONNAISSANCE.md) — exact original student-provided 359-line Markdown report; contains private course details and must not be made public. All informed worker prompts include the [research context brief](context/RESEARCH_BRIEF.md), while 15 context-blind inventors intentionally receive only their standalone missions first. [Open question register](research/QUESTION_REGISTER.md) preserves doubts, new directions and decisions that need evidence.
+
+
+
 **PRIVATE, RESEARCH PREPARATION ONLY. No completed investigations or implemented agent are claimed.**
 
 ## Active program — 316 work units
