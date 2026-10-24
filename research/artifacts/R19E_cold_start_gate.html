@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>R19E — Cold-start gate (synthetic)</title>
+<style>
+:root{color-scheme:light;font:16px/1.52 system-ui,Segoe UI,Arial,sans-serif;background:#f4f5f4;color:#192626}*{box-sizing:border-box}
+main{max-width:900px;margin:2rem auto;padding:1.25rem}h1{font-size:1.8rem;line-height:1.2;margin:.2rem 0 0}h2{font-size:1.15rem;margin:0 0 1rem}p{margin:.3rem 0 1rem}.eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;color:#41625c}.muted{color:#52645f}.ribbon{background:#173b34;color:white;padding:1.2rem 1.5rem;border-radius:15px;margin-top:1.3rem;display:grid;gap:.2rem}.ribbon strong{font-size:1.35rem}.cols{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;margin-top:1rem}.panel{background:white;border:1px solid #d5dfd9;border-radius:15px;padding:1.2rem}.panel ul{padding-left:1.3rem}.panel li{margin:.5rem 0}.item{border-left:3px solid #9b6a2e;padding:.4rem 0 .4rem .85rem;margin-bottom:.9rem}.item strong{display:block}.meta{font-size:.82rem;color:#566661}button{border:1px solid #315b50;border-radius:9px;background:#fff;color:#173b34;padding:.6rem .8rem;font-weight:650;cursor:pointer;margin:.25rem .3rem .25rem 0}button:hover,button:focus-visible{background:#e6f2ed;outline:2px solid #2c7567}button.primary{background:#173b34;color:#fff}button.primary:hover{background:#245748}code{font-size:.85em;background:#f0f2ed;padding:.1rem .25rem;border-radius:3px}a{color:#1b6555}.fineprint{font-size:.85rem;color:#51625f;margin-top:1rem}#timeline{max-height:210px;overflow:auto}#timeline li{font-size:.88rem}@media(max-width:640px){.cols{grid-template-columns:1fr}main{padding:.6rem;margin:.8rem auto}}
+</style></head><body><main>
+<div class="eyebrow">Prototype · entirely synthetic · local-only</div><h1>Resume this project without guessing.</h1>
+<p class="muted">A project boarding pass for a new person, model, or session. It shows what the last worker knew, what has changed, and what needs human proof.</p>
+<section class="ribbon" role="status" aria-live="polite"><span>Cold-start decision</span><strong id="decision">PAUSE: source coverage incomplete</strong><span id="reason">An uninspected Stream and a group receipt need attention.</span></section>
+<div class="cols"><section class="panel"><h2>Three things before resuming</h2><div id="issues" aria-live="polite"></div><details><summary>Source trail / snapshots</summary><ul id="timeline"></ul></details></section>
+<section class="panel"><h2>What can I do?</h2><p class="muted">The actions simulate new evidence. They do not connect to any school account.</p><button id="view">Simulate reading Stream</button><button id="change">Simulate edited rubric</button><button id="rebuild">Simulate updating slides</button><button id="receipt">Simulate independently checked receipt</button><button id="reset" class="primary">Reset demonstration</button></section></div>
+<div class="fineprint">This is not a teacher-source verifier. A signed-in authentic source, its applicable audience, and LMS-side status must be checked before any actual academic action. No automatic submission exists in this prototype.</div>
+</main><script>
+'use strict';
+const start=()=>({stream:false,rubric:1,slides:1,receipt:false,history:['Checkpoint created: source rubric v1; slides depend on v1','Stream not yet inspected','Group upload not verified']});
+let state=start();
+function show(){const blocks=[];
+ if(!state.stream)blocks.push(['Stream unseen','A formal task list cannot certify no Stream-only changes.','coverage: unknown']);
+ if(state.slides!==state.rubric)blocks.push(['Slides need review','Requirements changed after this artifact was prepared.','artifact: invalidated']);
+ if(!state.receipt)blocks.push(['Group upload unverified','Teammate acknowledgement is not a remote submission receipt.','submission: unconfirmed']);
+ const decision=document.getElementById('decision');const reason=document.getElementById('reason');
+ decision.textContent=blocks.length?'PAUSE: '+blocks.length+' unresolved check'+(blocks.length===1?'':'s'):'READY TO REVIEW: no simulated blockers';
+ reason.textContent=blocks.length?'Resume research and drafts; do not auto-submit.':'Synthetic checks complete. Human approval and authentic source verification still required.';
+ document.getElementById('issues').replaceChildren(...blocks.map(x=>{const div=document.createElement('div');div.className='item';const strong=document.createElement('strong');strong.textContent=x[0];const msg=document.createElement('div');msg.textContent=x[1];const meta=document.createElement('div');meta.className='meta';meta.textContent=x[2];div.append(strong,msg,meta);return div;}));
+ document.getElementById('timeline').replaceChildren(...state.history.map(s=>{const li=document.createElement('li');li.textContent=s;return li;}));
+}
+function act(name,fn){document.getElementById(name).addEventListener('click',()=>{fn();show();});}
+act('view',()=>{state.stream=true;state.history.push('Stream simulated: full bounded read (not a real scan)');});
+act('change',()=>{state.rubric++;state.history.push('Rubric revision '+state.rubric+': existing slides now suspect');});
+act('rebuild',()=>{state.slides=state.rubric;state.history.push('Slides manually reviewed against rubric v'+state.rubric);});
+act('receipt',()=>{state.receipt=true;state.history.push('Simulated proof read-back of one group upload');});
+act('reset',()=>{state=start();});
+show();
+</script></body></html>
