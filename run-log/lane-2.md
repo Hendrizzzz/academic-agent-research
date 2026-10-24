@@ -1,15 +1,17 @@
 # Lane 2
 
-Updated: 2026-10-25 07:15:58 Asia/Manila
+Updated: 2026-10-25 07:30:43 Asia/Manila
 
-Progress: 0/160 DONE; 0 INVALID; 5 running; 115 ready.
-Next ready IDs: R42B R19C NPR01 R24A NWB01.
+Progress: 5/160 DONE; 0 INVALID; 5 running; 110 ready.
+Verified complete and closed: R41B, R56A, R59D, R63C, R19A.
+Next ready IDs: R43B R19D NPR02 R24C NWB02.
 
 Running research conversations:
-- R41B — tab 1986544450 — https://chatgpt.com/c/6add3afa-61c4-83ec-ba81-4c768122d1ff — Research student pain points
-- R56A — tab 1986544451 — https://chatgpt.com/c/6add3b9c-bd38-83ec-8280-a73e8415302d — Web research agents
-- R59D — tab 1986544452 — https://chatgpt.com/c/6add3bbc-5680-83ec-a10d-cadb0e6fd3e2 — Web research scraper methods
-- R63C — tab 1986544453 — https://chatgpt.com/c/6add3be3-20b4-83ec-bf9d-2deea01d60ae — Compare Academic Assistants
-- R19A — tab 1986544454 — https://chatgpt.com/c/6add3be9-7810-83ec-95b3-48c78e8050e2 — Research project handoffs
+- R42B — tab 1986544460 — https://chatgpt.com/c/6add3f59-c508-83ec-94e3-00095d26504f
+- R19C — tab 1986544461 — https://chatgpt.com/c/6add3f62-40e8-83ec-853a-354a06fed07d
+- NPR01 — tab 1986544462 — https://chatgpt.com/c/6add3f6a-07ec-83ec-942a-ba9480a99989
+- R24A — tab 1986544463 — https://chatgpt.com/c/6add3f71-f074-83ec-9ce6-04b272b43f6c
+- NWB01 — tab 1986544464 — https://chatgpt.com/c/6add3f79-785c-83ec-92b2-b1204174a439
 
-Permission prompts: none at 07:14 Asia/Manila; next permission check due at 07:20:58.
+Permission prompts: none at 07:19:53, 07:24:53, or 07:30:20 Asia/Manila; next check due at 07:35:20.
+Failure and blocked IDs: none.
