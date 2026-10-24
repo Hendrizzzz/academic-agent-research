@@ -1,0 +1,70 @@
+{
+  "date": "2026-10-25",
+  "fixture": "Synthetic only; no student sources or remote API calls",
+  "versions": {
+    "libreoffice": "LibreOffice 25.2.3.2 520(Build:2)",
+    "python-docx": "1.2.0",
+    "weasyprint": "68.0"
+  },
+  "document": {
+    "docx_bytes": 38765,
+    "has_footnotes_creation_method": false,
+    "has_alt_text_in_source": false
+  },
+  "commands": {
+    "default": {
+      "returncode": 0,
+      "stdout": "convert /mnt/data/r10a_probe/synthetic.docx as a Writer document -> /mnt/data/r10a_probe/lo-default/synthetic.pdf using filter : writer_pdf_Export",
+      "stderr": ""
+    },
+    "tagged": {
+      "returncode": 0,
+      "stdout": "convert /mnt/data/r10a_probe/synthetic.docx as a Writer document -> /mnt/data/r10a_probe/lo-tagged/synthetic.pdf using filter : writer_pdf_Export:{\"UseTaggedPDF\":{\"type\":\"boolean\",\"value\":\"true\"},\"ExportBookmarks\":{\"type\":\"boolean\",\"value\":\"true\"}}",
+      "stderr": ""
+    }
+  },
+  "exports": {
+    "lo-default": {
+      "bytes": 70217,
+      "pages": 5,
+      "struct_tree_present": true,
+      "page_text_contains": {
+        "Synthetic Research Report": true,
+        "Table 1": true,
+        "References": true,
+        "Item 24": true
+      },
+      "bookmarks_count": 3,
+      "link_annotations": 0,
+      "pdf_title": "Synthetic R10A test"
+    },
+    "lo-tagged": {
+      "bytes": 70195,
+      "pages": 5,
+      "struct_tree_present": true,
+      "page_text_contains": {
+        "Synthetic Research Report": true,
+        "Table 1": true,
+        "References": true,
+        "Item 24": true
+      },
+      "bookmarks_count": 3,
+      "link_annotations": 0,
+      "pdf_title": "Synthetic R10A test"
+    },
+    "weasy-ua": {
+      "bytes": 15824,
+      "pages": 2,
+      "struct_tree_present": true,
+      "page_text_contains": {
+        "Synthetic Research Report": true,
+        "Results": true,
+        "References": true,
+        "Item 24": true
+      },
+      "bookmarks_count": 3,
+      "link_annotations": 1,
+      "pdf_title": "Synthetic R10A test"
+    }
+  }
+}
