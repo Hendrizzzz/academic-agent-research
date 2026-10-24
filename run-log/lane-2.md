@@ -1,17 +1,17 @@
 # Lane 2
 
-Updated: 2026-10-25 07:37:38 Asia/Manila
+Updated: 2026-10-25 07:46:51 Asia/Manila
 
-Progress: 5/160 DONE; 0 INVALID; 4 running; 1 permission-blocked; 110 ready.
-Verified complete and closed: R41B, R56A, R59D, R63C, R19A.
-Next ready IDs: R43B R19D NPR02 R24C NWB02.
+Progress: 10/160 DONE; 0 INVALID; 5 running; 106 ready.
+Verified complete and closed: R41B, R56A, R59D, R63C, R19A, R42B, R19C, NPR01, R24A, NWB01.
+Next ready IDs: NXP01 NPR03 R24D NWB02.
 
 Running research conversations:
-- R42B — tab 1986544460 — https://chatgpt.com/c/6add3f59-c508-83ec-94e3-00095d26504f
-- R19C — tab 1986544461 — https://chatgpt.com/c/6add3f62-40e8-83ec-853a-354a06fed07d
-- NPR01 — tab 1986544462 — https://chatgpt.com/c/6add3f6a-07ec-83ec-942a-ba9480a99989
-- R24A — tab 1986544463 — https://chatgpt.com/c/6add3f71-f074-83ec-9ce6-04b272b43f6c
-- NWB01 — tab 1986544464 — https://chatgpt.com/c/6add3f79-785c-83ec-92b2-b1204174a439 — paused on broad Chrome access prompt; keep occupied to avoid duplicate scheduling.
+- R43B — tab 1986544469 — https://chatgpt.com/c/6add42bf-f3dc-83ec-9e73-5d85f5816d3b
+- R19D — tab 1986544470 — https://chatgpt.com/c/6add4307-1684-83ec-8542-5ee3e6e56ff1
+- NPR02 — tab 1986544471 — https://chatgpt.com/c/6add4312-cc08-83ec-a7a2-898166c230f4
+- R24C — tab 1986544472 — https://chatgpt.com/c/6add431e-13b4-83ec-a5f1-5f57f094a5ed
+- R19E — tab 1986544474 — https://chatgpt.com/c/6add4359-6540-83ec-af35-96ace363b105
 
-Permission prompts: none at 07:19:53, 07:24:53, or 07:30:20 Asia/Manila. At 07:35:20, NWB01 displayed: "Allow ChatGPT to use your Chrome? ChatGPT can read your open tabs and take actions in them to help complete your tasks." Paused for owner decision because this grants broad open-tab access. Next permission check due at 07:40:20.
-Failure and blocked IDs: NWB01 is permission-blocked; no retry until resolved.
+Permission prompts: none at 07:45:50 Asia/Manila. At 07:35:20, NWB01 displayed: "Allow ChatGPT to use your Chrome? ChatGPT can read your open tabs and take actions in them to help complete your tasks." The owner explicitly authorized this tab-wide access; it was granted for NWB01, which later completed and was verified DONE. Next permission check due at 07:50:50.
+Failure and blocked IDs: none.
