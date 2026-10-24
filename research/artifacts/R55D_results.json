@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-25",
+  "mode": "offline synthetic automation—not human usability testing",
+  "browser": "system Chromium headless via Playwright",
+  "results": [
+    {
+      "check": "48 formal, 14 missing, four assigned, six nonempty course groups plus two empty",
+      "pass": true,
+      "detail": "Counter({'Done': 30, 'Missing': 14, 'Assigned': 4}); six with formal cards, plus two empty courses"
+    },
+    {
+      "check": "Agenda excludes Stream-only requirement",
+      "pass": true,
+      "detail": "Convention contrast; no claim about real student comprehension"
+    },
+    {
+      "check": "B exposes hidden work, conflict, group receipt, PDF milestone and blocked attachment",
+      "pass": true,
+      "detail": "five source-type rows in initial viewport/scroll content"
+    },
+    {
+      "check": "B refuses all-clear with incomplete receipt",
+      "pass": true,
+      "detail": "1 stale Stream, 2 blocked PDF, 1 state conflict"
+    },
+    {
+      "check": "Evidence expands with state and remains keyboard semantic",
+      "pass": true,
+      "detail": "student control; no submission function"
+    },
+    {
+      "check": "360px mobile viewport no horizontal overflow",
+      "pass": true,
+      "detail": "width=360"
+    },
+    {
+      "check": "Mobile switch buttons are keyboard-focusable",
+      "pass": true,
+      "detail": "native buttons and pressed labels"
+    }
+  ]
+}
