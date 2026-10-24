@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R46E · Evidence Tape</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1220;--panel:#18263a;--line:#34465b;--text:#eaf1fa;--mute:#b7c8d9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#273c54,var(--bg) 66%);color:var(--text);font:15px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:0 auto;padding:34px 22px 65px}h1{font-size:clamp(32px,5vw,57px);line-height:1.08;letter-spacing:-.045em;margin:12px 0}h2{font-size:23px;margin:4px 0 7px}h3{font-size:17px;margin:0}p{color:var(--mute)}.label{color:#acdaff;font-size:12px;letter-spacing:.19em;font-weight:800;text-transform:uppercase}.lede{font-size:18px;max-width:640px;margin:12px 0 22px}.warnbar{border-left:4px solid #ffd09c;background:#243349;border-radius:5px;padding:14px 18px;margin:20px 0 24px}button{background:#283d55;color:var(--text);border:1px solid #60738b;border-radius:8px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}button:hover,button:focus-visible{outline:2px solid #c2e2ff}button[aria-pressed=true]{background:#b2dfff;color:#071524}.controls{display:flex;flex-wrap:wrap;gap:10px}.cols{display:grid;grid-template-columns:1.7fr .8fr;gap:20px;margin-top:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:23px}.event{border:1px solid var(--line);border-left:4px solid #acd5ff;background:#1a2b40;border-radius:8px;padding:15px 17px;margin-top:12px}.event.danger{border-left-color:#ffb2b2}.event.warn{border-left-color:#ffca93}.event.safe{border-left-color:#acf2d0}.event p{margin:7px 0}.meta,.proof{font-size:12px;color:#b8d9f0}.proof{border-top:1px solid #385068;padding-top:9px;margin-top:11px}.big{font-size:43px;font-weight:850;color:#b2dfff}.aside{font-size:14px}.aside li{margin:8px 0}.foot{margin-top:18px;color:var(--mute);font-size:12px}#comparison{color:#ffc892}@media(max-width:720px){.cols{grid-template-columns:1fr}main{padding:23px 15px}}
+</style>
+<main><div class="label">R46E / OFFLINE EXPERIMENT</div><h1>The Evidence Tape</h1><p class="lede">Not a full to-do list: changes, contradictions, and missing evidence worth your attention.</p>
+<div class="warnbar"><strong>Synthetic de-identified demonstration.</strong> Uses fabricated examples of 48 formal items and cross-source anomalies, not live school data. No AI, authentication, browser scraping, storage, or submission is implemented.</div>
+<div class="controls" role="group" aria-label="Prototype views"><button id="mode-initial" aria-pressed="false">Initial scan</button><button id="mode-delta" aria-pressed="true">After rescan</button><button id="mode-inbox" aria-pressed="false">Ordinary to-do comparison</button></div>
+<div class="cols"><section class="panel" aria-live="polite"><div class="label">Evidence review</div><h2 id="heading">New and changed evidence</h2><p id="note">Changed since the previous snapshot.</p><div id="items"></div></section>
+<aside class="panel aside"><div class="label">Coverage report</div><div class="big">48</div><p>synthetic formal assignment records</p><div class="big">1</div><p>unreadable attachment. All clear cannot be certified.</p><h3>Who decides?</h3><ul><li>Student confirms personal experience and group ownership</li><li>Conflicting statuses remain unresolved</li><li>Undated tasks remain undated</li></ul><div id="comparison" hidden><strong id="count">0</strong> basic-inbox items, but no representation of the hidden Stream/PDF requirements.</div><div class="foot">This tests a navigation metaphor, not LMS integration or automatic task interpretation.</div></aside></div></main>
+<script>
+// BEGIN CORE: pure, independently testable logic.
+function source(id,taskKey,channel,title,fields={}){return {id,taskKey,channel,title,...fields};}
+
+function fixtures(){
+ const common=Array.from({length:44},(_,i)=>source("f-"+(i+1),"generic-"+(i+1),"formal","Practice item "+(i+1),{due:"2026-11-12",status:"assigned",kind:"task"}));
+ const formal=[
+ source("f-exam","prelim-exam","formal","Prelim exam",{due:"2026-10-18",status:"graded",kind:"task"}),
+ source("f-quiz","prelim-quiz","formal","External form quiz",{due:null,status:"assigned",kind:"task"}),
+ source("f-journal","journal","formal","Personal handwritten reflection",{due:"2026-10-30",status:"assigned",kind:"task",aiPolicy:"human_only"}),
+ source("f-group","group-report","formal","Shared group report",{due:"2026-10-28",status:"assigned",kind:"task",groupUploader:"unknown"})];
+ const before=[...common,...formal,source("todo-exam","prelim-exam","todo","Prelim exam in To-do",{status:"not_submitted"}),source("blocked-file","unavailable-source","access","Course attachment",{access:"denied"})];
+ const after=before.map(x=>x.id==="f-group"?{...x,due:"2026-10-29"}:x).concat([
+ source("stream-essay","stream-essay","announcement","One-page essay",{kind:"action",due:"2026-10-30",status:"unverified"}),
+ source("stream-chatter","routine-post","announcement","Classroom reminder",{kind:"information"}),
+ source("pdf-final","project-stage","pdf_milestone","Project research checkpoint",{kind:"action",due:"2026-11-04",status:"unverified"})]);
+ return {before,after};
+}
+
+function delta(before,after){const previous=new Map(before.map(x=>[x.id,JSON.stringify(x)]));return after.filter(x=>!previous.has(x.id)||previous.get(x.id)!==JSON.stringify(x)).map(x=>({...x,change:previous.has(x.id)?"revised":"new"}));}
+
+function alerts(snapshot,changed){
+ const formalKeys=new Set(snapshot.filter(x=>x.channel==="formal").map(x=>x.taskKey));
+ const byTask=new Map();
+ for(const x of snapshot){const a=byTask.get(x.taskKey)||[];a.push(x);byTask.set(x.taskKey,a);}
+ const out=[];const add=(key,level,title,reason,evidence,priority)=>out.push({key,level,title,reason,evidence,priority});
+ for(const x of changed){
+  if(x.channel==="announcement"&&x.kind==="action"&&!formalKeys.has(x.taskKey))add(x.id,"danger","Stream-only requirement: "+x.title,"No matching formal assignment record. Check original announcement and due date.",[x],1);
+  if(x.channel==="pdf_milestone"&&x.kind==="action"&&!formalKeys.has(x.taskKey))add(x.id,"warn","PDF-only milestone: "+x.title,"Checkpoint appears in a document, not in formal coursework.",[x],2);
+  if(x.channel==="formal"&&x.change==="revised"&&x.due)add("changed-"+x.id,"warn","Changed due date: "+x.title,"Due date revised to "+x.due+"; verify at its source.",[x],2);
+ }
+ for(const [key,records] of byTask){const statuses=[...new Set(records.filter(x=>x.status).map(x=>x.status))];if(statuses.length>1)add("status-"+key,"danger","Conflicting status: "+records[0].title,"Do not infer submission state from one UI surface.",records.filter(x=>x.status),1);}
+ for(const x of snapshot){
+  if(x.channel==="formal"&&x.due===null)add("undated-"+x.id,"warn","Unknown deadline: "+x.title,"No due date supplied; do not fabricate one.",[x],3);
+  if(x.aiPolicy==="human_only")add("human-"+x.id,"safe","Human-only work: "+x.title,"Do not generate prohibited personal testimony or reflections.",[x],3);
+  if(x.groupUploader==="unknown")add("group-"+x.id,"warn","Group ownership unresolved: "+x.title,"Confirm who uploads before claiming completion.",[x],3);
+  if(x.channel==="access"&&x.access==="denied")add("access-"+x.id,"danger","Coverage gap: attachment not readable","This source could not be checked; an all-clear verdict is unjustified.",[x],1);
+ }
+ return out.sort((a,b)=>a.priority-b.priority||a.key.localeCompare(b.key));
+}
+
+function ordinaryInbox(snapshot){return snapshot.filter(x=>x.channel==="formal"&&x.status!=="graded"&&x.status!=="submitted");}
+
+function audit(){const {before,after}=fixtures();return {formalCount:after.filter(x=>x.channel==="formal").length,changes:delta(before,after),alerts:alerts(after,delta(before,after)),initialAlerts:alerts(before,before),inbox:ordinaryInbox(after)};}
+globalThis.R46E={source,fixtures,delta,alerts,ordinaryInbox,audit};
+// END CORE
+function esc(x){return String(x??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+
+function render(){
+ const mode=window.r46eMode||"delta",initial=mode==="initial",inbox=mode==="inbox";
+ const {before,after}=R46E.fixtures();
+ const found=R46E.alerts(initial?before:after,initial?before:R46E.delta(before,after));
+ const relevant=inbox?found.filter(x=>x.key.startsWith("undated-")||x.key.startsWith("group-")||x.key.startsWith("human-")):found;
+ document.getElementById("heading").textContent=initial?"Initial scan: unresolved facts":inbox?"Assignment-only list (counterfactual)":"New and changed evidence";
+ document.getElementById("note").textContent=initial?"Initial information must not be misrepresented as new.":inbox?"Formal assignments alone miss Stream-only tasks and PDF-only milestones.":"Changed since the previous snapshot; unresolved facts stay visible.";
+ document.getElementById("items").innerHTML=relevant.map(x=>'<article class="event '+esc(x.level)+'"><div class="meta">'+esc(x.level.toUpperCase())+' · '+esc(x.key)+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.reason)+'</p><div class="proof">Evidence: '+x.evidence.map(y=>esc(y.channel+" / "+y.id)).join("; ")+'</div></article>').join("")||'<p>No changes in sample; coverage still matters.</p>';
+ document.getElementById("count").textContent=String(R46E.ordinaryInbox(after).length);
+ document.getElementById("comparison").hidden=!inbox;
+ for(const name of ["initial","delta","inbox"])document.getElementById("mode-"+name).setAttribute("aria-pressed",String(mode===name));
+}
+window.r46eMode="delta";
+for(const name of ["initial","delta","inbox"])document.getElementById("mode-"+name).addEventListener("click",()=>{window.r46eMode=name;render()});
+render();
+</script></html>
