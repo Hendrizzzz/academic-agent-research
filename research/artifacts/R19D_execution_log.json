@@ -1,0 +1,157 @@
+{
+  "test_suite": "R19D synthetic SQLite handoff/crash probe",
+  "date": "2026-10-25",
+  "python": "3.13.5",
+  "sqlite": "3.46.1",
+  "count": 23,
+  "passed": 23,
+  "failed": 0,
+  "script_sha256": "979ad7694e63afbdcd4c7de8ef7a6fb4ce8f189d13b87030c1740d2aa115082e",
+  "tests": [
+    {
+      "name": "new-session replay valid essay",
+      "pass": true,
+      "observed": "valid",
+      "expected": "valid"
+    },
+    {
+      "name": "multi-stage dependency valid",
+      "pass": true,
+      "observed": "valid",
+      "expected": "valid"
+    },
+    {
+      "name": "inaccessible Drive attachment blocks appendix",
+      "pass": true,
+      "observed": "source_unverified:drive_attachment",
+      "expected": "source_unverified:drive_attachment"
+    },
+    {
+      "name": "teammate intent is not a submission receipt",
+      "pass": true,
+      "observed": "not_proven_submitted",
+      "expected": "not_proven_submitted"
+    },
+    {
+      "name": "prepared-but-unapproved essay not submitted",
+      "pass": true,
+      "observed": "not_proven_submitted",
+      "expected": "not_proven_submitted"
+    },
+    {
+      "name": "worker actually terminated before commit",
+      "pass": true,
+      "observed": 79,
+      "expected": 79
+    },
+    {
+      "name": "uncommitted crash rolled back",
+      "pass": true,
+      "observed": 12,
+      "expected": 12
+    },
+    {
+      "name": "worker actually terminated after commit",
+      "pass": true,
+      "observed": 79,
+      "expected": 79
+    },
+    {
+      "name": "committed crash state retained",
+      "pass": true,
+      "observed": 13,
+      "expected": 13
+    },
+    {
+      "name": "deduplicated event replay",
+      "pass": true,
+      "observed": 13,
+      "expected": 13
+    },
+    {
+      "name": "changed PDF invalidates proposal",
+      "pass": true,
+      "observed": "stale_evidence:project_pdf",
+      "expected": "stale_evidence:project_pdf"
+    },
+    {
+      "name": "transitive invalidation reaches final",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "unrelated essay remains valid",
+      "pass": true,
+      "observed": "valid",
+      "expected": "valid"
+    },
+    {
+      "name": "negative control falsely shows final complete",
+      "pass": true,
+      "observed": "complete",
+      "expected": "complete"
+    },
+    {
+      "name": "evidence-aware final contradicts naive status",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "original artifact matches manifest",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "silent artifact alteration detected",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "portable capsule yields equivalent readiness",
+      "pass": true,
+      "observed": "blocked_dependency:approval:blocked_dependency:proposal:stale_evidence:project_pdf",
+      "expected": "blocked_dependency:approval:blocked_dependency:proposal:stale_evidence:project_pdf"
+    },
+    {
+      "name": "portable capsule retains receipt uncertainty",
+      "pass": true,
+      "observed": "not_proven_submitted",
+      "expected": "not_proven_submitted"
+    },
+    {
+      "name": "fresh interpreter recovers milestone status",
+      "pass": true,
+      "observed": "blocked_dependency:approval:blocked_dependency:proposal:stale_evidence:project_pdf",
+      "expected": "blocked_dependency:approval:blocked_dependency:proposal:stale_evidence:project_pdf"
+    },
+    {
+      "name": "fresh interpreter preserves pending group receipt",
+      "pass": true,
+      "observed": "not_proven_submitted",
+      "expected": "not_proven_submitted"
+    },
+    {
+      "name": "all synthetic example IDs are anonymous",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "name": "database corruption surfaced as error",
+      "pass": true,
+      "observed": true,
+      "expected": true
+    }
+  ],
+  "limitations": [
+    "No live LMS account, provider, model, or genuine student session tested",
+    "This oracle models rechecks, not natural-language requirement inference",
+    "Crash subprocess uses os._exit, not power-loss or filesystem-failure injection",
+    "Internal idempotency is not exactly-once external action delivery",
+    "Capsule read in fresh Python interpreter, not tested with distinct AI agents"
+  ]
+}
