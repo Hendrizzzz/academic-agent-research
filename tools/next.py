@@ -7,7 +7,7 @@ def done(id):
  p=ROOT/'results'/f'{id}.md'
  if not p.is_file():return False
  s=p.read_text(encoding='utf-8')
- return s.startswith('---\\n') and '\\nstatus: done\\n' in s and len(s.splitlines())>=24 and 'Not started.' not in s
+ return s.startswith('---') and 'status: done' in s.splitlines() and len(s.splitlines())>=24 and 'Not started.' not in s
 def ready(kind=None):
  for r in manifest():
   if kind and kind!=r['kind']:continue
