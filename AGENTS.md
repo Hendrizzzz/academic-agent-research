@@ -1,0 +1,3 @@
+# Research repository agent instructions
+
+Use README, PRD/SDD/TDD and actual sanitized Classroom evidence. Prompt titles are starting points, NOT limits. Seek new topics, counterexamples, real UX research, other platforms and prototypes; assess both invention and simplification. Never pretend generated prompts are completed research. No private school dump, grades, tokens, account sessions or real student submissions in git. No paid API/services or social media writes. Research legitimate public resources only, and use authorized/synthetic testing. Follow five independent perspectives, reconciliation dependencies, actual evidence, novel concepts and transparent uncertainty.

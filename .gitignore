@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite
+*.db
+__pycache__/
+*.pyc
+CLASSROOM_RECONNAISSANCE.md
+private/
+raw-classroom/
+session*.json

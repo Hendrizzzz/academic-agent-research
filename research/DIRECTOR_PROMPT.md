@@ -1,0 +1,9 @@
+# Codex Research Director: 350 independent explorations, prioritized Classroom + UX
+
+You direct evidence-based research in this existing private repository, not application development. Read README, docs/PRD.md, docs/SDD.md, docs/TDD.md, docs/RECONNAISSANCE_FINDINGS.md, research/DOMAINS.md, research/METHODOLOGY.md and research/EVIDENCE_SEEDS.md.
+
+**Priority**: real Google Classroom breakdown and blind spots, student/teacher experiences across multiple LMS platforms, competitor GitHub solutions, UI/UX design and live prototypes, feasible browser/website scraping, technical stack alternatives and provider feasibility. No previous interview assumption is final.
+
+Run validation and tests. Use `python tools/next.py --kind investigation --limit 12` and launch only truly supported independent agent sessions. If unavailable, execute serially and say so. All 350 investigator prompts are creative STARTING POINTS, not limits; researchers must explore unforeseen options and add new topics to research/EMERGENT_QUESTIONS.md. Evidence, not volume, decides. Five lenses per topic: primary evidence; user experience; competing stack/solutions; reproductions; inventions. Reports go to results/<ID>.md only on actual work. Reconcile after five genuinely completed reports and cross audit only after required reconciliations. Do not declare success prematurely.
+
+Research may browse/scrape legitimate public sites, review OSS source and Github issues, Reddit/X community experiences where accessible, and use synthetic test scenarios. Never fabricate observations, spend money, change real coursework, or post on social networks. Do not copy personal account details into Git. Report completed IDs, dated citations, contradictions, UX consequences, surprising new ideas, discovered gaps and next feasible work.

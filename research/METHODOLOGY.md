@@ -1,0 +1,9 @@
+# Research method: discover, challenge, invent, test
+
+**All 350 investigations, 70 reconciliations and 24 cross-topic audits start UNSTARTED.** Never pretend a prompt represents completed research.
+
+Five independent lenses: A primary/code evidence, B student/teacher experience, C competing solution and stack tournament, D reproducible experiments and negative cases, E original inventions and paradigm challenges. Investigators should not read each other's work before locking reports. Reconciliations run only after the five verified reports; cross audits run after domain reconciliations. **Prompts define starting questions but explicitly do not limit topics.** Follow emergent evidence from GitHub, Reddit, X when genuinely accessible, school-user pain points, UI and UX studies, other LMS platforms, public-web extraction and unusual technologies.
+
+For web scraping, favor open, legitimately accessible public material, official APIs, published robots/site policies, fair rate limits and reproducible methods. Don't bypass logins/CAPTCHAs or scrape private accounts without fresh authorization. Don't pay for services, impersonate student work, write to social media or modify school submissions. Keep the private full Classroom reconnaissance OUT of Git. Cite URLs, dates, experiments, contradictory experiences, unexpected discoveries and confidence. Document infeasibility honestly, and design alternative paths.
+
+Researcher output lives in results/<ID>.md. New uncovered question goes to research/EMERGENT_QUESTIONS.md. User will review decisions after comparative evidence; no initial tech stack or UI is locked. Early waves MUST include sanitized actual Classroom analysis, real student and teacher experiences, open-source competition, UI/UX prototyping and source-connector feasibility.
