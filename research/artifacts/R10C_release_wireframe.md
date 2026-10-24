@@ -5,7 +5,7 @@ No new editor, academic text generator, or LMS submission capability is implied.
 
 ## Flow: format-first handoff
 
-\`\`\`text
+```text
 Task: [de-identified one-page essay]       Requirements scanned: 2/3 sources
                                             PDF attachment: NOT ACCESSIBLE
 Teacher accepts: [DOCX] [PDF]     Editable citations? [Yes / No / Unknown]
@@ -30,7 +30,7 @@ PRE-FLIGHT (checks have exact evidence links)
 Release receipt: renderer/version · source version/hash · MIME · SHA-256
                  checked constraints · unchecked constraints · timestamp
 [Submit externally?] NOT PART OF THIS PROTOTYPE
-\`\`\`
+```
 
 **Accessibility:** every state uses text+icon, not color alone; grouped headings, keyboard sequence, focus indication, no auto-dismiss on warnings. Use visible “unchecked” rather than “failed”. Avoid "all good" if the PDF/Stream/rubric is unreadable.
 
