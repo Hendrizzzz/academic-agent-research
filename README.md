@@ -1,20 +1,25 @@
-# Academic Agent — Private independent research + provisional SDD/TDD
+# Academic Agent — independent research, real Classroom evidence & provisional SDD/TDD
 
-**Research program, not an implemented application. 0 investigations completed.** All interview decisions and UI/architecture choices are preliminary.
+**PRIVATE, RESEARCH PREPARATION ONLY. No completed investigations or implemented agent are claimed.**
 
-**Research work units:** **350 independent investigators (70 domains × five perspectives)**, **70 topic reconciliations**, **24 cross-topic audits** = **444 unstarted prompts**. These are tasks, NOT spawned or completed AI agents.
+## Active program — 316 work units
 
-Priority: the owner's **real Google Classroom breakdown**, missing/hidden/updated tasks and long-term project milestones; experiences of OTHER Google Classroom students/teachers and alternatives (Canvas, Moodle, Schoology, Blackboard, Teams); competitors on GitHub/Reddit/X; extensive innovative UI/UX; web scraping and browser feasibility; stacks, apps, orchestration, costs and zero-paid integrations.
+- **250 diverse independent investigators** covering Classroom, other students/teachers and LMS platforms, **UI/UX first**, open-source solutions, authorized web/browser/API extraction, models, stack/form factor, persistent projects, deliverables, reliability and unconstrained invention.
+- **50 evidence-gated topic syntheses** and **16 cross-system audits**.
+- **45 new distinctive missions**, including **15 blind invention prompts** that initially do not see our proposed architecture.
+- Original `manifest.csv` remains an **archive of 444 earlier research units** (350 legacy investigations), not a mandatory queue. Do not erase the older prompts; new findings may justify activating reserve topics.
 
-**Start here:** [PRD](docs/PRD.md) · [SDD](docs/SDD.md) · [TDD](docs/TDD.md) · [Sanitized Classroom findings](docs/RECONNAISSANCE_FINDINGS.md) · [Domain atlas](research/DOMAINS.md) · [Evidence seeds](research/EVIDENCE_SEEDS.md) · [Methodology](research/METHODOLOGY.md) · [Codex research director](research/DIRECTOR_PROMPT.md).
+Start: [Active strategy](research/ACTIVE_STRATEGY.md) · [Active manifest](research/ACTIVE_MANIFEST.csv) · [Diverse first wave](research/FIRST_WAVE.md) · [Research director](research/DIRECTOR_PROMPT.md) · [Domain atlas](research/DOMAINS.md).
+
+Product foundation: [PRD](docs/PRD.md) · [SDD](docs/SDD.md) · [TDD](docs/TDD.md) · [Sanitized Classroom findings](docs/RECONNAISSANCE_FINDINGS.md).
 
 ```bash
 python tools/validate.py
 python -m unittest discover -s tests -v
-python tools/next.py --kind investigation --limit 12
-python tools/start_result.py R01A
+python tools/next.py --limit 16
+python tools/start_result.py NIN01
 ```
 
-Workers should **go beyond the prompts**: discover unknown problems and new research fields, independently explore community experiences, compare competing stacks and UI designs, investigate legitimate public web scraping, test new ideas and radical simplifications. Record new research in [Emergent Questions](research/EMERGENT_QUESTIONS.md). Prior work in Sadino/RG may inspire UI but is not a design lock.
+Outputs should be **concise but complete**: strong short findings, dated evidence and source links, serious alternatives and uncertainty, separate complete tests/code/prototypes/datasets. No boilerplate padded to arbitrary word count. Prompts are starting points, not limits. Novel topics belong in `research/EMERGENT_QUESTIONS.md`.
 
-No personal records or source dump in Git; never actually submit classwork as part of research. Zero additional spending. All source findings require current dated evidence and explicit limitations. Keep full user's classroom reconnaissance local/private outside this repository.
+Deciding *what product to build* and whether it should be local background software, desktop app, browser extension, hybrid, existing software integration or no-build workaround is central research—not settled architecture. Zero additional spend; no made-up model access, sources or user observations; protect user school data. Social media read-only and no real submissions during research.

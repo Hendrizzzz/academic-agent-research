@@ -1,4 +1,4 @@
-# Research report template
+# Research evidence report
 
 ---
 id: REPLACE_WITH_TASK_ID
@@ -6,19 +6,17 @@ status: unstarted
 investigated_at: null
 ---
 
-## Central findings and competing hypotheses
+## Decision-ready finding
 Not started.
 
-## Evidence table (claim, URL, observed date, certainty, contradiction)
+## What was actually verified (dated source URLs)
+| Claim | Date | Source | Evidence type | Contradictions |
+|---|---|---|---|---|
 
-## User and teacher experiences including sampling bias
+## Alternatives and unexpected ideas
 
-## Competing codebases, tech stacks and UX directions
+## Prototype, experiment or fieldwork artifacts (link to complete material)
 
-## Reproducible experiments and negative results
+## What remains uncertain or was inaccessible
 
-## Creative inventions and paradigm challenges
-
-## Unknown unknowns and proposed new research
-
-## Simplest viable conclusion and what would disprove it
+## Most valuable next experiment / user test
