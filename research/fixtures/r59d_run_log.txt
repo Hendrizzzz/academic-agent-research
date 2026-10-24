@@ -1,0 +1,13 @@
+R59D synthetic execution
+Date: 2026-10-25 (Asia/Manila)
+Command: python3 /mnt/data/R59D_fixture.py
+Interpreter: Python 3 stdlib; offline synthetic fixture; no HTTP calls.
+The committed r59d_public_crawl.py uses the same logic and fixture as this local executed script; its docstring and filename differ.
+
+{"accessed": ["/assignments.html", "/detail.html"], "found": ["formal"], "mode": "sitemap", "recall": "1/6", "rejected": [["robots", "/blocked/secret.html"]]}
+{"accessed": ["/index.html", "/assignments.html", "/stream.html", "/detail.html", "/todo.html", "/guide.txt"], "found": ["formal", "milestone", "status_conflict", "stream"], "mode": "links", "recall": "4/6", "rejected": [["external", "https://elsewhere.example/private"]]}
+{"accessed": ["/index.html", "/feed.xml", "/comments.json", "/assignments.html", "/stream.html", "/detail.html", "/todo.html", "/guide.txt"], "found": ["comment", "feed", "formal", "milestone", "status_conflict", "stream"], "mode": "hybrid", "recall": "6/6", "rejected": [["401", "/private/task.html"], ["404", "/broken.html"], ["external", "https://elsewhere.example/private"]]}
+PASS: fixture-only discovery metrics and boundary assertions
+
+Scope: Synthetic only; known feed and JSON endpoints seeded in hybrid mode.
+No live website crawling, production parsing, browsers, OCR, real PDFs, auth, retries, quota measurement, cost measurement or scale testing.
