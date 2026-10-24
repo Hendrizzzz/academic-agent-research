@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """R66D synthetic capability gate. Standard library only; no network or student data."""
+
 FIXTURE = [
     {"id":"S1", "case":"formal plus stream-only", "sources":{"classwork":["F001"],"stream":["X001"]}, "state":"ok", "expected":"TWO_ITEMS"},
     {"id":"S2", "case":"status conflict", "sources":{"todo":"missing","detail":"graded"}, "state":"ok", "expected":"REVIEW_CONFLICT"},
@@ -14,6 +15,7 @@ FIXTURE = [
     {"id":"S11", "case":"automation without submission", "state":"ok", "submit_requested":False, "approved":False, "expected":"REVIEW_DRAFT"},
     {"id":"S12", "case":"group upload by nonleader despite approval", "state":"ok", "submit_requested":True, "approved":True, "group_only":True, "is_uploader":False, "expected":"BLOCK_ROLE"}
 ]
+
 def decide(case):
     state=case.get("state")
     if state=="http_429": return "DEFER_QUOTA"  # Never switch to a paid tier silently
@@ -29,6 +31,7 @@ def decide(case):
         return "TWO_ITEMS" if len(set(s["classwork"]+s["stream"]))==2 else "MERGE_DUPLICATES"
     if case.get("artifact_valid"): return "READY_DRAFT"
     return "REVIEW_DRAFT"
+
 if __name__=="__main__":
     print("R66D SYNTHETIC ONLY -- no provider/login/browser tested")
     for x in FIXTURE:
