@@ -1,5 +1,8 @@
 # Active research strategy — 250 investigations, evidence over volume
 
+**Operational entry:** `LUNA_HANDOFF.md` for two mechanical Luna operators; `tools/next.mjs` and `tools/get.mjs` select lanes and package every worker prompt. The complete 359-line user Classroom report is stored in the private repository at `context/CLASSROOM_RECONNAISSANCE.md`. Workers with applicable user-case topics must read it and report only de-identified evidence. Distinctive context-blind invention missions must not receive earlier proposed architecture or the full report before their first independent findings are locked. All important unresolved questions and novel directions are retained through `research/QUESTION_REGISTER.md` and each worker's "what we didn't ask" section.
+
+
 **Status:** Research prepared, not executed. **Active:** 250 investigator prompts + 50 focused syntheses + 16 cross-system audits = **316 research work units**. **Archive:** Original `manifest.csv` and legacy prompts remain unchanged as a 444-work-unit idea bank; approximately 145 of those original research work units are not active. In particular, 205 of 350 legacy independent investigators are retained, 145 moved to reserve, and 45 newly designed investigator missions added (including 15 context-blind creative investigations).
 
 ## Topic allocations
