@@ -1,0 +1,87 @@
+{
+  "all_clear": false,
+  "coverage_debt": {
+    "materials": "denied"
+  },
+  "items": [
+    {
+      "task": "External form",
+      "status": "unknown",
+      "reasons": [
+        "No verified due date; do not invent one"
+      ],
+      "next_actions": [],
+      "sources": [
+        "mock://card/f"
+      ]
+    },
+    {
+      "task": "Final build",
+      "status": "unknown",
+      "reasons": [
+        "Future milestone found inside attached guidance",
+        "Cannot proceed until actual proposal approval"
+      ],
+      "next_actions": [
+        "Confirm approval with student/team"
+      ],
+      "sources": [
+        "mock://pdf/c"
+      ]
+    },
+    {
+      "task": "Lab report",
+      "status": "graded",
+      "reasons": [
+        "Conflicting remote status views; compare sources before trusting To-do"
+      ],
+      "next_actions": [
+        "Open detailed submission record"
+      ],
+      "sources": [
+        "mock://detail/a",
+        "mock://todo/a"
+      ]
+    },
+    {
+      "task": "One-page essay",
+      "status": "unknown",
+      "reasons": [
+        "Actionable Stream instruction without a formal assignment card"
+      ],
+      "next_actions": [
+        "Confirm teacher intent and due date"
+      ],
+      "sources": [
+        "mock://stream/b"
+      ]
+    },
+    {
+      "task": "Reflective journal",
+      "status": "unknown",
+      "reasons": [
+        "Human-only policy; no automated personal writing"
+      ],
+      "next_actions": [
+        "Student creates original evidence"
+      ],
+      "sources": [
+        "mock://card/e"
+      ]
+    },
+    {
+      "task": "Team presentation",
+      "status": "turned_in",
+      "reasons": [
+        "Turned-in state does not prove this student's upload or team handoff"
+      ],
+      "next_actions": [
+        "Verify team owner / acknowledgement"
+      ],
+      "sources": [
+        "mock://card/d",
+        "mock://detail/d"
+      ]
+    }
+  ]
+}
