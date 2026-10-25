@@ -1,0 +1,25 @@
+case,left_course,left_source,left_title,left_due,left_anchor,left_refs,left_kind,right_course,right_source,right_title,right_due,right_anchor,right_refs,right_kind,gold_same_root,gold_relation
+coursework↔submission,CS412,coursework,Midterm Project,2026-11-03,cw:412:55,,task,CS412,submission,Midterm Project submission,2026-11-03,cw:412:55,,submission,true,same
+detail↔todo conflict,CSE15,detail,PRELIM EXAMINATION,2026-10-10,cw:cse15:77,,task,CSE15,todo,PRELIM EXAMINATION,2026-10-10,cw:cse15:77,,status,true,same
+formal↔group ack,ST,coursework,Prelim Paper Presentation,2026-09-30,cw:st:88,,task,ST,submission,Prelim Paper Presentation — teammate uploaded shared PDF,2026-09-30,cw:st:88,,submission,true,same
+formal↔external form,PRAC,coursework,Practicum Summary,2026-07-01,cw:prac:2,https://forms.gle/x,task,PRAC,external,Practicum Summary response,,,https://forms.gle/x,external,true,channel
+stream amendment,CS412,coursework,Midterm Project,2026-11-03,cw:412:55,,task,CS412,announcement,Midterm Project schedule update,2026-11-03,,cw:412:55,update,true,amends
+comment amendment,CSE15,coursework,Prelim Quiz,2026-10-18,cw:cse15:91,,task,CSE15,comment,Prelim Quiz moved to Oct 18,2026-10-18,,cw:cse15:91,update,true,amends
+linked rubric material,CS413,coursework,Cyberethics Case Study,2026-10-21,cw:413:11,drive:rubricA,task,CS413,material,Case Study Guidelines and Rubric,,,drive:rubricA,material,true,requirements
+stream-only wording variant,ST,announcement,One-page essay on emerging NLP trend,2026-10-30,,,task,ST,note,Emerging NLP trend essay — one page,2026-10-30,,,task,true,same
+reworded title same link,THESIS,announcement,September progress report due Thursday,2026-10-08,,cw:thesis:9,update,THESIS,coursework,September Monthly Progress Report,2026-10-08,cw:thesis:9,,task,true,amends
+status page↔graded record,ST,grades,Prelim Exam Score,2026-10-02,cw:st:99,,task,ST,detail,Prelim Exam Score,2026-10-02,cw:st:99,,status,true,same
+material references exact assignment link,CSE15,coursework,Final Project,2026-12-01,cw:cse15:fp,,task,CSE15,material,Final Project detailed guide,,,cw:cse15:fp,material,true,requirements
+announcement references exact form,CS412,coursework,Prelim Quiz,,cw:412:q,form:q,task,CS412,announcement,Take the prelim quiz using this form,,,form:q,update,true,amends
+recurring journals,CFE,coursework,Journal #7,2026-10-10,cw:cfe:j7,,task,CFE,coursework,Journal #8,2026-10-17,cw:cfe:j8,,task,false,different
+recurring week tasks,CFE,coursework,Week 8: October 11,2026-10-12,cw:cfe:w8,,task,CFE,coursework,Week 9: October 18,2026-10-19,cw:cfe:w9,,task,false,different
+same title cross-course,CS412,coursework,Final Project,2026-11-03,cw:412:fp,,task,CSE15,coursework,Final Project,2026-12-01,cw:cse15:fp,,task,false,different
+milestone inside project,CSE15,coursework,Final Project,2026-12-01,cw:cse15:fp,,task,CSE15,material,Prototype demo milestone,2026-11-20,,cw:cse15:fp,milestone,false,milestone
+proposal milestone,CSE15,coursework,Final Project,2026-12-01,cw:cse15:fp,,task,CSE15,material,Research proposal due,2026-10-28,,cw:cse15:fp,milestone,false,milestone
+similar generic activity,CS412,coursework,Activity 1,2026-09-05,cw:412:a1,,task,CS412,coursework,Activity 2,2026-09-12,cw:412:a2,,task,false,different
+quiz vs quiz review,CS412,coursework,Prelim Quiz,2026-10-18,cw:412:q,,task,CS412,material,Prelim Quiz Review,,,,material,false,different
+same external URL reused,CFE,coursework,Week 8,2026-10-12,cw:cfe:w8,drive:template,task,CFE,coursework,Week 9,2026-10-19,cw:cfe:w9,drive:template,task,false,different
+same attachment template,THESIS,coursework,August Monthly Report,2026-09-07,cw:t:aug,drive:report-template,task,THESIS,coursework,September Monthly Progress Report,2026-10-08,cw:t:sep,drive:report-template,task,false,different
+same title re-created native IDs,X,coursework,Reflection,2026-09-01,cw:x:r1,,task,X,coursework,Reflection,2026-09-15,cw:x:r2,,task,false,different
+announcement future distinct task,ST,coursework,NLP Presentation,2026-11-05,cw:st:p,,task,ST,announcement,NLP deployment report due Nov 20,2026-11-20,,,task,false,different
+material generic final project,CS413,coursework,Final Project,2026-11-25,cw:413:fp,,task,CS413,material,Final Project examples from prior years,,,,material,false,different
