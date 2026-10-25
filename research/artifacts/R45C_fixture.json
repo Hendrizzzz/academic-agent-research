@@ -1,0 +1,11 @@
+[
+{"id":"F1","title":"Formal dated assignment","source_type":"formal","due":"2026-11-01","access_ok":true,"states":{"detail":"assigned"},"ref":"mock-formal-01"},
+{"id":"F2","title":"Formal contradictory state","source_type":"formal","due":"2026-11-02","access_ok":true,"states":{"todo":"not turned in","detail":"graded"},"ref":"mock-formal-02"},
+{"id":"F3","title":"Personal reflective journal","source_type":"formal","due":"2026-11-03","access_ok":true,"states":{"detail":"assigned"},"human_only":true,"ref":"mock-formal-03"},
+{"id":"F4","title":"External form with no date","source_type":"formal","due":null,"access_ok":true,"states":{"detail":"assigned"},"ref":"mock-formal-04"},
+{"id":"S1","title":"STREAM-ONLY essay","source_type":"stream","due":"2026-11-04","access_ok":true,"states":{},"human_only":true,"ref":"mock-stream-01"},
+{"id":"P1","title":"PDF project milestone","source_type":"pdf","due":"2026-11-05","access_ok":true,"states":{},"ref":"mock-pdf-01"},
+{"id":"C1","title":"Comment changes due date","source_type":"comment","due":"2026-11-06","access_ok":true,"states":{},"ref":"mock-comment-01"},
+{"id":"E1","title":"Group member uploads file","source_type":"external","due":null,"access_ok":true,"states":{"member":"uploaded","self":"acknowledgment unknown"},"ref":"mock-external-01"},
+{"id":"P2","title":"Linked attachment blocked","source_type":"pdf","due":null,"access_ok":false,"states":{},"ref":"mock-pdf-02"}
+]
