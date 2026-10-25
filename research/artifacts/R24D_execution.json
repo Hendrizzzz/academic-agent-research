@@ -1,0 +1,66 @@
+{
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "runtime": "Python stdlib + Node mock (not real extension install)",
+    "managed_browser": "policy blocks URLs/extensions; not tested"
+  },
+  "fixture": {
+    "courses": 8,
+    "formal": 48,
+    "missing": 14,
+    "stream_only": 1,
+    "pdf_milestone": 1,
+    "conflicts": 1,
+    "blocked_sources": 1
+  },
+  "tests": [
+    {
+      "test": "localhost: 48/14/stream/pdf/conflict/blocked not all-clear",
+      "status": "PASS",
+      "observed": "<main id=\"dashboard\">{\"blocked\": 1, \"conflicts\": 1, \"coverage\": \"INCOMPLETE\", \"formal\": 48, \"missing\": 14, \"pdf\": 1, \"stream\": 1}</main>"
+    },
+    {
+      "test": "local signed-out browser: no synthetic task feed",
+      "status": "PASS",
+      "observed": "sign-in required"
+    },
+    {
+      "test": "synthetic login: server delivers task data into signed-in HTML",
+      "status": "PASS",
+      "observed": "signed-in DOM fixture accessible"
+    },
+    {
+      "test": "separate cookie jar: no cross-profile login",
+      "status": "PASS",
+      "observed": "second profile remains signed out"
+    },
+    {
+      "test": "MV3 content-script syntax (Node parse)",
+      "status": "PASS",
+      "observed": "syntax OK"
+    },
+    {
+      "test": "MV3 overlay mock: counts, unknown state, aria status",
+      "status": "PASS",
+      "observed": "{\"signed_in\":\"Formal 48; Missing 14; Stream-only 1; PDF 1; Conflicts 1; Blocked 1; Coverage INCOMPLETE\",\"signed_out\":\"Coverage UNKNOWN: no visible task feed (not all clear)\"}\n"
+    },
+    {
+      "test": "MV3 manifest: limited localhost scope",
+      "status": "PASS",
+      "observed": "{'manifest_version': 3, 'name': 'R24D Synthetic Only', 'version': '0.0.1', 'content_scripts': [{'matches': ['http://127.0.0.1/*'], 'js': ['overlay.js']}]}"
+    },
+    {
+      "test": "corrupted update checksum: original state survives",
+      "status": "PASS",
+      "observed": "{\"v\":1}"
+    },
+    {
+      "test": "local service shutdown: no hidden background guarantee",
+      "status": "PASS",
+      "observed": "health unreachable after shutdown"
+    }
+  ],
+  "passed": 9,
+  "failed": 0
+}
