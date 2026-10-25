@@ -52,7 +52,7 @@ assert [k for k in snapshot if snapshot[k] != mutated[k]] == ["F47"]
 out = {
     "kind": "SYNTHETIC capability audit, not product or user trial",
     "formal": len(formal), "displayed_missing": 14,
-    "truth_actionable_units": len(truth),
+    "truth_catalog_units": len(truth),
     "calendar_only": {"found": len(calendar_only), "missed": len(truth-calendar_only)},
     "formal_only": {"found": len(formal_only), "missed": len(truth-formal_only)},
     "idealized_manual_cross_source": {"found": len(manual_cross_source),
