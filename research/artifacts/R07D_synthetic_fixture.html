@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>R07D synthetic LMS — no real student data</title>
+<body>
+<main data-account="A">
+  <h1>Synthetic coursework fixture, profile A</h1>
+  <section id="formal">
+    <article data-task-id="F1">Problem set</article>
+    <article data-task-id="F2">Quiz</article>
+    <article data-task-id="F3">Project</article>
+  </section>
+  <section id="stream" aria-label="Synthetic Stream">
+    <p>Class update (not an assignment)</p>
+    <button id="load-older" type="button">Load older posts</button>
+  </section>
+  <a href="/rubric.pdf">Future-milestone rubric (simulate HTTP 403)</a>
+  <p data-detail-state="ASSIGNED" data-todo-state="MISSING">Contradictory status fixture</p>
+</main>
+<script>
+  document.querySelector('#load-older').addEventListener('click', () => {
+    if (document.querySelector('[data-task-id="S1"]')) return;
+    const older = document.createElement('article');
+    older.dataset.taskId = 'S1';
+    older.textContent = 'Required Stream-only essay';
+    document.querySelector('#stream').appendChild(older);
+  });
+</script>
+</body></html>
