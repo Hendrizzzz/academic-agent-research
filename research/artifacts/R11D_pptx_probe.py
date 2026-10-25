@@ -119,7 +119,7 @@ def read_details(path):
                 n_pic+=1
                 if sh._element.xpath('.//p:cNvPr'):
                     desc=sh._element.xpath('.//p:cNvPr')[0].get('descr','').strip()
-                    if re.match(r'^[^\\n/\\\\]+\\.(?:png|jpg|jpeg|gif|svg|webp)$',desc,re.I):filename_alt+=1
+                    if desc.lower().endswith(('.png','.jpg','.jpeg','.gif','.svg','.webp')) and '/' not in desc and ' ' not in desc:filename_alt+=1
                     elif len(desc)>12:n_alt+=1
             if sh.has_text_frame and sh.text.strip() and sh.top>=Inches(.86):
                 for para in sh.text_frame.paragraphs:
