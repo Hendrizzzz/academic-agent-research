@@ -1,0 +1,36 @@
+# R36D probe execution log
+date: 2026-10-25
+command: python3 R36D_probe.py R36D_fixture.json
+exit_code: 0
+environment: Python 3.13.x; standard library only
+scope: synthetic information-model test; no live LMS/API/browser writes
+
+R36D synthetic project-state probe
+fixture=R36D-synthetic-v1 records=19 not_live_test=True
+
+coursework_only_flat: 0/7
+  FAIL hidden_non_coursework_obligations: got=0 expected=9
+  FAIL approval_gate_block: got=False expected=True
+  FAIL requirement_conflict: got=False expected=True
+  FAIL edited_schedule_detected: got=False expected=True
+  FAIL status_conflict_detected: got=False expected=True
+  FAIL team_submission_not_false_missing: got=False expected=True
+  FAIL artifact_version_mismatch: got=False expected=True
+
+manual_github_board_simulation: 2/7
+  PASS hidden_non_coursework_obligations: got=9 expected=9
+  PASS approval_gate_block: got=True expected=True
+  FAIL requirement_conflict: got=False expected=True
+  FAIL edited_schedule_detected: got=False expected=True
+  FAIL status_conflict_detected: got=False expected=True
+  FAIL team_submission_not_false_missing: got=False expected=True
+  FAIL artifact_version_mismatch: got=False expected=True
+
+source_aware_project_ledger: 7/7
+  PASS hidden_non_coursework_obligations: got=9 expected=9
+  PASS approval_gate_block: got=True expected=True
+  PASS requirement_conflict: got=True expected=True
+  PASS edited_schedule_detected: got=True expected=True
+  PASS status_conflict_detected: got=True expected=True
+  PASS team_submission_not_false_missing: got=True expected=True
+  PASS artifact_version_mismatch: got=True expected=True
