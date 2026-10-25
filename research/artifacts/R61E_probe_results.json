@@ -1,0 +1,14 @@
+{
+  "investigated_at": "2026-10-25",
+  "fixture": "synthetic 4-second 10-fps H.264 lecture slide, 0.3-second transient instruction at 1.6-1.9 seconds; supplied WebVTT Monday 09:00",
+  "pipeline_actually_executed": "Pillow frame generation -> ffmpeg encoding and frame sampling -> Tesseract 6 OCR -> deterministic comparison",
+  "authored_captions_not_asr": true,
+  "one_fps_detected_friday": false,
+  "five_fps_detected_friday": true,
+  "five_fps_flagged_caption_disagreement": true,
+  "one_fps_ocr": ["CLASS UPDATE LECTURE CONTINUES", "CLASS UPDATE LECTURE CONTINUES", "CLASS UPDATE LECTURE CONTINUES", "CLASS UPDATE LECTURE CONTINUES"],
+  "five_fps_matching_ocr": ["CLASS UPDATE SUBMIT FRIDAY 17:00", "CLASS UPDATE SUBMIT FRIDAY 17:00"],
+  "assertions": "3 passed on generated media; does not measure real lecture accuracy, permissions, ASR, or meaningful user outcomes",
+  "environment": "Python 3.13.5; ffmpeg, Tesseract and Pillow installed; exact dependency versions not recorded",
+  "reproduction": "python research/artifacts/R61E_media_probe.py"
+}
