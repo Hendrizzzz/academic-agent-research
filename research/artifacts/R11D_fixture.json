@@ -1,0 +1,29 @@
+{
+  "scope": "Synthetic: fictional Course Q, no student names, school URLs or student work",
+  "investigated_at": "2026-10-25",
+  "variants": [
+    "native editable PPTX",
+    "flattened image-only PPTX",
+    "intentionally defective native PPTX"
+  ],
+  "earlier_pdf": "10–15-minute talk plus Q&A",
+  "later_stream": "8 minutes case + 8 minutes Q&A + 4 minutes transition",
+  "group_policy": "Designated one uploader, others acknowledge independently",
+  "asset": "Self-drawn shield PNG; no public images or licenses required",
+  "reference_status": "Placeholders are explicitly not verified citations",
+  "expected_checks": [
+    "editable text and chart",
+    "speaker notes",
+    "meaningful alt descriptions not filenames",
+    "contrast",
+    "chart baseline",
+    "on-canvas bounding boxes"
+  ],
+  "no_run": [
+    "Google Slides import/export",
+    "Microsoft PowerPoint edit-save",
+    "screen reader session",
+    "human oral defense",
+    "school submission"
+  ]
+}
