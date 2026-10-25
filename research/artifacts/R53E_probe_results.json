@@ -1,0 +1,40 @@
+{
+  "positive": {
+    "page_language": true,
+    "skip_link": true,
+    "live_status": true,
+    "four_seeded_patterns": true,
+    "article_headings": true,
+    "critical_fields_present": true,
+    "machine_readable_dates": true,
+    "native_controls_only": true,
+    "reduced_motion_rule": true,
+    "no_color_only_state": true,
+    "source_notes_disclosed": true,
+    "no_horizontal_overflow_320": true,
+    "keyboard_reaches_controls": true,
+    "targets_at_least_24px": true,
+    "targets_prefer_44px": true,
+    "focus_visible_style": true,
+    "plain_view_preserves_declared_facts": true,
+    "mode_change_announced": true,
+    "source_details_available": true,
+    "source_targets_at_least_44px": true,
+    "reduced_motion_honored": true,
+    "ax_has_heading": true,
+    "ax_named_radios": true
+  },
+  "positive_failed": [],
+  "positive_passed": 23,
+  "positive_total": 23,
+  "negative": {
+    "failed_checks": [
+      "page_language",
+      "live_status",
+      "no_horizontal_overflow_320",
+      "plain_view_preserves_declared_facts"
+    ],
+    "failed_count": 4,
+    "checked_count": 14
+  }
+}
