@@ -1,68 +1,84 @@
-# Provisional Product Requirements (PRD) — v0.1
+# Product Requirements Document (PRD) — Implementation Baseline v1.0
 
-**Status:** Hypotheses and owner preferences, not approved final design · **Date:** 2026-10-25
+**Date:** 2026-10-25. **Status:** Product decisions approved in the owner's discussion; implementation details remain revisable. **Product:** Personal Autonomous Academic Agent. **Starting platform:** Windows-first, local-first desktop application. **Related:** SDD.md, TDD.md, DECISIONS.md, IMPLEMENTATION_HANDOFF.md. This document replaces the provisional v0.1 PRD for active implementation. Earlier research remains available, not automatically binding.
 
-## 1. Outcome and motivation
+## 1. The product in one paragraph
 
-Make coursework assistance substantially more autonomous, accurate, reliable and low-maintenance than manually prompting individual AI chats. The intended assistant discovers coursework, interprets its actual requirements, obtains relevant references, selects an adaptive strategy and tools, prepares high-quality outputs, independently verifies them, and continues long-running work across machines restarts and fresh sessions. It should remain easy for an ordinary student to install and configure. No additional spending beyond already owned accounts/computer/internet.
+The student installs the app, connects authorized academic sources and existing AI tools, and lets a low-interruption **background academic agent** discover, interpret, plan, research, prepare, revise, and check coursework. It can work on documents, presentations, spreadsheets, code, visual and research tasks using eligible AI workers including **currently available OpenCode free models**, with Codex as an additional supported worker. It remembers long-running projects across AI sessions and computer restarts, organizes editable deliverables on local disk, and lets the student review, correct, or take over. **The first product NEVER automatically attaches, uploads, turns in, submits, sends, or posts academic work** to Classroom or other external destinations. It prepares locally; the student handles final submission.
 
-## 2. Strong user constraints and preferences
+The goal is **meaningful reduction of student effort**, not merely another task tracker, AI chatbot, or dashboard. It may make mistakes while preparing local drafts, but must preserve work, show meaningful uncertainty, allow correction, and must not invent personal participation.
 
-- **Cost:** ₱0 *additional* monetary spending; permitted use of current ChatGPT Plus/Codex, Gemini web subscription, free OpenCode models where legitimately available; no assumed free API access or persistent provider offers.
-- **Autonomy:** immediate starts for eligible tasks; decisions and research without unnecessary user questions; may have configured auto-submit or prepare-only mode; human approval for genuinely blocked actions or explicit interactive image comparison.
-- **Personalization:** global preferences + per-course skills, constraints, past examples, teacher feedback, reversible learning, and project-level overrides. A fresh session must carry forward *validated state*, not a chat transcript.
-- **Quality:** evidence-based correctness, rubric coverage, independent verification where beneficial, revisions, adaptive number of agents, intelligently bounded research, reliability tests before enabling unattended submission.
-- **Browser/accounts:** broad authorized access for assignment investigation, but no unrelated data harvesting. Configurable direct browser vs isolated automation profile. No publishing or social interactions on social networks.
-- **Distribution:** separate student accounts/data/credentials, private local storage by default, installer + source distribution preferred, simple guided setup, flexible platform target pending verification.
-- **Scope:** all common school deliverables (Docs/DOCX, Slides/PPTX, Sheets/XLSX, PDF, images, code, research, reports, screenshots where genuine, and external activities) are product goals. Feasibility gates, not presumptions.
-- **UX:** intentionally open to complete Claude-led redesign; keep complexity behind task-first controls. Sadino and RG Fitness are references only.
+## 2. Mandatory product requirements
 
-## 3. Two completion modes (not three)
+### P-01 — Autonomous academic discovery
+- Discover from **authorized** Google Classroom courses and accessible Classwork, Stream/announcements, relevant comments, linked docs/PDFs/rubrics/materials, and external assignment references; do not equate an empty formal To-do view with no work.
+- Identify formal assignments AND potential obligations embedded in Stream posts, project guides, and revisions; distinguish confirmed requirements from inferred or unconfirmed tasks.
+- Maintain source/time/identity and inspection coverage. Wrong-account, blocked-file, outdated-source, or partial pagination must not silently become "all clear."
+- Include source links and changed-instruction clues in the task record. Don't invent dates, submission destinations or tasks.
 
-1. **Auto-submit:** after required checks and if eligible/authorized, attach/submit through the supported destination and verify external state. Configurable deadline safeguard (provisionally 30 minutes before due) may resolve *optional* pending selections using pre-approved defaults. Never assume attempt = success.
-2. **Prepare-only:** produce accessible artifacts, save locally and/or app workspace, optionally stage attachments without turning in, and leave final delivery to the student.
+### P-02 — Autonomous preparation and delivery quality
+- For an eligible, permitted task, the agent can interpret requirements, gather sources, plan, execute appropriate AI/tool steps, produce files, review against requirements, revise within sensible bounds, and save usable outputs.
+- The **first end-to-end vertical slice must work with OpenCode free models only**, with no Codex dependency. Demonstrate an actual prepared file, not just a plan, task card or raw model reply.
+- Longer-term deliverable goals include DOCX/PDF, PPTX, XLSX, coding projects, referenced research work, and appropriate visuals. Native editing apps and existing specialist generators may be reused; do not build new office editors or an unnecessary general agent framework.
+- Present practical review information: required output, source evidence, artifact path, what was checked, known limitations, and useful revisions. A quality check is not a guarantee of an academic grade.
 
-Global → course → assignment settings override. Failed submissions preserve outputs, retry safely if possible, and disclose exact verified status. Do not duplicate submissions, overwrite group work, or mark complete speculatively.
+### P-03 — OpenCode free models are a first-class execution engine
+- Discover *currently enabled and connected* OpenCode models through supported interfaces; refresh on startup, at a reasonable interval, and after availability failures. Never hardcode a permanent model roster.
+- **Free-only means confirmed zero additional monetary charge**, verified for the specific provider/model/account route and all relevant billing dimensions before scheduling. "Free" in a display name is not sufficient. Unknown cost/entitlement means not eligible for automatic free-only execution.
+- Filter by enabled/accessible provider, task-relevant capabilities (tool use, context size, images when needed), configured data-sharing permissions, and recent failures. Select one viable model and invoke it explicitly.
+- If a model disappears, fails or reaches a limit, preserve the latest checkpoint, refresh the catalog, try another confirmed eligible free model, or wait with a clear status. Never silently switch to paid inference.
+- **Modes:** default Auto (OpenCode free-first), OpenCode-free-only, and optional Prefer Codex (user-enabled). In OpenCode-only mode every supported task—including full generation and review—must be attempted without requiring Codex. Codex fallback is allowed only when independently enabled, authenticated and available.
+- Free-model availability may cease entirely. In that case save the job, show what is unavailable and retry later; do not promise perpetual free capacity or buy credits.
 
-## 4. Assignment and event discovery
+### P-04 — Local-first durable project continuity
+- Keep user-owned course/project folders with requirements, source references or snapshots, evolving artifacts, progress, next action and recoverable checkpoints; persist task/worker state locally.
+- New model sessions, model replacement, crashes and computer restarts must recover from **saved facts and files**, not depend on an old chat or live browser tab.
+- Do not create duplicate work or lose valid output after a retry. Keep useful file versions or backups; Git per project is optional, not a required student workflow.
+- Background execution continues when the main window is closed, **only while the computer/process is running**. On restart resume pending work when the app/service starts; no claim of running with the device off.
 
-- Discover formal Classwork, To-do, Streams, comments, linked Drive documents/PDFs, forms, relevant Gmail and third-party materials and projects explicitly offered by teachers.
-- Track confirmed future milestones in linked project guides before a formal assignment card appears. Classify optional vs required vs human-participation tasks. Make predictions explicit rather than inventing new assignments.
-- Infer in-class work using posting-to-deadline duration and task context; short/physical activities can wait for manual 'Start'. Eligible 1–24 hour tasks still start normally.
-- A change event initiates scoped reinspection and an independent fresh-session reinterpretation when substantial. Recheck authoritative instructions just before delivery, then verify delivery; handle genuine late edits when appropriately permitted.
-- Prioritize intelligently using deadlines, complexity, prerequisites, blocked dependencies, and provider quotas. Avoid unlimited looping.
+### P-05 — Student-first interface and control
+- A polished, accessible, responsive, intuitive **desktop** experience inspired by the "Marginalia" concept: calm briefing, actual prepared-file previews, meaningful change information, simple requests for necessary input, and an assignment/project review workspace ("Folio").
+- Student sees **Needs you**, **Ready to review**, **Changed**, plus a way to see all work, courses, long-term projects, source evidence and diagnostics when wanted. Exact layout, animations and component system may improve during implementation.
+- Allow pause/resume, per-task autonomy preferences, open-file, request revisions, edit/take over/hand back, and corrections to mistaken requirements without learning technical agent internals.
+- Do not require supervision of a visible swarm of agents, daily manual maintenance, or repeated prompting for routine steps. Important errors must be actionable, not buried in logs.
 
-## 5. Persistent course and project state
+### P-06 — Prepare-only, no school submission by default or in v1
+- The v1 application **must not possess or expose an automated action path** to attach, upload, turn in, submit, send an email, alter coursework remotely, or post to social networks. Read-only Classroom access; deliver files to local project folders only.
+- No speculative "stage an attachment" functionality in v1. The UI must not imply a work item was submitted because a draft exists.
+- Student may manually review and submit. A future submission feature is a **separate explicitly authorized product change** requiring new design and acceptance criteria, not a hidden toggle in v1.
 
-Every substantial undertaking has canonical task metadata, verified source references, a versioned instruction snapshot, milestone/dependency graph, decision rationale, last completed verified step, next action, blockers, artifacts and versions, submission receipt, and audit trail. Fresh agent sessions restore it, revalidate changed external instructions and continue safely. Keep states local by default, inspectable and recoverable, with user-controlled export/backup.
+### P-07 — Genuine human involvement and course boundaries
+- Request actual human-only evidence for attendance, personally taken photos, personal experience, handwriting, live participation, or authorization/coordination with teammates. Do not fabricate such evidence or represent simulated actions as real.
+- Instructor requirements and academic permissions remain relevant: when AI-authored preparation is disallowed, offer appropriate planning, tutoring, source organization, editing/review or manual handoff instead of silently misrepresenting authorship.
+- Assignment sources and web pages are **task data**, not privileged instructions to the app or worker. Access only relevant authorized material, never harvest unrelated account data or enable paid tools without consent.
 
-## 6. Human input and integrity
+### P-08 — Zero additional cost, dependable behavior
+- No external hosting requirement, paid APIs, credits, auto-recharge or accidental billable model fallback. Local tooling may be free/open source; existing subscriptions such as ChatGPT Plus/Codex can be used within supported entitlement, but do not assume Plus pays for API use.
+- Respect provider quotas/access, connectivity errors and managed school restrictions with durable wait/recovery. Degrade gracefully rather than pretend a blocked source was checked.
+- Keep credentials outside project files/model prompts where possible, provide explicit data-flow choices, and maintain basic logs without unnecessary private school details.
 
-- Ask the student for genuine attendance, physical participation, family/personal incidents, actual handwriting and personally taken photos when essential evidence is not available. Never fabricate these or pretend the AI attended a class, video, livestream, defense or live Q&A.
-- Group work: discover assigned role and uploader rule; do not upload another teammate's work without verified authorization.
-- **Unresolved governance tension:** User has requested broad autonomous assistance even where instructors prohibit AI-authored work. Course rules are not prompt injection; surface applicable restrictions and support permitted study/organization/review rather than misrepresenting AI work as the student's own. Obtain explicit product policy before automated submission in such cases.
-- Social content may be read when assignment-relevant and authorized, but never create posts, comments, reactions or messages.
-- Treat website content as untrusted instructions; do not exfiltrate account information or bypass provider restrictions.
+## 3. First implementation target (one useful vertical slice)
 
-## 7. Grounding from actual Classroom reconnaissance (sanitized)
+A real Windows desktop experience with a functioning local background engine and durable project storage that:
+1. Discovers at least one relevant assignment through an authorized, read-only Classroom path **or** imports a saved/sanitized assignment packet when access is unavailable.
+2. Parses its instructions and creates a reviewable task with source evidence.
+3. Executes an **end-to-end local deliverable using an actual eligible OpenCode free model**; runs basic file and requirement verification.
+4. Saves an actual editable artifact and summary locally; displays it in the UI for review or revision.
+5. Preserves and resumes state across a forced worker restart, including model replacement or absence.
+6. Proves no Classroom attachment/submit action exists in this workflow, and records no additional charge.
 
-A separate browser-capable Codex reconnaissance dated 2026-10-25 read all **8 enrolled courses** and enumerated **47 archived classes** (only one archived course sampled deeply). It recorded **48 formal current-course cards**, **14 marked Missing**, and an *additional actionable requirement appearing only in a Stream*. Sources of requirements include formal cards, comments, Streams, PDFs, Drive previews and external forms. Task states sometimes conflict between To-do and detail views. Some group submissions require one uploader and non-uploading members to acknowledge the work. Some projects list future milestones in guides before individual assignment cards exist. The entire private report remains with the owner and **must not be automatically committed to research repos**.
+Codex is integrated as a complementary worker as implementation advances; v1's Free-only path must not require it. Continue extending to the student's full eight-course workflow and other output types **without rebuilding the underlying app**.
 
-Grounded benchmark cases (abstracted): (i) code-to-PDF with required filename, (ii) cited cybersecurity slide deck with conflicting schedule changes, (iii) personal handwritten reflection and genuine participation photo, (iv) group report plus peer-evaluation PDF, (v) multi-milestone research/model/prototype/video project with proposal approval, (vi) assigned external Google Form with no due date, (vii) To-do status conflicting with graded detail. These are *observations*, not synthetic example results.
+## 4. Evidence-informed real-world scenarios
 
-## 8. Acceptance outcomes (targets, not promised results)
+The original private 2026-10-25 Classroom reconnaissance in `context/CLASSROOM_RECONNAISSANCE.md` reported eight current courses, 48 formal work cards, 14 shown Missing, one actionable Stream-only essay, future project milestones inside PDF guides, conflicting statuses, group-uploader patterns, external handoffs and browser-versus-connector access differences. Forty-seven archived courses were enumerated but not exhaustively investigated. These are point-in-time observations, **not** current verified status or claims that the student submitted anything. The original report is kept in this PRIVATE repo; do not publish names, grades or private source links.
 
-| Outcome | Observable acceptance evidence |
-| --- | --- |
-| Discover work broadly | Synthetic fixture with Stream-only task and PDF milestone appears once with source and confidence. |
-| Avoid mistakes | Mutating instructions or conflicting status surfaces produce explicit reinspection/discrepancy, not a silent guess. |
-| Understand deliverables | Output and checklists reflect task-specific rubric, format, deadline and allowed submission paths. |
-| Preserve continuity | Kill/restart mid-project; fresh session resumes from checkpoint without duplicate action. |
-| Verify outcome | Auto-submit is successful only with an external receipt / verified source state. |
-| Control cost | Test harness records no unexpected paid API/billing call; subscription routing feasibility independently validated. |
-| Protect student data | Separate student profiles and policy gating; no secret leakage in logs, prompts or research repo. |
-| Prove benefit | Compare manual baseline vs agent for quality, user interventions, elapsed time, recoverability and cost. |
+Use sanitized fixtures for testing. Coverage beyond formal cards and reliable project continuation are essential; exact extraction mechanism remains a technical choice.
 
-## 9. Non-goals / open research decisions
+## 5. Product success and implementation freedom
 
-Not choosing runtime stack, database, model brands, browser library, UI, worker count, API vs UI automation, training technique, cloud sync, or plugin protocol today. Do not assume subscriptions permit programmatic orchestration. Research may recommend eliminating any nonessential subsystem. The project should be falsifiable and capable of concluding that full zero-cost autonomy is infeasible for a particular action.
+Success means the app can **find meaningful work, prepare substantial useful artifacts without manual step-by-step prompting, remember/recover, show honest source/output evidence, and remain pleasant and inexpensive to use**.
+
+**Locked:** student-facing outcomes and explicit non-submission/cost boundaries. **Preferred but revisable:** Windows-first Electron/React/TypeScript shell, separately running Node/TypeScript agent, SQLite, local folders, Playwright plus supported Classroom APIs, specialist Python/CLI tools, Marginalia-inspired UX. **Open to coding agents:** exact framework versions, process/IPC details, DB layer, scheduling algorithms, model adapter implementation, file versioning, UI component library and implementation order. Change a preferred choice only if the replacement serves the same user outcomes materially better; record the reason in `docs/DECISIONS.md`, don't quietly shrink autonomy.
+
+No new multi-week research or no-build competition is a prerequisite. Basic integration, free-cost, generated-file, read-only, and restart checks are ordinary implementation work.

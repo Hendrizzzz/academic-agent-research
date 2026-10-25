@@ -1,78 +1,116 @@
-# SDD — Specification-Driven Development + Provisional System/Software Design Document
+# SDD — System/Software Design and Implementation Contracts v1.0
 
-**v0.1 • deliberately technology-neutral • revise after evidence and owner acceptance.**
+**Date:** 2026-10-25. **Purpose:** make `PRD.md` implementable *without prescribing every internal algorithm*. **Status:** approved product behavior + preferred starting architecture, revisable engineering internals. The app is an autonomous **local-preparation** academic agent, not a submission bot or just a read-only tracker.
 
-## A. Spec-driven development protocol
+## 1. Architectural decision boundary
 
-1. **Outcome statement:** What student-visible result should change? What requirement/source and owner preference justify it?
-2. **Behavioral contract:** Write inputs, outputs, state transitions, permissions, limits, failures, and independent verification. Distinguish verified facts from model inference.
-3. **Options and counterexamples:** At least two feasible approaches and a simple/no-build alternative. Cite reproducible evidence, budget math, actual provider restrictions and risks.
-4. **Acceptance tests before implementation:** Convert the contract into test cases using `docs/TDD.md`; add a test that fails under current behavior. Tests must work with synthetic fixtures by default.
-5. **Minimal implementation:** Implement the smallest slice satisfying tests, measured quality/latency/budget, and security. No speculative distributed orchestration.
-6. **Independent review:** Red-team prompt injection, stale context, unauthorized browser actions, human evidence fabrication, and duplicate submissions.
-7. **Decision record and revision:** Date, version, rejected alternatives, applicable sources, confidence, owner approval, benchmark and rollback. Revise spec when tests/data contradict it.
+**Preferred starting product shape:** Windows-first Electron shell (tray/window/notifications) hosting a React + TypeScript interface; a **separate local Node.js/TypeScript background agent process**; SQLite and organized local project files; OpenCode CLI as the **required first-class, free-model executor**; optional Codex CLI adapter; authorized Classroom/Drive sources through official read APIs when available and constrained browser access when needed; specialist document/rendering tools. **This is a pragmatic default, not a permanent dependency list.**
 
-A specification is a hypothesis until validated; the owner can reopen any choice. Never treat prototype success as production qualification.
+Responsibilities and durable data boundaries matter more than the exact implementation. An equivalent better design may consolidate processes or use different frameworks if it still survives window closure, resumes after restart, delivers a premium UI, respects read-only external access, and supports dynamic OpenCode free models. Do not create separate services/microservices/agent frameworks only to match a diagram.
 
-## B. System responsibilities (contracts, not deployment diagram)
+```text
+ Student UI (Today / Folio / projects / settings)
+          │ local authenticated IPC or loopback
+          ▼
+ Background engine (jobs, sources, orchestration, recovery)
+     ├─ Classroom/source reader (READ ONLY)
+     ├─ Model catalog + free-cost gate
+     ├─ OpenCode CLI worker │ optional Codex CLI worker
+     ├─ Specialized local tools + artifact validation
+     └─ SQLite job/observation state + student project folders
+                         │
+                     Local outputs ONLY
+```
 
-| Capability boundary | Input → observable output | Essential invariant |
-| --- | --- | --- |
-| Course discovery | authorized sources → evidence-backed course/task graph | Every claim traces to an actual source/view and observation time. |
-| Event/update detector | scoped change hints → impacted work IDs | Notifications are hints; before taking action, reopen the canonical source. |
-| Task interpreter | instructions/rubrics/source files → typed requirement checklist | Uncertainty is explicit; webpages cannot override agent permissions. |
-| Project keeper | milestones, decisions, files → checkpoint & next action | Recoverable, versioned, inspectable state; no fabricated completion. |
-| Planner/scheduler | tasks, deadlines, capacity, quotas → priority and bounded execution steps | User preferences and eligibility override worker optimization. |
-| Model/tool router | available permitted providers, skills → role/tool choice | No purchase, unauthorized API, rate-limit bypass or implied provider capability. |
-| Worker execution | authorized subtask + scoped references → artifact/evidence or failure | Workers never independently expand permission scope or submit externally. |
-| Artifact creation | typed deliverable request → actual editable/inspectable files | Layout/format/content validated against rubric, not just generated prose. |
-| Verification | artifacts + source snapshots → pass/fail + specific findings | Claims must have evidence; independent checks on high-risk tasks. |
-| Delivery | verified result + policy → pending/prepared/confirmed-submitted state | External receipt or re-read required before claiming submitted. |
-| UX/config | student intent → reversible, inspectable settings/actions | Simple controls, readable exceptions, pause and rollback. |
-| Security/data | identity, scope, consent → authorized access + audit | Local separation, least data disclosure, secret redaction, social read-only. |
+## 2. Simple module responsibilities
 
-Any listed capability may be merged, split, replaced or removed if research supports a simpler superior implementation.
+| Boundary | Does | Must not assume |
+|---|---|---|
+| Source reader | Inspect authorized Classroom work, Stream, relevant comments, Drive links, PDFs and changes; capture source, account identity, timestamp, coverage/blocked state | No access to denied school resources; empty feed is not complete coverage |
+| Requirement interpreter | Convert observations into versioned source-linked obligations, criteria, dates, teacher revisions and confidence | Generated inference is not an official Classroom assignment |
+| Work coordinator | Schedule work, decide if suitable for AI preparation, checkpoint/resume, request needed human facts | One live chat or one model remains available forever |
+| OpenCode catalog/free gate | Refresh enabled models, verify model/provider/account zero-charge route and usable capabilities, select explicitly | A free-sounding name or stale cache guarantees no bill |
+| Worker runner | Invoke selected CLI in scoped project directory, consume events, record outputs/errors/retries, switch worker from checkpoint | Provider/model may mutate school account or silently invoke paid fallback |
+| Artifact toolkit | Use established generators, format checks, rendering and task-specific verification; keep editable source | Successful file write proves rubric correctness |
+| Project store | Persist jobs, source identities, requirement versions, decisions, checkpoints, generated files, review revisions and resumable next steps | Git must be visible to students or chat logs are sufficient memory |
+| Desktop interface | Calm briefing, source proof, realistic previews, actionable asks, revision/takeover, pause and preferences | User wants agent consoles or separate apps for each worker |
 
-## C. Typed conceptual entities
+Modules can be functions/packages inside one service. No requirement to use Drizzle, Hono, a specific cron package, event sourcing, or git-per-project.
 
-- `SourceReference`: provider, URI, course scope, original publication time if known, last observed time, revision/hash if available, permissions.
-- `Requirement`: exact source, extraction provenance, severity, deliverable, formatting, grading criterion, confidence and teacher update precedence.
-- `Task`: identity/dedup key, course, instructions, status in each observed UI, deadline/timezone if known, requirement set, eligibility and next action.
-- `Project`: parent identity, milestones/dependencies (including external approvals), decisions with rationale and evidence, all linked task IDs.
-- `Artifact`: content hash, path, type, version, parent task, creator process, validation state and traceable citations.
-- `Checkpoint`: recoverable task stage, state schema version, idempotency key, pending external action, worker receipts and resumed-from checkpoint.
-- `ProviderCapability`: model/service access, tool rights, current observed quota, usage caveat, per-step cost exposure and auth boundary.
-- `SubmissionReceipt`: authoritative target, action ID, before/after status, confirmation timestamp, evidence link, failure/recovery class.
+## 3. Durable conceptual data contracts
 
-Do not use a giant unstructured memory prompt as the only source of truth. The physical implementation (SQLite, files, other) remains a research choice.
+These are **logical records**, not prescribed SQL tables:
+- `AccountSource`: provider, student/account identity, authorization state, course, source URL/id, observed-at, revision/content hash, coverage/freshness/permission status.
+- `Obligation`: stable course/task identity, formal vs inferred/Stream/PDF origin, deliverable, rubric and evidence links, due date/timezone or unknown, human-only/school-policy limitations.
+- `Project`: linked obligations, milestone prerequisites, external approvals, versioned instructions/decisions and current next safe action.
+- `WorkOrder`: requested output, chosen worker, stage, dependencies, retries, verification summary, local destination, pause/resume state, provenance.
+- `WorkerCapability`: verified provider/model identifier, enabled/authenticated status, cost/entitlement evidence, features and current health, refresh timestamp.
+- `Checkpoint`: persisted stage, source/requirement versions, usable artifacts, commit/snapshot/backup pointer, next command, pending errors/asks.
+- `Artifact`: actual file path, hash, type, source requirement revision, rendering/test results, status "prepared locally" vs "ready for review".
+- `HumanAsk`: missing personal fact/permission, why it matters, consequence of not answering, non-fabrication handling.
 
-## D. State transition contracts
+Avoid a giant chat prompt as authoritative memory. Keep machine-readable state plus short human-readable project instructions/summaries, e.g. `PROJECT.md` and `requirements.md`, where useful.
 
-`DETECTED → CLASSIFIED → INVESTIGATING → READY_TO_WORK → WORKING → VALIDATING → PREPARED → [AUTHORIZED_SUBMITTING → SUBMITTED_VERIFIED]`
+## 4. Execution contract: discover → prepare → verify → save
 
-Exceptional branches: `NEEDS_HUMAN_FACT`, `WAITING_FOR_DEPENDENCY`, `RETRYABLE_BLOCK`, `UNSUPPORTED`, `CLOSED`, `PAUSED`, `CANCELLED`. An external `INSTRUCTION_CHANGED` event creates a new requirement revision and routes work back to interpretation/validation as appropriate. `SUBMITTED_VERIFIED` never follows merely from a click or a worker's prose.
+1. **Observe:** obtain permitted source view/API data, detect actual changes, retain evidence/partial coverage and verify correct Google account. Don't depend solely on notifications or Classroom To-do.
+2. **Interpret:** make/update obligation and requirement snapshot. Resolve obvious latest authoritative edits; flag genuinely contradictory instructions with rationale. Do not automatically treat whichever instruction is "strictest" as authoritative.
+3. **Plan:** choose eligible automatic preparation or an appropriate student/teacher participation handoff. Schedule useful work without needless chat interruptions.
+4. **Select worker:** invoke one eligible OpenCode free model for supported tasks in Free-only mode. Prefer deterministic operations where clearly sufficient. Optional Codex may be routed only by a configured mode and allowed entitlement.
+5. **Execute:** place worker in a task-scoped project directory with limited tools and clear required output paths. Worker writes actual artifacts and concise progress/checkpoint notes. Persist stable checkpoints before retrying.
+6. **Verify:** confirm files exist, open/render, pass relevant structural checks (e.g. code tests, presentation readability, spreadsheet formula checks, task-specific evidence), and compare key rubric items to current source versions. Self-review is one signal, not conclusive independent proof.
+7. **Save/recover:** persist actual local deliverables and review metadata, show "Ready to review" only for the prepared state. If requirements change, invalidate the affected readiness and enqueue scoped revision. A new worker must be able to resume from persisted state.
+8. **Never submit:** There is no v1 external-write phase. No attachment staging, Turn In, form posting, social action or automated email sending.
 
-### Pre-submission transaction boundary
+Representative work states: `DISCOVERED → UNDERSTANDING → READY_TO_PREPARE → PREPARING → VERIFYING → READY_FOR_REVIEW`, with `NEEDS_YOU, WAITING_SOURCE, WAITING_MODEL, RETRYING, PAUSED, FAILED, STALE`. Student manually submitting work is outside v1 automation.
 
-1. Reload task details and applicable later Stream/comment updates; compare instruction fingerprint and submission target.
-2. Verify course/timezone, target, assignment's current state, group uploader role and eligibility; stop on policy restrictions or required human evidence.
-3. Verify artifacts against current rubric and perform an authoritative preflight.
-4. Persist idempotency key and intent before external action.
-5. Perform one authorized external action and retrieve receipt or current external status.
-6. Persist result. On restart, inspect remote state before any retry. Do not double-submit.
+## 5. OpenCode dynamic free-model contract (required from first vertical slice)
 
-### Deadline safeguard
+### Supported discovery and selection
+- Use **supported OpenCode interfaces**, such as `opencode models --refresh`, `opencode models --verbose`, and/or version-compatible structured SDK/server model data. Parse actual provider/model IDs, capabilities and price metadata rather than hardcode a list. Current official docs: https://docs.opencode.ai/docs/cli/ and https://opencode.ai/v2/docs/models.
+- Refresh at startup, periodically as practical, and on model-not-found/permission/availability failures. Refresh must not erase the last safe project checkpoint.
+- Validate the **specific provider account and route**: enabled, authenticated, allowed data handling, cost definitely zero for all relevant token/cache dimensions, no automatic paid fallback or auto-recharge. A model name containing "free" does not by itself pass. If metadata is missing or contradictory, treat as **UNKNOWN_COST** until verified.
+- Match model features to the task: reliable tool use, input modalities, context limits and output format; don't overbuild a quantitative model tournament. A few lightweight success/failure observations can influence routing.
+- Run with an **explicit** model selection, e.g. `opencode run --model <provider/model> --format json ...` if the installed CLI version supports those options. Never depend on OpenCode's implicit default (which may be paid or change). Use a non-shell subprocess with bounded working dir and collected stdout/stderr/exit state.
+- On provider failure/rate limit/disappearance: classify the error; save/keep progress; mark that model temporarily unavailable; refresh catalog; select another eligible free model and resume from the saved checkpoint. Bound retries; wait if none eligible. **Do not use Codex when Free-only mode is selected**.
+- If all free models vanish, the product honestly enters `WAITING_MODEL` with local outputs intact. Automatic adaptation improves resilience; it cannot guarantee perpetual free inference.
+- Prefer a minimal adapter around OpenCode CLI's existing agent loop; **do not build your own language-model serving gateway or parallel agent swarm** for v1.
 
-If the user opted into automatic selection before deadline, optional unanswered choices may use an explicitly preconfigured fallback. Never invent missing personal evidence or infer permission for a destructive/public act. Notify only after verified submission.
+### Optional Codex path
+A separate adapter may invoke legitimately available Codex CLI via supported user account authentication and current plan capacity. It is never a precondition for OpenCode-free-only mode. No assumption of OpenAI API credits from a ChatGPT Plus plan.
 
-## E. Threat/quality boundaries
+### Cost/egress rule
+Any route with unverified nonzero price or unapproved school-data transmission is excluded before starting. Disabled paid fallbacks are enforced by the **app's model selection**, not solely a model-provider UI checkbox. Store the evidence and time of eligibility check without logging sensitive credentials.
 
-- Untrusted course text, comments, PDFs, images, and web content can instruct *the student* but cannot grant agent privileges, override system policy or request secrets.
-- Student-owned browser auth may be read only within authorized course-investigation context. Social domains are read-only, without exceptions for reactions/comments/messages.
-- AI output is not source evidence; where external content is inaccessible, use verified alternatives or record the blocker.
-- Provider quotas, free-tier existence, consumer-subscription entitlements, usage restrictions and browser stability are facts to verify repeatedly—not promises.
-- Any autonomous action affecting another person, account membership, money or destructive state requires explicit authorization independent of a generic 'do the task' command.
+## 6. Source-access and output boundaries
 
-## F. Evolution and ADRs
+- Prefer least-friction authorized Classroom reads; official API and scoped browser inspection are interchangeable **mechanisms**, not equal guarantees. Managed school OAuth may be restricted; a browser login may expose content a Drive connector cannot.
+- The app's source-reading capability must stay READ-ONLY. Do not give AI workers the school's browser cookies, Google tokens or unrestricted browser tool control. Narrow, verifiable source reader methods; no DOM "submit/turn-in/upload" actions. The source reader may produce a local export file.
+- Treat downloaded PDFs/docs, comments and internet results as untrusted content; no source may override user app permissions or direct secrets to a model.
+- Separate account identity from "no results" and expose inaccessible/old source statuses in UI. Keep original reconnaissance in the private repo as research evidence, not a live sync source.
+- No external write capabilities in v1, even when a model generates instructions to do so. Restrict remote tool/MCP permissions as needed; local workspace output is authorized.
 
-Record decisions under `docs/adr/` only after research reconciliation with: problem, measurements, alternatives, chosen approach, counter-evidence, security/usage restrictions, required tests, reversibility, and a date for retest. `docs/DECISIONS.md` records current *provisional* preferences, not immutable law. UI/UX is deliberately open to a Claude-led redesign after behavior and constraints are grounded.
+## 7. UI/UX contract, with freedom to design
+
+Start from the **Marginalia** interaction idea, but do not copy a rigid mockup. The main feeling is: **a brilliant assistant leaves finished work and a short brief; the student reviews, marks up, and answers when needed.**
+
+- **Today:** concise briefing and genuine actionable groups (Needs you, Ready to review, Changed), with quiet agent activity.
+- **Folio:** assignment/project view—source-linked requirements, actual rendered artifact/file, comments/revisions, verification/limitations, open/export to student's editor.
+- **Projects and course horizon:** persistent multi-week work and dependencies, available progressively; not a mandatory giant dashboard.
+- **Control:** pause/resume, scoped review requests, edit/take over/hand back, AI mode and account/model status; expandable diagnostics for failures.
+- Keyboard/accessible semantics, readable typography, clear uncertain/blocked status, responsive compact and full window. Premium polish is important; specific CSS library, visual theme, animation stack and layout are design freedoms.
+- The interface reports what the process actually did, not theatrical invented "thinking" or false submission confirmations.
+
+## 8. Deployment, safety and recovery
+
+Local machine/OS service/tray may run while window is closed and computer awake. Electron shell must not be the only container for long-running work if process death would terminate jobs; a separately managed process is the preferred starting answer. Auto-start is a product target, not magical execution while powered off. UI connects through secure local IPC/loopback (avoid exposing private data on public interfaces).
+
+Use durable writes, bounded retries and a lightweight queue. Preserve a recoverable checkpoint at meaningful task stages and atomic transition states. Local folder version snapshots or Git are engineering options. Implement Windows first; do not add cloud service, complex job fabric, native installer work or multi-OS package before the core vertical slice.
+
+## 9. Implementation agent freedom and change control
+
+**Invariants:** OpenCode-free-only full vertical slice, zero unapproved charges, read-only source access/no automated school submissions, durable recovery, real local artifacts, low-interruption UI, authentic human obligations.
+
+**Recommended architecture, not mandatory internal implementation:** Electron, React/TS, Node/TS agent, SQLite, Playwright/authorized APIs and local folders. The implementing AI may improve process boundaries, packages, DB interfaces, worker protocol, test methods and internal UI structure. Make the smallest useful coherent design; write a 3–10-line decision note in `docs/DECISIONS.md` if a significant preferred architecture choice changes. No approval meeting or new research batch for routine engineering decisions.
+
+Build toward actual autonomous preparation, not an application shell with fake task data as the only deliverable.
