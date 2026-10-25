@@ -1,7 +1,0 @@
-PASS test_takeover_cancels_and_blocks
-PASS test_source_change_reopens_not_overwrites
-PASS test_human_edit_invalidates_pending_patch
-PASS test_delegate_means_propose_not_apply
-PASS test_naive_offset_anchor_fails
-FALSIFICATION naive raw-offset anchor now points to: 'ading\nIntro\nTarg'
-IMPLICATION use stable structural region IDs + content/source digests, not raw offsets, for takeover boundaries

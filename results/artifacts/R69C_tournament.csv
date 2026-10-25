@@ -1,8 +1,0 @@
-design,coverage,privacy_security,maintainability,portability,performance,zero_extra_cost,notes
-No-build: school Gemini + native LMS/manual checks,3,5,5,4,2,5,Conditional: admin/edition; manual; no background completeness
-Remote read-only Classroom MCP,4,2,3,4,4,3,Broad formal/API coverage; remote tokens/data; Drive scope can be restricted
-Browser-first extension/agent,4,2,2,3,4,5,Sees rendered-only content; prompt-injection/DOM drift; user/browser must be active
-Small local REST collector,3,5,5,5,5,5,Official read-only APIs; misses generic comments/browser-only content
-Local hybrid airlock (API + capture lens),5,5,4,4,4,5,Best combined coverage/minimization; more engineering
-Radical manual capture + local proof ledger,3,5,5,5,3,5,No broad credentials; high user capture burden; strong privacy
-Official Google Classroom MCP preview,4,3,2,4,4,4,Developer Preview; mixed read/write tools; not stable production baseline

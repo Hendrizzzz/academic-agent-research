@@ -1,26 +1,21 @@
-# Academic Agent — Instructions for Coding Implementers
+# Coding Agent Instructions — Academic Agent
 
-**Build the actual app now.** This private repository contains completed research, but the old `LUNA_HANDOFF.md`, research manifests and operator logs are not an implementation queue.
-
-## Context
-
-Read `docs/DECISIONS.md` and your assigned task/current source code first. For the **first architectural/vertical-slice task**, inspect the relevant `docs/IMPLEMENTATION_HANDOFF.md`, PRD, SDD, TDD and sanitized `docs/RECONNAISSANCE_FINDINGS.md`. For later focused fixes, load the **relevant sections only**. Do not routinely load 316 research reports, raw private Classroom data or old chat logs. Provide adequate context for quality; don't arbitrarily truncate task-relevant rubrics.
+**Build the real application.** This is not a research task queue or a mock dashboard project. Read [docs/DECISIONS.md](docs/DECISIONS.md) and the assigned task/current code first. Use relevant portions of PRD, SDD and TDD when needed; broad first-architecture tasks can read them in full.
 
 ## Locked outcomes
 
-- Premium, autonomous academic **preparation**, not a task tracker or chatbot only: read authorized Classroom Classwork/Stream/PDF requirements, create and verify real locally saved artifacts, handle updates, and resume semester-long projects.
-- **Actual OpenCode-free-only full execution** from the first vertical slice, with dynamic free-model discovery and fallback. Default intelligently uses eligible free models; Codex optional only when the user enables it and useful. **Every actual OpenCode model call** (primary, child/subagent, helper/small, maintenance/compaction, provider fallback) must be verified zero-charge. No new paid services.
-- Read-only school access and **no automatic attach, stage, upload, Turn In, submit, post or send**. Student reviews/submits local work. Never fabricate human attendance, first-person experiences, personal photos/handwriting or teammate actions.
-- Durable project state and evidence, authentic source coverage, real academic quality checks, local output and restart recovery. UI should provide Today/Folio/Needs you/**Upcoming**, real previews, revision and take-over.
+- A premium autonomous **coursework preparation** assistant: reads authorized Classroom sources including Stream/PDFs, interprets changing requirements, researches and builds **actual editable local artifacts**, verifies substance, preserves semester context and resumes after restarts.
+- Dynamic, **OpenCode-free-only** end-to-end execution. Free status covers **all effective model routes** (primary, subagent, small/helper, maintenance/compaction and fallbacks), not just the visible main model. No silent paid calls. Codex is optional and only used when the student enables it.
+- **Read-only school integration; no automated attaching, uploading, Turn In, external submission or posting.** Genuine human participation and personal evidence may not be fabricated. Protect school data and credentials.
+- An accessible, beautiful **Today / Folio / Needs you / Upcoming** UI with real source evidence, deliverable previews, revision/takeover and clear blocked states.
+- Quality-first **agentic intelligence with usage awareness**: OpenCode native agents/subagents and sufficient relevant context, efficient reuse of unchanged work, adaptive specialist review when beneficial—not artificial one-agent/tiny-prompt rules.
 
-## Engineering approach
+## Design freedom
 
-Reuse **OpenCode's native agent/subagent/tool/permission/context capabilities** as the starting AI reasoning engine; don't build a second general agent framework. The app handles source evidence, durable job state, permitted providers, project files, document/visual/code verification and a low-interruption desktop UI.
+Preferred initial stack: Electron/React/TypeScript desktop; separately managed Node/TypeScript background process; SQLite and local files; direct OpenCode CLI/native agents; optional Codex; read-only Classroom API/browser access. **These implementation means are changeable.** Product behavior and observable SDD contracts are binding. Don't build a second general agent framework, model gateway or elaborate multi-repo infrastructure without a real need.
 
-Prefer Windows-first Electron/React/TypeScript + independently managed Node local agent + SQLite/folders + direct OpenCode CLI + optional Codex + authorized read-only APIs/browser. These are **selected defaults, not immutable code design**. Exact OpenCode config version, libraries, IPC, job model, model ranking, UI composition and agent strategy are the implementer's responsibility. No mandatory OmniRoute/9Router, standing swarm or context service.
+## First meaningful implementation milestone
 
-Be intelligent with usage: deterministic checks for unchanged/mechanical work, but rich relevant context, additional capable agents and deeper review for difficult projects when beneficial. Don't enforce one-worker, tiny prompts, or a universal retry count. Use the student's Codex allowance thoughtfully, not indiscriminately.
+Run an **actual current free OpenCode model** on an authorized assignment packet, create a real editable file, check rubric and render/format, show it for review, preserve state through a restart/model disappearance, and demonstrate that no unapproved paid route or school write occurs. If live school authentication is blocked, use clearly identified sanitized input and report that limit, not fake connected results.
 
-**First complete milestone:** genuine eligible OpenCode-free-only task → real editable local artifact → substantive/format verification → usable desktop review and revision → saved checkpoint/restart → no charged model route or school-account write. If school auth is blocked, use clearly labeled authorized/sanitized input, not pretend live connectivity.
-
-**Change policy:** product promises and **observable** SDD contracts are locked as the present specification; ordinary bugs, architecture choices and internal designs should evolve as implementation exposes reality. Record meaningful deviations and update relevant checks. Ask the owner only to change product guarantees, enable school writes or allow spending. Never claim simulated tests prove actual account access.
+Use [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md) to record only genuine progress. Read [docs/RESEARCH_HANDOFF.md](docs/RESEARCH_HANDOFF.md) if project history matters. Consult individual files from the **private** research repo only for concrete technical questions; never paste its full confidential reconnaissance into unrelated contexts.

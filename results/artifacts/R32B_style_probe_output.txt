@@ -1,7 +1,0 @@
-R32B synthetic style contamination probe
-holdout=2 solo reflection fixtures; train=10 mixed-history fixtures
-metric=normalized mean absolute error (lower is better)
-global_all_history: 0.3877
-solo_all_genres: 0.2937
-task_matched_solo: 0.0246
-PASS: provenance+task filtering beat the naive global profile by >2x.

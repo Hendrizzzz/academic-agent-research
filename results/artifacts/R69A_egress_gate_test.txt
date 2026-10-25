@@ -1,3 +1,0 @@
-11 assertions passed
-Scope audit:
-- Broad: can read all Drive files the user can access, not just Classroom-linked files.
