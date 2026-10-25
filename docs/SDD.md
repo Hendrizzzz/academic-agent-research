@@ -4,7 +4,7 @@
 
 ## 1. Architectural decision boundary
 
-**Preferred starting product shape:** Windows-first Electron shell (tray/window/notifications) hosting a React + TypeScript interface; a **separate local Node.js/TypeScript background agent process**; SQLite and organized local project files; OpenCode CLI as the **required first-class, free-model executor**; optional Codex CLI adapter; authorized Classroom/Drive sources through official read APIs when available and constrained browser access when needed; specialist document/rendering tools. **This is a pragmatic default, not a permanent dependency list.**
+**Preferred starting product shape:** Windows-first Electron shell (tray/window/notifications) hosting a React + TypeScript interface; a **separate local Node.js/TypeScript background agent process**; SQLite and organized local project files; OpenCode CLI as the **required first-class, free-model executor**; optional Codex CLI adapter; authorized Classroom/Drive sources through official read APIs when available and constrained browser access when needed; specialist document/rendering tools. **This is a pragmatic default, not a permanent dependency list.** First reuse OpenCode's native primary agents, subagents, permissions and context handling; the app adds academic evidence, semester state, execution boundaries, artifact checks and UI instead of building another general agent framework.
 
 Responsibilities and durable data boundaries matter more than the exact implementation. An equivalent better design may consolidate processes or use different frameworks if it still survives window closure, resumes after restart, delivers a premium UI, respects read-only external access, and supports dynamic OpenCode free models. Do not create separate services/microservices/agent frameworks only to match a diagram.
 
@@ -29,7 +29,7 @@ Responsibilities and durable data boundaries matter more than the exact implemen
 | Source reader | Inspect authorized Classroom work, Stream, relevant comments, Drive links, PDFs and changes; capture source, account identity, timestamp, coverage/blocked state | No access to denied school resources; empty feed is not complete coverage |
 | Requirement interpreter | Convert observations into versioned source-linked obligations, criteria, dates, teacher revisions and confidence | Generated inference is not an official Classroom assignment |
 | Agent-led work coordinator | Let a reasoning lead choose plan, relevant context, suitable workers/tools and verification effort per task; schedule and checkpoint the decisions | Fixed backend task-to-model mapping, artificially short prompts, one worker forever |
-| OpenCode catalog/free gate | Refresh enabled models, verify model/provider/account zero-charge route and usable capabilities, select explicitly | A free-sounding name or stale cache guarantees no bill |
+| OpenCode catalog/free gate | Verify all effective primary, subagent, internal/helper/maintenance and fallback model routes are eligible and zero-charge; select explicitly | A free main-model name guarantees a free entire execution |
 | Worker runner | Invoke selected CLI in scoped project directory, consume events, record outputs/errors/retries, switch worker from checkpoint | Provider/model may mutate school account or silently invoke paid fallback |
 | Artifact toolkit | Use established generators, format checks, rendering and task-specific verification; keep editable source | Successful file write proves rubric correctness |
 | Project store | Persist jobs, source identities, requirement versions, decisions, checkpoints, generated files, review revisions and resumable next steps | Git must be visible to students or chat logs are sufficient memory |
@@ -58,7 +58,7 @@ Avoid a giant chat prompt as authoritative memory. Keep machine-readable state p
 3. **Plan:** choose eligible automatic preparation or an appropriate student/teacher participation handoff. Schedule useful work without needless chat interruptions.
 4. **Reason and route:** a lead agent inspects task difficulty, authoritative evidence, available context, progress, urgency and permitted workers, and chooses an appropriate strategy. It may use a free OpenCode model for the entire task or delegate separable subtasks and verification to additional eligible workers where useful. Prefer deterministic operations where sufficient. Optional Codex is available only when the student enables it and its contribution justifies usage.
 5. **Execute:** place worker in a task-scoped project directory with limited tools and clear required output paths. Worker writes actual artifacts and concise progress/checkpoint notes. Persist stable checkpoints before retrying.
-6. **Verify:** confirm files exist, open/render, pass relevant structural checks (e.g. code tests, presentation readability, spreadsheet formula checks, task-specific evidence), and compare key rubric items to current source versions. Self-review is one signal, not conclusive independent proof.
+6. **Verify:** confirm files exist, open/render and pass relevant structural checks AND examine academic substance: rubric content coverage linked to artifact passages, accuracy of facts/citations/calculations, visual page/slide quality, and tests for code. Use native tools and useful second review adaptively. Self-review is not independent proof; report specific findings and limitations.
 7. **Save/recover:** persist actual local deliverables and review metadata, show "Ready to review" only for the prepared state. If requirements change, invalidate the affected readiness and enqueue scoped revision. A new worker must be able to resume from persisted state.
 8. **Never submit:** There is no v1 external-write phase. No attachment staging, Turn In, form posting, social action or automated email sending.
 
@@ -69,12 +69,12 @@ Representative work states: `DISCOVERED → UNDERSTANDING → READY_TO_PREPARE �
 ### Supported discovery and selection
 - Use **supported OpenCode interfaces**, such as `opencode models --refresh`, `opencode models --verbose`, and/or version-compatible structured SDK/server model data. Parse actual provider/model IDs, capabilities and price metadata rather than hardcode a list. Current official docs: https://docs.opencode.ai/docs/cli/ and https://opencode.ai/v2/docs/models.
 - Refresh at startup, periodically as practical, and on model-not-found/permission/availability failures. Refresh must not erase the last safe project checkpoint.
-- Validate the **specific provider account and route**: enabled, authenticated, allowed data handling, cost definitely zero for all relevant token/cache dimensions, no automatic paid fallback or auto-recharge. A model name containing "free" does not by itself pass. If metadata is missing or contradictory, treat as **UNKNOWN_COST** until verified.
+- Validate the **entire effective provider/account/model route**: main, overridden or inherited subagent models, configured small/helper model, compaction/title/summary and other internal calls, and provider fallback. Enforce zero charge for relevant input/output/cache usage and allowed data handling. A name containing "free" does not pass; unknown/conflicting effective pricing is **UNKNOWN_COST**. If any hidden route cannot be verified, changed or disabled, block that Free-only execution instead of gambling.
 - Match model features to the task: reliable tool use, input modalities, context limits and output format; don't overbuild a quantitative model tournament. A few lightweight success/failure observations can influence routing.
 - Run with an **explicit** model selection, e.g. `opencode run --model <provider/model> --format json ...` if the installed CLI version supports those options. Never depend on OpenCode's implicit default (which may be paid or change). Use a non-shell subprocess with bounded working dir and collected stdout/stderr/exit state.
 - On provider failure/rate limit/disappearance: classify the error; save/keep progress; mark that model temporarily unavailable; refresh catalog; select another eligible free model and resume from the saved checkpoint. Bound retries; wait if none eligible. **Do not use Codex when Free-only mode is selected**.
 - If all free models vanish, the product honestly enters `WAITING_MODEL` with local outputs intact. Automatic adaptation improves resilience; it cannot guarantee perpetual free inference.
-- Prefer a minimal adapter around OpenCode CLI's existing agent loop. Allow useful **dynamic delegation and parallel independent subtasks**, but do not require a permanent swarm, custom inference gateway or complicated orchestration framework for v1.
+- Prefer OpenCode's native agent loop, subagents, tools, permissions and compaction. OpenCode's configuration schema differs across documented/installed versions; detect the installed supported interfaces and merged configuration rather than assume `agent`/`agents` or `tools`/`permission` are interchangeable. Allow useful delegation without a second generic planning framework, permanent swarm or custom inference gateway. References: https://docs.opencode.ai/docs/agents/ and https://docs.opencode.ai/docs/config/.
 
 ### Optional Codex path
 A separate adapter may invoke legitimately available Codex CLI via supported user account authentication and current plan capacity. It is never a precondition for OpenCode-free-only mode. No assumption of OpenAI API credits from a ChatGPT Plus plan.
@@ -84,7 +84,7 @@ Any route with unverified nonzero price or unapproved school-data transmission i
 
 ## 5A. Intelligent context and compute strategy
 
-The system must be **agentic rather than a rigid backend heuristic**. A lead agent can plan, gather the files that matter, inspect task/rubric complexity, choose whether to ask for more evidence, and decide when a helper agent or an additional review genuinely improves the output. A normal program executes those choices, saves intermediate work and enforces absolute permissions and no-new-charge constraints.
+The system must be **agentic rather than a rigid backend heuristic**. Begin with an OpenCode primary agent as the lead, using native tools, subagents, context management and scoped academic instructions. It decides context/research/verification depth and useful delegation. The application supplies source records, durable context and checkpointing, artifact adapters, explicit cost/privacy/permission gates and UI. Build extra agent infrastructure only for observed missing capability.
 
 - **Right-sized context:** pass the full relevant instructions/rubric, current source revisions, project checkpoint, related artifacts and file paths. If a long project requires large context, provide it. Do not repeatedly send the entire semester or chat transcript when it adds no value.
 - **Adaptive compute:** simple changes can skip AI or use a lightweight worker; substantial research/code/design may need several phases, specialist subagents or deep verification. Do not hardcode universal caps such as exactly one agent or two revisions. Avoid unbounded loops by assessing actual improvements and remaining budget.
@@ -100,11 +100,16 @@ The system must be **agentic rather than a rigid backend heuristic**. A lead age
 - Separate account identity from "no results" and expose inaccessible/old source statuses in UI. Keep original reconnaissance in the private repo as research evidence, not a live sync source.
 - No external write capabilities in v1, even when a model generates instructions to do so. Restrict remote tool/MCP permissions as needed; local workspace output is authorized.
 
+### Personalized context contract
+
+Preserve sourced, user-editable **student → course → project** context. Task-specific current authoritative instructions win over older course conventions and speculative global preferences; keep teacher feedback and student corrections with dates, provenance and reversal. Store small structured state/filenames rather than giant saved chat transcripts. Let native file-capable agents retrieve more relevant context when a task requires it; no dedicated vector store for the first version.
+
+
 ## 7. UI/UX contract, with freedom to design
 
 Start from the **Marginalia** interaction idea, but do not copy a rigid mockup. The main feeling is: **a brilliant assistant leaves finished work and a short brief; the student reviews, marks up, and answers when needed.**
 
-- **Today:** concise briefing and genuine actionable groups (Needs you, Ready to review, Changed), with quiet agent activity.
+- **Today:** concise briefing with Needs you, Ready to review and Changed, plus directly available **Upcoming / Next 7 days** so routine due work stays discoverable, with quiet agent activity.
 - **Folio:** assignment/project view—source-linked requirements, actual rendered artifact/file, comments/revisions, verification/limitations, open/export to student's editor.
 - **Projects and course horizon:** persistent multi-week work and dependencies, available progressively; not a mandatory giant dashboard.
 - **Control:** pause/resume, scoped review requests, edit/take over/hand back, AI mode and account/model status; expandable diagnostics for failures.
@@ -116,6 +121,13 @@ Start from the **Marginalia** interaction idea, but do not copy a rigid mockup. 
 Local machine/OS service/tray may run while window is closed and computer awake. Electron shell must not be the only container for long-running work if process death would terminate jobs; a separately managed process is the preferred starting answer. Auto-start is a product target, not magical execution while powered off. UI connects through secure local IPC/loopback (avoid exposing private data on public interfaces).
 
 Use durable writes, bounded retries and a lightweight queue. Preserve a recoverable checkpoint at meaningful task stages and atomic transition states. Local folder version snapshots or Git are engineering options. Implement Windows first; do not add cloud service, complex job fabric, native installer work or multi-OS package before the core vertical slice.
+
+### Locked SDD contracts vs flexible design
+
+**Locked observed behavior:** stable task/source identity and freshness; explicit incomplete/blocked source coverage; actual eligible OpenCode-free-only execution including helpers; local read-only school integration; durable recoverable projects and quality-checked editable artifacts; student review/revision and ordinary deadline visibility; no fabricated student facts or accidental charges.
+
+**Strong but revisable initial choice:** Electron/React/TypeScript window, separate Node background engine, SQLite + local folders, native OpenCode CLI agents and optional Codex. **Not locked:** config syntax, model IDs or rankings, process topology and IPC, exact SQL structure, ORM, source connector mechanism, memory retrieval implementation, templates/tools, UI layout and order of milestones. Actual development may expose defects or better approaches: change internals freely while preserving locked behavior, keeping examples/tests synchronized and documenting meaningful deviations. Ask the owner only for changes to locked outcomes, school write access or new spending.
+
 
 ## 9. Implementation agent freedom and change control
 

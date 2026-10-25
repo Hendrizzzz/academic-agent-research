@@ -20,11 +20,11 @@ The goal is **meaningful reduction of student effort**, not merely another task 
 - For an eligible, permitted task, the agent can interpret requirements, gather sources, plan, execute appropriate AI/tool steps, produce files, review against requirements, revise within sensible bounds, and save usable outputs.
 - The **first end-to-end vertical slice must work with OpenCode free models only**, with no Codex dependency. Demonstrate an actual prepared file, not just a plan, task card or raw model reply.
 - Longer-term deliverable goals include DOCX/PDF, PPTX, XLSX, coding projects, referenced research work, and appropriate visuals. Native editing apps and existing specialist generators may be reused; do not build new office editors or an unnecessary general agent framework.
-- Present practical review information: required output, source evidence, artifact path, what was checked, known limitations, and useful revisions. A quality check is not a guarantee of an academic grade.
+- Present practical review information: required output, source evidence, artifact path, what was checked, known limitations, and useful revisions. **Quality checks should inspect substance** as appropriate: rubric coverage with located evidence, factual claims/citation links, calculations, visual layout/readability, and runnable code/tests—not only whether a file opens. A quality check is not a guarantee of an academic grade.
 
 ### P-03 — OpenCode free models are a first-class execution engine
 - Discover *currently enabled and connected* OpenCode models through supported interfaces; refresh on startup, at a reasonable interval, and after availability failures. Never hardcode a permanent model roster.
-- **Free-only means confirmed zero additional monetary charge**, verified for the specific provider/model/account route and all relevant billing dimensions before scheduling. "Free" in a display name is not sufficient. Unknown cost/entitlement means not eligible for automatic free-only execution.
+- **Free-only means confirmed zero additional monetary charge** for the specific effective provider/model/account route. Cover the entire OpenCode session: main agent, inherited/overridden subagent models, configured small/helper models, internal compaction/title/summary calls, and fallbacks. A "Free" name or free main `--model` is not proof that every model call is free. Unknown charge/entitlement is not automatically eligible.
 - Filter by enabled/accessible provider, task-relevant capabilities (tool use, context size, images when needed), configured data-sharing permissions, and recent failures. Select one viable model and invoke it explicitly.
 - If a model disappears, fails or reaches a limit, preserve the latest checkpoint, refresh the catalog, try another confirmed eligible free model, or wait with a clear status. Never silently switch to paid inference.
 - **Modes:** default Balanced/Auto (OpenCode free-first with intelligent, adaptive effort), OpenCode-free-only, and optional Codex-enabled preference (user-authorized). In OpenCode-only mode every supported task—including full generation and review—must be attempted without requiring Codex. A lead agent can select Codex when enabled and the likely quality/efficiency benefit justifies its usage; not every task needs it, and no paid API fallback is allowed.
@@ -38,7 +38,7 @@ The goal is **meaningful reduction of student effort**, not merely another task 
 
 ### P-05 — Student-first interface and control
 - A polished, accessible, responsive, intuitive **desktop** experience inspired by the "Marginalia" concept: calm briefing, actual prepared-file previews, meaningful change information, simple requests for necessary input, and an assignment/project review workspace ("Folio").
-- Student sees **Needs you**, **Ready to review**, **Changed**, plus a way to see all work, courses, long-term projects, source evidence and diagnostics when wanted. Exact layout, animations and component system may improve during implementation.
+- Student sees **Needs you**, **Ready to review**, **Changed**, and easily accessible **Upcoming / Next 7 days** so a calm exception-focused screen never hides routine deadlines; plus all work, courses, long-term projects, source evidence and diagnostics when wanted. Exact layout, animations and component system may improve during implementation.
 - Allow pause/resume, per-task autonomy preferences, open-file, request revisions, edit/take over/hand back, and corrections to mistaken requirements without learning technical agent internals.
 - Do not require supervision of a visible swarm of agents, daily manual maintenance, or repeated prompting for routine steps. Important errors must be actionable, not buried in logs.
 
@@ -64,6 +64,14 @@ The goal is **meaningful reduction of student effort**, not merely another task 
 - Distinguish useful reasoning from avoidable repetition. Deterministic scanning/unchanged file checks need no LLM; complex creation or verification can justify heavier reasoning. Dynamically adapt to observed quality, failures, urgency and available quotas without guessing exact remaining token balances.
 - Maintain hard permission, cost and read-only source boundaries in ordinary code. The backend **supports** strategy; the agent **reasons about** strategy. Balanced mode must remain capable and responsive even while respecting ₱0 extra spend and explicit Codex permission.
 
+### P-10 — Personalization and sufficient project context
+
+- Keep lightweight, **editable and reversible** context at three levels: verified student-wide preferences (format, working conventions), course/teacher instructions and genuine feedback, and project-specific sources, rubrics, versions, decisions, artifacts and checkpoints.
+- Tie important memories to provenance and actual student corrections; do not permanently learn guesses or fabricate personal work.
+- Give the agent all **relevant** source material required for quality, including entire rubrics or longer context when justified. Reuse existing files/checkpoints rather than indiscriminately pasting historical conversations or unrelated classes.
+- Implement with local files/SQLite and native agent file access first; no required vector database or second memory service.
+
+
 ## 3. First implementation target (one useful vertical slice)
 
 A real Windows desktop experience with a functioning local background engine and durable project storage that:
@@ -86,6 +94,6 @@ Use sanitized fixtures for testing. Coverage beyond formal cards and reliable pr
 
 Success means the app can **find meaningful work, prepare substantial useful artifacts without manual step-by-step prompting, remember/recover, show honest source/output evidence, and remain pleasant and inexpensive to use**.
 
-**Locked:** student-facing outcomes and explicit non-submission/cost boundaries. **Preferred but revisable:** Windows-first Electron/React/TypeScript shell, separately running Node/TypeScript agent, SQLite, local folders, Playwright plus supported Classroom APIs, specialist Python/CLI tools, Marginalia-inspired UX. **Open to coding agents:** exact framework versions, process/IPC details, DB layer, scheduling algorithms, model adapter implementation, file versioning, UI component library and implementation order. Change a preferred choice only if the replacement serves the same user outcomes materially better; record the reason in `docs/DECISIONS.md`, don't quietly shrink autonomy.
+**Locked:** student-facing outcomes, non-submission and cost boundaries, and SDD observable source/worker/recovery/artifact contracts. **Not locked:** the exact API calls, OpenCode agent definitions, scheduling algorithms, framework versions, folder structures, or process layout. **Preferred but revisable:** Windows-first Electron/React/TypeScript shell, separately running Node/TypeScript agent, SQLite, local folders, Playwright plus supported Classroom APIs, specialist Python/CLI tools, Marginalia-inspired UX. **Open to coding agents:** exact framework versions, process/IPC details, DB layer, scheduling algorithms, model adapter implementation, file versioning, UI component library and implementation order. Change a preferred choice only if the replacement serves the same user outcomes materially better; record the reason in `docs/DECISIONS.md`, don't quietly shrink autonomy.
 
 No new multi-week research or no-build competition is a prerequisite. Basic integration, free-cost, generated-file, read-only, and restart checks are ordinary implementation work.
