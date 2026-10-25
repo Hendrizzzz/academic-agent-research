@@ -1,0 +1,83 @@
+{
+  "method": "Automated Playwright in headless Chromium, viewport 390x844, with local HTML injected into about:blank per case. Counts are observed DOM clicks/keydowns, not human performance. Each case begins at the resting card and excludes app-launch time. Note text was filled programmatically (paste-equivalent); its entry cost is excluded. Elapsed times are automation execution durations, not human task times.",
+  "cases": [
+    {
+      "case": "discover_next_from_open",
+      "clicks": 0,
+      "keydowns": 0,
+      "typed_keys": 0,
+      "elapsed_automation_ms": 29,
+      "passed": true
+    },
+    {
+      "case": "begin_work",
+      "clicks": 1,
+      "keydowns": 0,
+      "typed_keys": 0,
+      "elapsed_automation_ms": 60.7,
+      "passed": true
+    },
+    {
+      "case": "record_progress",
+      "clicks": 2,
+      "keydowns": 0,
+      "typed_keys": 0,
+      "elapsed_automation_ms": 103.5,
+      "passed": true
+    },
+    {
+      "case": "discover_unlisted_deadline",
+      "clicks": 1,
+      "keydowns": 0,
+      "typed_keys": 0,
+      "elapsed_automation_ms": 62.8,
+      "passed": true
+    },
+    {
+      "case": "focus_date_conflict",
+      "clicks": 2,
+      "keydowns": 0,
+      "typed_keys": 0,
+      "elapsed_automation_ms": 98.7,
+      "passed": true
+    },
+    {
+      "case": "capture_with_paste",
+      "clicks": 0,
+      "keydowns": 2,
+      "typed_keys": 1,
+      "elapsed_automation_ms": 33.6,
+      "passed": true
+    },
+    {
+      "case": "record_verified_submission",
+      "clicks": 3,
+      "keydowns": 0,
+      "typed_keys": 0,
+      "elapsed_automation_ms": 131.9,
+      "passed": true
+    },
+    {
+      "case": "blocked_unconfirmed_submission",
+      "clicks": 2,
+      "keydowns": 0,
+      "typed_keys": 0,
+      "elapsed_automation_ms": 85.2,
+      "passed": true
+    }
+  ],
+  "median_clicks": 1.5,
+  "median_automation_ms": 74,
+  "responsive_checks": [
+    {
+      "width_css_px": 320,
+      "horizontal_overflow": false,
+      "buttons_under_24px": []
+    },
+    {
+      "width_css_px": 390,
+      "horizontal_overflow": false,
+      "buttons_under_24px": []
+    }
+  ]
+}
