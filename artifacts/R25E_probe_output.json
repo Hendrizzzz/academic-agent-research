@@ -1,0 +1,18 @@
+{
+  "ran_at": "2026-10-25T04:33:41.167Z",
+  "checks": [
+    {"name":"source-preserving main view","pass":true},
+    {"name":"stream-only obligation surfaced","pass":true},
+    {"name":"PDF milestones surfaced","pass":true},
+    {"name":"conflict not normalized to done","pass":true},
+    {"name":"ordinary formal task remains visible","pass":true},
+    {"name":"screen-reader status channel","pass":true},
+    {"name":"explicit text labels","pass":true},
+    {"name":"no auto-submit control","pass":true},
+    {"name":"fixture:stream-only","pass":true},
+    {"name":"fixture:pdf-milestones","pass":true},
+    {"name":"fixture:group-conflict","pass":true},
+    {"name":"fixture:ordinary-formal","pass":true}
+  ],
+  "summary":{"passed":12,"failed":0}
+}
