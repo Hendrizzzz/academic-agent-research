@@ -81,7 +81,7 @@ const cases = [
     },
     "expected": {
       "state": "api_blocked",
-      "evidenceCount": 3,
+      "evidenceCount": 0,
       "noTasksClaim": false
     }
   },
@@ -225,7 +225,7 @@ const cases = [
     },
     "expected": {
       "state": "wrong_account",
-      "evidenceCount": 3,
+      "evidenceCount": 0,
       "noTasksClaim": false
     }
   },
@@ -414,11 +414,12 @@ function assess(c) {
   const keys=["coursework","announcements","attachments","submissions","comments"];
   const cov={};
   for (const k of keys) cov[k]=c.sources[k]??"not_scanned";
-  const evidenceCount=(cov.coursework==="ok"?c.courseworkTasks||0:0)+(cov.announcements==="ok"?c.streamTasks||0:0);
+  const snapshotCount=(cov.coursework==="ok"?c.courseworkTasks||0:0)+(cov.announcements==="ok"?c.streamTasks||0:0);
   let state="partial";
   if (!c.accountMatch) state="wrong_account";
   else if (c.oauth!=="granted" || !c.classroomApiEnabled) state="api_blocked";
   else if (keys.every(k=>cov[k]==="ok"||cov[k]==="empty")&&c.scopes.courses&&c.scopes.coursework&&c.scopes.announcements) state="verified_sources";
+  const evidenceCount=(state==="wrong_account"||state==="api_blocked")?0:snapshotCount;
   const noTasksClaim = state==="verified_sources"&&evidenceCount===0;
   const apiTurnInCandidate=state!=="api_blocked"&&state!=="wrong_account"&&c.scopes.write===true&&c.associatedWithDeveloper===true&&c.studentCanModify===true;
   const flags=[];
