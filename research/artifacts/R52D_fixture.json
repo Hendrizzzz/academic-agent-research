@@ -1,0 +1,17 @@
+{
+  "investigation_date": "2026-10-25",
+  "source": "anonymized synthetic fixture derived from observed multi-course patterns; no private names, URLs, grades, or text copied",
+  "baseline": {"courses": 8, "formal_tasks": 48, "missing": 14},
+  "tasks": [
+    {"id":"t1","course":"Course A","title":"Week 10 activity report","due":"2026-10-26T23:59:00+08:00","state":"assigned","source":"classwork","flags":["human-evidence"],"actionable":true,"priority":1},
+    {"id":"t2","course":"Course B","title":"One-page essay","due":"2026-10-30T23:59:00+08:00","state":"unverified","source":"stream","flags":["stream-only","ai-restricted"],"actionable":true,"priority":2},
+    {"id":"t3","course":"Course C","title":"Midterm project","due":"2026-11-03T23:59:00+08:00","state":"assigned","source":"classwork+pdf","flags":["multi-stage"],"actionable":true,"priority":3},
+    {"id":"t4","course":"Course D","title":"Prelim exam","due":"2026-10-18T23:59:00+08:00","state":"graded","source":"detail+todo","flags":["status-conflict"],"actionable":false,"priority":99},
+    {"id":"t5","course":"Course E","title":"Group presentation","due":"2026-10-21T23:59:00+08:00","state":"turned-in","source":"detail+comment","flags":["group-one-uploader","no-own-attachment"],"actionable":false,"priority":99},
+    {"id":"t6","course":"Course F","title":"Prelim quiz","due":null,"state":"assigned","source":"classwork+external-form","flags":["missing-deadline"],"actionable":true,"priority":4},
+    {"id":"t7","course":"Course G","title":"Final project proposal","due":"2026-11-07T23:59:00+08:00","state":"planned","source":"pdf","flags":["future-milestone","not-formal-card"],"actionable":true,"priority":5},
+    {"id":"t8","course":"Course H","title":"Personal reflection","due":"2026-10-30T23:59:00+08:00","state":"assigned","source":"classwork","flags":["human-only","handwritten"],"actionable":true,"priority":6}
+  ],
+  "coverage": ["classwork","stream","comments","linked-files","todo"],
+  "critical_signals": ["t1","t2","t4","t6","t7"]
+}
