@@ -1,0 +1,188 @@
+{
+  "investigated_at": "2026-10-25T00:59:04.552129+00:00",
+  "fixtures": {
+    "pass_clean_no_lock": {
+      "head_sha": "8148009e202b1065363eb1fd27038cfe1bd22260",
+      "manifest": [
+        "pyproject.toml"
+      ],
+      "lockfiles": [],
+      "devcontainer": false,
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "workflow_lock_present": false,
+      "action_refs": [
+        {
+          "action": "actions/checkout",
+          "ref": "v4"
+        }
+      ],
+      "mutable_action_refs": [
+        {
+          "action": "actions/checkout",
+          "ref": "v4"
+        }
+      ],
+      "test": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      },
+      "working_tree_clean": true,
+      "upstream_known": true,
+      "ahead": 0,
+      "behind": 0,
+      "requires_e2e": false,
+      "e2e_receipt_present": false,
+      "blockers": [],
+      "warnings": [
+        "no_detected_dependency_lockfile",
+        "no_devcontainer",
+        "workflow_dependencies_not_locked"
+      ],
+      "ready_for_submission_review": true
+    },
+    "pass_but_dirty": {
+      "head_sha": "b830f7f285dc4a31ee34aea536d5830df9bbac98",
+      "manifest": [
+        "pyproject.toml"
+      ],
+      "lockfiles": [
+        "uv.lock"
+      ],
+      "devcontainer": false,
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "workflow_lock_present": false,
+      "action_refs": [
+        {
+          "action": "actions/checkout",
+          "ref": "v4"
+        }
+      ],
+      "mutable_action_refs": [
+        {
+          "action": "actions/checkout",
+          "ref": "v4"
+        }
+      ],
+      "test": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      },
+      "working_tree_clean": false,
+      "upstream_known": true,
+      "ahead": 0,
+      "behind": 0,
+      "requires_e2e": false,
+      "e2e_receipt_present": false,
+      "blockers": [
+        "working_tree_dirty"
+      ],
+      "warnings": [
+        "no_devcontainer",
+        "workflow_dependencies_not_locked"
+      ],
+      "ready_for_submission_review": false
+    },
+    "pass_but_unpushed": {
+      "head_sha": "e0a3b0f808b4922572bfec69b5bb495a4c292184",
+      "manifest": [
+        "pyproject.toml"
+      ],
+      "lockfiles": [
+        "uv.lock"
+      ],
+      "devcontainer": false,
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "workflow_lock_present": false,
+      "action_refs": [
+        {
+          "action": "actions/checkout",
+          "ref": "v4"
+        }
+      ],
+      "mutable_action_refs": [
+        {
+          "action": "actions/checkout",
+          "ref": "v4"
+        }
+      ],
+      "test": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      },
+      "working_tree_clean": true,
+      "upstream_known": true,
+      "ahead": 1,
+      "behind": 0,
+      "requires_e2e": false,
+      "e2e_receipt_present": false,
+      "blockers": [
+        "unpushed_commits"
+      ],
+      "warnings": [
+        "no_devcontainer",
+        "workflow_dependencies_not_locked"
+      ],
+      "ready_for_submission_review": false
+    },
+    "pass_but_demo_missing": {
+      "head_sha": "b12d3cb1a3b4be7e9a5b8ccaa77416374459086b",
+      "manifest": [
+        "pyproject.toml"
+      ],
+      "lockfiles": [
+        "uv.lock"
+      ],
+      "devcontainer": false,
+      "ci_workflows": [
+        ".github/workflows/ci.yml"
+      ],
+      "workflow_lock_present": false,
+      "action_refs": [
+        {
+          "action": "actions/checkout",
+          "ref": "v4"
+        }
+      ],
+      "mutable_action_refs": [
+        {
+          "action": "actions/checkout",
+          "ref": "v4"
+        }
+      ],
+      "test": {
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+      },
+      "working_tree_clean": true,
+      "upstream_known": true,
+      "ahead": 0,
+      "behind": 0,
+      "requires_e2e": true,
+      "e2e_receipt_present": false,
+      "blockers": [
+        "required_demo_evidence_missing"
+      ],
+      "warnings": [
+        "no_devcontainer",
+        "workflow_dependencies_not_locked"
+      ],
+      "ready_for_submission_review": false
+    }
+  },
+  "summary": {
+    "fixtures": 4,
+    "tests_passing": 4,
+    "ready_for_submission_review": 1,
+    "false_ready_if_only_tests_used": 3
+  }
+}
