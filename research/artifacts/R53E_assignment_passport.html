@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R53E Assignment Passport prototype</title>
+<style>
+:root { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+.skip { position: absolute; left: 0.5rem; top: 0.5rem; transform: translateY(-200%); padding: .75rem 1rem; background: Canvas; color: CanvasText; z-index: 10; }
+.skip:focus { transform: none; }
+header, main { width: min(70rem, 100%); margin-inline: auto; padding: 1rem; }
+header { border-bottom: 1px solid CanvasText; }
+h1 { font-size: clamp(1.5rem, 5vw, 2.4rem); margin: 0 0 .5rem; }
+.intro { max-width: 68ch; }
+fieldset { margin: 1rem 0; padding: .75rem; }
+.mode-options { display: flex; flex-wrap: wrap; gap: .75rem; }
+.mode-options label, button, a.action { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; padding: .55rem .8rem; border: 1px solid currentColor; border-radius: .4rem; text-decoration: none; }
+input[type="radio"] { inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: .5rem; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+#mode-status { min-height: 1.5em; font-weight: 600; }
+.task-list { display: grid; gap: 1rem; }
+.passport { border: 2px solid currentColor; border-radius: .6rem; padding: 1rem; overflow-wrap: anywhere; }
+.passport h2 { margin-top: 0; font-size: 1.3rem; }
+.passport .state { font-weight: 700; margin: .2rem 0 .8rem; }
+dl { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr; gap: .45rem .8rem; margin: 0; }
+dt { font-weight: 700; }
+dd { margin: 0; min-width: 0; }
+.source-wording { margin-top: 1rem; }
+.source-wording summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 650; }
+.source-wording blockquote { margin-inline: 0; border-inline-start: .3rem solid currentColor; padding-inline-start: .8rem; max-width: 68ch; }
+[data-mode-only="source"] { display: none; }
+body.source-mode [data-mode-only="source"] { display: block; }
+body.source-mode [data-mode-only="plain"] { display: none; }
+.notice { border-inline-start: .35rem solid currentColor; padding: .7rem 1rem; margin: 1rem 0; max-width: 68ch; }
+@media (max-width: 32rem) {
+  header, main { padding: .75rem; }
+  dl { grid-template-columns: 1fr; gap: .1rem; }
+  dd { margin-bottom: .55rem; }
+  .mode-options { flex-direction: column; }
+  .mode-options label { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body class="plain-mode">
+<a class="skip" href="#tasks">Skip to assignments</a>
+<header>
+  <h1>Assignment Passport</h1>
+  <p class="intro">A de-identified prototype. Every view is generated from the same verified task facts. Plain language may shorten labels and sentences, but it must not change critical facts.</p>
+  <fieldset>
+    <legend>Reading view</legend>
+    <div class="mode-options">
+      <label><input type="radio" name="mode" value="plain" checked>Plain facts</label>
+      <label><input type="radio" name="mode" value="source">Teacher wording + facts</label>
+    </div>
+  </fieldset>
+  <p id="mode-status" role="status" aria-live="polite">Plain facts view selected.</p>
+</header>
+<main id="tasks" tabindex="-1">
+  <div class="notice"><strong>Coverage note:</strong> This prototype shows four evidence patterns, not a claim that all coursework has been found.</div>
+  <section class="task-list" aria-label="Assignment passports">
+    <article class="passport" data-task="stream-essay" data-critical="one-page essay|October 30, 2026|Stream post|submission state not visible">
+      <h2>One-page essay</h2>
+      <p class="state">Needs submission-state check</p>
+      <dl>
+        <dt>Do</dt><dd data-critical-value>Write a one-page essay.</dd>
+        <dt>Due</dt><dd><time data-critical-value datetime="2026-10-30T23:59">October 30, 2026</time></dd>
+        <dt>Turn in</dt><dd data-critical-value>Submission state not visible in the inspected Classroom view.</dd>
+        <dt>Source</dt><dd data-critical-value>Stream post</dd>
+        <dt>Why shown</dt><dd>Actionable work was announced outside formal assignment cards.</dd>
+      </dl>
+      <details class="source-wording" data-mode-only="source">
+        <summary>Show source note</summary>
+        <blockquote>De-identified source record: an actionable one-page essay was found in a course Stream announcement, with an October 30 due date; a Classroom submission state was not visible.</blockquote>
+      </details>
+    </article>
+
+    <article class="passport" data-task="pdf-project" data-critical="at least three ranked proposals|November 3|November 6, 2026|approval|required before proceeding|linked PDF">
+      <h2>Final project — proposal stage</h2>
+      <p class="state">Upcoming milestone from a file, not a formal card</p>
+      <dl>
+        <dt>Do</dt><dd data-critical-value>Submit at least three ranked proposals.</dd>
+        <dt>When</dt><dd><time data-critical-value datetime="2026-11-03">November 3</time>–<time data-critical-value datetime="2026-11-06">November 6, 2026</time></dd>
+        <dt>Before next stage</dt><dd data-critical-value>Approval is required before proceeding.</dd>
+        <dt>Source</dt><dd data-critical-value>Linked PDF</dd>
+        <dt>Why shown</dt><dd>The project schedule exists in a document even though no matching formal assignment card was visible.</dd>
+      </dl>
+      <details class="source-wording" data-mode-only="source">
+        <summary>Show source note</summary>
+        <blockquote>De-identified source record: project guidelines specify a proposal window of November 3–6 and require at least three ranked proposals; approval is required before later work proceeds.</blockquote>
+      </details>
+    </article>
+
+    <article class="passport" data-task="conflict" data-critical="status conflict|To-do|assignment detail|verify before claiming missing or complete">
+      <h2>Exam record</h2>
+      <p class="state">Status conflict — do not auto-resolve</p>
+      <dl>
+        <dt>Do</dt><dd>Nothing new is asserted from the conflict alone.</dd>
+        <dt>Status</dt><dd data-critical-value>Status conflict between To-do and assignment detail.</dd>
+        <dt>Next step</dt><dd data-critical-value>Verify before claiming missing or complete.</dd>
+        <dt>Sources</dt><dd><span data-critical-value>To-do</span> and <span data-critical-value>assignment detail</span></dd>
+      </dl>
+      <details class="source-wording" data-mode-only="source">
+        <summary>Show source note</summary>
+        <blockquote>De-identified source record: two Classroom surfaces disagreed about the same exam's state. The prototype preserves the disagreement instead of choosing one silently.</blockquote>
+      </details>
+    </article>
+
+    <article class="passport" data-task="group" data-critical="group member uploaded|student marked the task turned in|no own attachment|required evidence can differ from individual upload">
+      <h2>Group presentation</h2>
+      <p class="state">Group handoff evidence differs from individual attachment evidence</p>
+      <dl>
+        <dt>Evidence</dt><dd data-critical-value>A group member uploaded the shared file.</dd>
+        <dt>Your Classroom action</dt><dd data-critical-value>Student marked the task turned in.</dd>
+        <dt>Your own attachment</dt><dd data-critical-value>No own attachment was present in the observed record.</dd>
+        <dt>Meaning</dt><dd data-critical-value>Required evidence can differ from individual upload.</dd>
+      </dl>
+      <details class="source-wording" data-mode-only="source">
+        <summary>Show source note</summary>
+        <blockquote>De-identified source record: a team presentation was turned in after another member uploaded the shared PDF; lack of an individual attachment was not equivalent to non-completion.</blockquote>
+      </details>
+    </article>
+  </section>
+</main>
+<script>
+const radios = document.querySelectorAll('input[name="mode"]');
+const status = document.getElementById('mode-status');
+for (const radio of radios) {
+  radio.addEventListener('change', () => {
+    const source = radio.value === 'source';
+    document.body.classList.toggle('source-mode', source);
+    document.body.classList.toggle('plain-mode', !source);
+    status.textContent = source ? 'Teacher wording and facts view selected.' : 'Plain facts view selected.';
+  });
+}
+</script>
+</body>
+</html>
