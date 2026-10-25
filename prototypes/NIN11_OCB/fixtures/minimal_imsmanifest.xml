@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest xmlns="http://www.imsglobal.org/xsd/imsccv1p1/imscp_v1p1" identifier="course-abc">
+  <organizations>
+    <organization identifier="org-1">
+      <title>Portable History</title>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="res-1" type="webcontent" href="week1.html">
+      <file href="week1.html"/>
+    </resource>
+    <resource identifier="res-2" type="imswl_xmlv1p1" href="https://example.edu/reading"/>
+  </resources>
+</manifest>
