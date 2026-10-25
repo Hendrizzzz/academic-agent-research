@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUX10 Prototype Tournament</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#15171a;background:#f4f5f7}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}
+.shell{max-width:1180px;margin:0 auto;padding:28px}.header{display:flex;gap:18px;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#646b75;font-weight:700}h1{font-size:30px;margin:4px 0 0;letter-spacing:-.035em}
+.note{max-width:550px;color:#5f6670;line-height:1.45;font-size:14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid #d7dbe0;background:white;border-radius:999px;padding:9px 14px}.tab[aria-selected="true"]{background:#17191c;color:white;border-color:#17191c}
+.stage{background:white;border:1px solid #dcdfe4;border-radius:22px;min-height:650px;box-shadow:0 18px 50px rgba(20,25,35,.07);overflow:hidden}.panel{display:none}.panel.active{display:block}
+.label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6a717b}.badge{font-size:11px;border-radius:999px;padding:5px 8px;background:#eef0f2;white-space:nowrap}
+.badge.warn{background:#fff1cf}.badge.ok{background:#e9f5ee}.badge.block{background:#f7e8e8}.btn{border:1px solid #d8dce2;background:white;border-radius:10px;padding:8px 10px}
+.btn.primary{background:#17191c;color:white;border-color:#17191c}.muted{color:#6d747d}.small{font-size:12px}.divider{height:1px;background:#eceef1;margin:14px 0}
+.browser{display:grid;grid-template-columns:1fr 390px;min-height:650px}.lms{padding:28px;background:#fafafa;border-right:1px solid #e5e7eb}
+.lms-card{background:white;border:1px solid #e1e4e8;border-radius:14px;padding:18px;max-width:620px}.fake-line{height:10px;background:#e8eaed;border-radius:8px;margin:9px 0}
+.w70{width:70%}.w85{width:85%}.w45{width:45%}.sidecar{padding:20px;display:flex;flex-direction:column;gap:14px}.side-head{display:flex;justify-content:space-between;align-items:center}
+.slip{border:1px solid #dfe3e8;border-radius:14px;padding:14px;background:white}.slip strong{display:block;margin:5px 0}.slip-row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.source{font-size:12px;color:#636b75;margin-top:8px}.coverage{margin-top:auto;background:#f7f8f9;border-radius:14px;padding:14px}.covrow{display:flex;justify-content:space-between;padding:5px 0;font-size:12px}
+.dispatch-wrap{min-height:650px;display:grid;place-items:center;padding:30px;background:linear-gradient(180deg,#f6f7f8,#eceff2)}.postcard{width:min(610px,100%);background:white;border-radius:22px;border:1px solid #dadddf;padding:28px;box-shadow:0 24px 70px rgba(27,31,39,.11)}
+.dispatch-title{font-size:26px;letter-spacing:-.03em;margin:7px 0 22px}.item{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:15px 0;border-top:1px solid #eceef1;align-items:start}
+.num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f0f2f4;font-size:12px;font-weight:800}.item h3{font-size:15px;margin:0 0 3px}.item p{font-size:12px;margin:0;color:#68707a}
+.receipt{margin-top:18px;background:#f5f6f7;border-radius:12px;padding:13px;display:flex;justify-content:space-between;gap:10px}
+.palette-bg{min-height:650px;background:#1f2227;padding:52px 24px}.palette{max-width:780px;margin:0 auto;background:white;border-radius:18px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.search{padding:18px 20px;border-bottom:1px solid #e8eaed;display:flex;gap:12px;align-items:center}.search input{border:0;outline:none;font-size:18px;width:100%;color:#20242a}
+.result{padding:18px 20px;border-bottom:1px solid #eef0f2}.result:hover{background:#fafafa}.result h3{margin:2px 0 5px;font-size:15px}.result p{margin:0;color:#6c737c;font-size:12px}.actions{display:flex;gap:8px;margin-top:10px}
+.dash{padding:22px;background:#f6f7f8;min-height:650px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.metric{background:white;border:1px solid #dfe2e6;border-radius:14px;padding:15px}.metric b{font-size:24px;display:block}
+.dashgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.box{background:white;border:1px solid #dfe2e6;border-radius:14px;padding:15px;min-height:150px}.coursegrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.course{border:1px solid #e4e6e9;border-radius:10px;padding:10px;font-size:12px}.heat{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}.heat span{height:30px;border-radius:5px;background:#e8eaed}.heat span:nth-child(3n){background:#d8dce1}.heat span:nth-child(5n){background:#c4c9d0}
+.warning{margin-top:12px;border:1px dashed #bc6e6e;background:#fff7f7;border-radius:12px;padding:12px;font-size:12px}.footer{padding:16px 22px;border-top:1px solid #e7e9ec;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fff}
+@media(max-width:820px){.browser{grid-template-columns:1fr}.lms{display:none}.metrics{grid-template-columns:1fr 1fr}.dashgrid{grid-template-columns:1fr}.header{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="header"><div><div class="kicker">NUX10 · Independent design challenge</div><h1>Academic assistant concept tournament</h1></div><div class="note">Static interactive prototype, 2026-10-25. Synthetic/de-identified fixture text only. No real LMS account, source, submission, or model is connected.</div></div>
+<div class="tabs" role="tablist" aria-label="Design concepts">
+<button class="tab" aria-selected="true" data-target="witness">A · Witness Sidecar</button>
+<button class="tab" aria-selected="false" data-target="dispatch">B · Quiet Dispatch</button>
+<button class="tab" aria-selected="false" data-target="palette">C · Command Palette</button>
+<button class="tab" aria-selected="false" data-target="dashboard">D · Mission Control (non-winner)</button>
+</div>
+<main class="stage">
+<section id="witness" class="panel active"><div class="browser">
+<div class="lms"><div class="label">Mock LMS page</div><h2>Research Project · Week 8</h2><div class="lms-card"><div class="badge">Teacher source</div><h3>Project guide</h3><div class="fake-line w85"></div><div class="fake-line w70"></div><div class="fake-line w85"></div><div class="divider"></div><div class="fake-line w45"></div><div class="fake-line w70"></div></div></div>
+<aside class="sidecar">
+<div class="side-head"><div><div class="label">Witness</div><b>3 changes since last check</b></div><span class="badge ok">quiet mode</span></div>
+<article class="slip"><div class="slip-row"><span class="badge warn">Needs attention</span><span class="small muted">11:58</span></div><strong>Essay requirement found outside Classwork</strong><div class="small">A newer Stream source contains an individual deliverable with a deadline.</div><div class="source">Source: Stream announcement · exact source jump available</div><div class="actions"><button class="btn primary" onclick="toggleDetail(this)">Show evidence</button><button class="btn">Prepare plan</button></div><div class="detail small muted" hidden>Claim is source-backed; no formal assignment card was observed in this fixture. Authority is not inferred from a calendar row.</div></article>
+<article class="slip"><div class="slip-row"><span class="badge">Hidden milestone</span><span class="small muted">12:01</span></div><strong>Project checkpoint in PDF, no LMS due date</strong><div class="small">Milestone appears on page 4 of the current guide.</div><div class="source">Source: attached PDF · p.4 · observed 12:01</div></article>
+<article class="slip"><div class="slip-row"><span class="badge block">Conflict</span><span class="small muted">12:05</span></div><strong>Status disagrees across native views</strong><div class="small">Do not collapse this to a single “missing/done” state.</div><div class="source">Sources: To-do vs assignment detail · reconciliation needed</div></article>
+<div class="coverage"><div class="label">Coverage receipt</div><div class="covrow"><span>Classwork</span><b>✓ 12:00</b></div><div class="covrow"><span>Stream</span><b>✓ 12:03</b></div><div class="covrow"><span>Linked PDF</span><b>✓ 12:01</b></div><div class="covrow"><span>Private comments</span><b>not observable</b></div></div>
+</aside></div></section>
+
+<section id="dispatch" class="panel"><div class="dispatch-wrap"><div class="postcard">
+<div class="label">Quiet Dispatch · synthetic morning brief</div><div class="dispatch-title">Three things changed. One needs you.</div>
+<div class="item"><div class="num">1</div><div><h3>DO TODAY · weekly evidence item</h3><p>Formal due time found; source checked 08:02.</p></div><span class="badge">source</span></div>
+<div class="item"><div class="num">2</div><div><h3>VERIFY · project schedule changed</h3><p>Newer announcement conflicts with an older guide.</p></div><span class="badge warn">diff</span></div>
+<div class="item"><div class="num">3</div><div><h3>NEEDS YOU · group upload owner unclear</h3><p>Do not infer that every member should upload.</p></div><span class="badge block">human</span></div>
+<div class="receipt"><div><b>Coverage 6/7</b><div class="small muted">One expected channel is blocked; no “all clear.”</div></div><button class="btn primary">Open evidence</button></div>
+</div></div></section>
+
+<section id="palette" class="panel"><div class="palette-bg"><div class="palette">
+<div class="search"><span>⌘K</span><input aria-label="Mock command query" value="what changed since Friday?" readonly></div>
+<div class="result"><div class="label">3 evidence-backed changes</div><h3>Presentation date revised</h3><p>Newer Stream source supersedes an older schedule candidate.</p><div class="actions"><button class="btn">Open source</button><button class="btn">Compare versions</button></div></div>
+<div class="result"><h3>Milestone 2 appears only in attached PDF</h3><p>No native LMS due date is present in this synthetic fixture.</p><div class="actions"><button class="btn">Open p.4</button><button class="btn">Prepare plan</button></div></div>
+<div class="result"><h3>Submission state needs reconciliation</h3><p>Native To-do and detail surfaces disagree.</p><div class="actions"><button class="btn">Show both sources</button></div></div>
+<div class="footer"><span class="small muted">Pull-first UI; background scan still required for unnoticed obligations.</span><span class="badge ok">0 actions auto-submitted</span></div>
+</div></div></section>
+
+<section id="dashboard" class="panel"><div class="dash">
+<div class="label">Mission Control · preserved non-winner</div>
+<div class="metrics"><div class="metric"><span class="small muted">Courses</span><b>8</b></div><div class="metric"><span class="small muted">Missing</span><b>14</b></div><div class="metric"><span class="small muted">Upcoming</span><b>4</b></div><div class="metric"><span class="small muted">Risk score</span><b>72</b></div></div>
+<div class="dashgrid">
+<div class="box"><b>Course grid</b><div class="coursegrid"><div class="course">Course A · 5 tasks</div><div class="course">Course B · 3 tasks</div><div class="course">Course C · 9 tasks</div><div class="course">Course D · 2 tasks</div><div class="course">Course E · 7 tasks</div><div class="course">Course F · 4 tasks</div></div></div>
+<div class="box"><b>Risk heatmap</b><div class="heat"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+<div class="box"><b>Agent queue</b><div class="fake-line w85"></div><div class="fake-line w70"></div><div class="fake-line w45"></div></div>
+<div class="box"><b>Progress</b><div class="fake-line w70"></div><div class="fake-line w85"></div><div class="fake-line w45"></div></div>
+</div>
+<div class="warning"><b>Why this loses:</b> the dense summary makes it easy to confuse “what the dashboard knows” with “what school sources actually require.” Keep only as an optional audit lens after source coverage is trustworthy.</div>
+</div></section>
+</main></div>
+<script>
+const tabs=Array.from(document.querySelectorAll(".tab"));const panels=Array.from(document.querySelectorAll(".panel"));
+tabs.forEach(function(tab){tab.addEventListener("click",function(){tabs.forEach(function(t){t.setAttribute("aria-selected","false")});panels.forEach(function(p){p.classList.remove("active")});tab.setAttribute("aria-selected","true");document.getElementById(tab.dataset.target).classList.add("active")})});
+function toggleDetail(button){const d=button.parentElement.nextElementSibling;d.hidden=!d.hidden;button.textContent=d.hidden?"Show evidence":"Hide evidence"}
+</script>
+</body></html>
