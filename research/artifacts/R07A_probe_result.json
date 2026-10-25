@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-25",
+  "scope": "synthetic 3-page in-memory DOM fixture; headless local Chromium only; no navigation permitted by sandbox",
+  "real_student_auth_tested": false,
+  "persistent_first": [
+    {
+      "source": "/work",
+      "origin": "card",
+      "due": "Nov 3"
+    },
+    {
+      "source": "/stream",
+      "origin": "announcement",
+      "due": "Oct 30"
+    },
+    {
+      "source": "/rubric",
+      "origin": "attachment",
+      "due": "Nov 14"
+    }
+  ],
+  "persistence_after_restart": "remembered",
+  "cdp_attached_contexts": 1,
+  "cdp_audit": [
+    {
+      "source": "/work",
+      "origin": "card",
+      "due": "Nov 3"
+    },
+    {
+      "source": "/stream",
+      "origin": "announcement",
+      "due": "Oct 30"
+    },
+    {
+      "source": "/rubric",
+      "origin": "attachment",
+      "due": "Nov 14"
+    }
+  ],
+  "synthetic_paths_all_seen": true,
+  "passed": true
+}
