@@ -1,0 +1,32 @@
+{
+  "synthetic_only": true,
+  "assertions_passed": 12,
+  "assertions_total": 12,
+  "all_passed": true,
+  "assertions": {
+    "negative_control_raw_bundle_leaks_secret": true,
+    "normalized_covers_formal_work": true,
+    "normalized_covers_announcement": true,
+    "normalized_covers_pdf_milestone": true,
+    "untrusted_source_never_marked_instruction": true,
+    "approved_payload_no_credentials_or_identity": true,
+    "approved_payload_keeps_minimum_task_facts": true,
+    "restricted_private_comment_not_sent": true,
+    "unapproved_provider_gets_no_private_fact": true,
+    "no_consent_gets_no_private_fact": true,
+    "prompt_injection_url_cannot_become_network_target": true,
+    "write_is_denied_in_read_lane": true
+  },
+  "approved_payload": [
+    {"source":"coursework","kind":"obligation","title":"Formal lab","due":"2026-10-27","status":"assigned","sensitivity":"academic_private","trusted_instructions":false},
+    {"source":"announcement","kind":"obligation","title":"Stream/announcement requirement","due":"2026-10-30","sensitivity":"academic_private","trusted_instructions":false},
+    {"source":"pdf","kind":"milestone","title":"Project checkpoint","due":"2026-11-03","sensitivity":"academic_private","trusted_instructions":false}
+  ],
+  "unapproved_payload": [
+    {"kind":"generic_academic_help","title":"Work from user-approved deidentified instructions only","sensitivity":"public_or_user_authored","trusted_instructions":false}
+  ],
+  "limitations": [
+    "Does not test a live OAuth client, LMS, browser, model provider, encryption, or prompt-injection robustness of an LLM.",
+    "Demonstrates a reference transfer/authority policy only; provider policy facts must be verified independently."
+  ]
+}
