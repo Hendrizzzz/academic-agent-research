@@ -5,7 +5,7 @@ from datetime import date
 from difflib import SequenceMatcher
 
 STOP={"the","a","an","to","for","of","and","your","please","submit","assignment","activity"}
-ORDINAL_RE=re.compile(r"#?\\b(\\d+)\\b")
+ORDINAL_RE=re.compile(r"#?\b(\d+)\b")
 
 def norm(s):
     return [t for t in re.sub(r"[^a-z0-9]+"," ",s.lower()).split() if t not in STOP]
