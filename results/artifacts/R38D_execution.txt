@@ -1,0 +1,16 @@
+R38D synthetic replay execution
+Date: 2026-10-25
+Environment: local Python 3 replay; no LMS writes; no private URLs, names, grades, or student text.
+Command: python R38D_replay.py
+
+Observed output:
+records=14 gold_actions=10
+formal_only: coverage=5/10 heuristic_tp=5 fp=0 precision=1.000 recall=0.500
+api_sweep: coverage=9/10 heuristic_tp=8 fp=1 precision=0.889 recall=0.800
+full_surface: coverage=10/10 heuristic_tp=9 fp=1 precision=0.900 recall=0.900
+
+Interpretation:
+- Coursework-only has a hard source-coverage ceiling of 50% on this fixture.
+- Adding announcements and materials raises the coverage ceiling to 90%.
+- Adding comments raises the coverage ceiling to 100%.
+- The transparent keyword baseline still misses an implicit live-attendance obligation ("expected at the lab") and false-positives on a negated instruction ("do not submit yet"). This is a source-coverage experiment plus weak-baseline classifier check, not a production NLP benchmark.
