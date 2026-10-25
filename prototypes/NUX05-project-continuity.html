@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUX05 — Semester Project Continuity Prototype</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--ink:#1b2430;--muted:#697386;--line:#dce1e8;--blue:#315efb;--amber:#9b6800;--red:#a52d42;--green:#14725d;--purple:#6741b6;--soft:#eef2f7}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit}.shell{max-width:1240px;margin:auto;min-height:100vh}.top{position:sticky;top:0;z-index:5;background:#151a22;color:#fff;padding:12px 18px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:750}.grow{flex:1}.badge{font-size:12px;padding:4px 8px;border-radius:999px;background:#2a313c}.badge.warn{background:#5a4214}.content{padding:18px}
+.notice{padding:10px 12px;border:1px solid #d9c993;background:#fff9e8;border-radius:10px;color:#68510d;margin-bottom:14px}
+.stepbar,.views{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 16px}.stepbar button,.views button,.mini{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer}.stepbar button.active,.views button.active{background:#1f2937;color:#fff;border-color:#1f2937}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}.main,.side{background:var(--panel);border:1px solid var(--line);border-radius:12px}.main{padding:16px}.side{padding:14px;align-self:start;position:sticky;top:66px}
+h1{font-size:22px;margin:0 0 3px}h2{font-size:17px;margin:0 0 8px}h3{font-size:13px;margin:15px 0 7px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:12px}.view{display:none}.view.active{display:block}
+.change{border-left:4px solid #d49b18;background:#fff7df;padding:10px 12px;border-radius:8px;margin:12px 0}
+.source{display:inline-block;font-size:11px;border-radius:999px;background:var(--soft);padding:3px 7px;margin:3px 4px 0 0}.source.conflict{background:#fde6ea;color:#8c2436}.source.fresh{background:#e4f4ef;color:#116450}.source.stale{background:#fff1cf;color:#765200}
+.path{display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:8px;overflow:auto;padding-bottom:4px}.node{min-width:130px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;position:relative}.node:after{content:"→";position:absolute;right:-11px;top:30px;color:#8c95a2;z-index:1}.node:last-child:after{display:none}.node b{display:block;margin-bottom:3px}.node.done{border-color:#9fd1c5;background:#f0faf7}.node.current{border:2px solid var(--blue);padding:9px}.node.blocked{background:#f4f5f7;color:#7d8590}.node.recheck{border-color:#e3bd61;background:#fff9e9}.node.returned{border-color:#e4a6b1;background:#fff2f4}.node.provisional{border-style:dashed}.state{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;color:var(--muted)}
+.gate{margin:12px 0;padding:10px;border-radius:9px;border:1px solid #d7c7f2;background:#f7f2ff}.gate strong{color:#553099}
+.resume{border:2px solid var(--blue);border-radius:12px;padding:14px;background:#f7f9ff}.resume h2{font-size:19px}.resume .next{font-size:16px;font-weight:700;margin:7px 0}.uncertain{border-color:#d49b18;background:#fff9e8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{border:1px solid var(--line);border-radius:10px;padding:11px;background:#fff}.card b{display:block;margin-bottom:4px}
+.feed{border-left:2px solid #dbe0e6;margin:12px 0 0 7px;padding-left:15px}.event{position:relative;margin:0 0 14px}.event:before{content:"";position:absolute;left:-21px;top:4px;width:9px;height:9px;border-radius:50%;background:#788391}.event.hot:before{background:#d49b18}.event .time{font-size:11px;color:var(--muted)}
+.graph{display:grid;grid-template-columns:190px 1fr;gap:8px 14px;align-items:start}.graph .label{font-weight:700}.artifact{border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:7px}.artifact.stale{border-color:#e2bd63;background:#fff9e8}.artifact.locked{border-color:#d3b9f1;background:#faf7ff}.arrow{color:#798392;font-size:12px}
+.impact{margin-top:12px;border:1px solid #e2bd63;background:#fff9e8;border-radius:10px;padding:11px}.diff{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;background:#f5f7f9;border-radius:8px;padding:9px;white-space:pre-wrap}
+.fact{padding:8px 0;border-bottom:1px solid #edf0f3}.fact:last-child{border:0}.fact span{display:block;font-size:11px;color:var(--muted)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}.sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;border:1px solid #999}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.primary{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:8px 11px}.danger{border:1px solid #e3b0ba;color:var(--red);background:#fff;border-radius:8px;padding:8px 11px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static}.path{grid-template-columns:repeat(6,145px)}.grid2{grid-template-columns:1fr}.graph{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><span class="brand">Project Continuity Lab</span><span class="badge">NUX05 prototype</span><span class="badge">Synthetic/de-identified</span><span class="grow"></span><span class="badge warn" id="gateBadge">Approval gate active</span></header>
+<div class="content">
+<div class="notice"><b>Research prototype:</b> no live school data, authentication, submission, or external action. The scenario begins from a de-identified observed pattern; all post-Oct-25 events are synthetic test fixtures.</div>
+
+<h1>Semester project — continuity stress test</h1>
+<div class="muted">Use the scenario steps to see how three different interfaces react to approval, requirement changes, formal-card arrival, revision, team submission, and defense readiness.</div>
+
+<h3>Fixture step</h3>
+<div class="stepbar" id="steps"></div>
+<h3>UI direction</h3>
+<div class="views">
+  <button class="active" data-view="pathView">A · Path</button>
+  <button data-view="chronicleView">B · Chronicle</button>
+  <button data-view="versionView">C · Version / impact</button>
+</div>
+
+<div class="layout">
+<main class="main">
+<section id="pathView" class="view active">
+  <h2>Direction A — gate-aware roadmap</h2>
+  <div class="muted small">Best for “where am I and what is allowed next?”</div>
+  <div class="change" id="pathChange"></div>
+  <div class="path" id="path"></div>
+  <div class="gate" id="gate"></div>
+  <div class="card">
+    <b>Why this is not a normal task list</b>
+    <span class="muted">Provisional milestones can become formal without duplication; approval blocks downstream work; returned work reopens; file completion and defense readiness remain separate.</span>
+  </div>
+</section>
+
+<section id="chronicleView" class="view">
+  <h2>Direction B — restart-first Chronicle</h2>
+  <div class="muted small">Best for fresh AI sessions and “I haven't looked at this for days.”</div>
+  <div class="resume" id="resume">
+    <span class="source fresh" id="freshness"></span>
+    <h2>Continue from here</h2>
+    <div class="next" id="nextAction"></div>
+    <div id="resumeWhy"></div>
+    <div class="actions"><button class="primary">Open current work</button><button class="mini">Show why</button><button class="mini">Recheck sources</button></div>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card"><b>Last verified checkpoint</b><div id="checkpoint"></div></div>
+    <div class="card"><b>Unresolved / human</b><div id="unresolved"></div></div>
+  </div>
+  <h3>Semantic project history</h3>
+  <div class="feed" id="feed"></div>
+</section>
+
+<section id="versionView" class="view">
+  <h2>Direction C — versions & impact</h2>
+  <div class="muted small">Best for “what changed, what was approved, and what became stale?”</div>
+  <div class="change" id="versionChange"></div>
+  <div class="graph">
+    <div class="label">Requirement set</div><div id="reqSet"></div>
+    <div class="label">Approval binding</div><div id="approvalBinding"></div>
+    <div class="label">Artifacts</div><div id="artifacts"></div>
+    <div class="label">Submission / readiness</div><div id="submission"></div>
+  </div>
+  <div class="impact" id="impact"></div>
+  <h3>Requirement diff</h3>
+  <div class="diff" id="diff"></div>
+</section>
+</main>
+
+<aside class="side">
+  <h2 id="stepTitle"></h2><div class="muted small" id="stepDate"></div>
+  <div class="fact"><b>What changed</b><span id="whatChanged"></span></div>
+  <div class="fact"><b>Authoritative evidence</b><span id="evidence"></span></div>
+  <div class="fact"><b>Continuity invariant</b><span id="invariant"></span></div>
+  <h3>Source health</h3>
+  <div id="sourceHealth"></div>
+  <h3>Legend</h3>
+  <div class="legend">
+    <div><i class="sw" style="background:#f0faf7"></i>done/verified</div>
+    <div><i class="sw" style="background:#fff9e9"></i>recheck</div>
+    <div><i class="sw" style="background:#f4f5f7"></i>blocked</div>
+    <div><i class="sw" style="background:#fff2f4"></i>returned</div>
+  </div>
+  <h3>Safety boundary</h3>
+  <div class="small muted">This prototype can prepare and explain state. It never marks participation, teacher approval, team submission, or defense readiness without evidence.</div>
+</aside>
+</div>
+</div>
+</div>
+<script>
+const steps = [
+{key:"F0",date:"Oct 25",title:"Guide discovered",change:"A linked guide adds proposal dates, approval-before-proceeding, staged milestones, final submission and defense. Two video-duration clauses conflict; several milestones have no formal LMS cards.",evidence:"Linked project guide + current LMS scan",invariant:"Provisional ≠ imaginary. Record it, source it, and block on approval without pretending a formal card exists.",fresh:true,next:"Prepare three ranked proposals; do not start implementation.",why:"The guide requires approval before proceeding. The duration conflict is retained, not silently resolved.",checkpoint:"Project guide parsed; proposal window and downstream milestones recorded.",unresolved:"Video duration conflict; teacher approval not yet present.",feed:["Guide milestone discovered","Approval gate created","Video-duration conflict preserved"],states:["current","blocked","blocked","blocked","blocked","blocked"],gate:"Waiting for teacher approval evidence. Downstream implementation is blocked.",req:"R1 · guide-derived requirements",approval:"No approval yet. Proposal scope is not authorized.",impact:"0 stale artifacts; proposal preparation is safe.",diff:"R1\n+ submit ≥3 ranked proposals\n+ approval required before proceeding\n! video duration: 10 min vs 15 min",source:["Guide: fresh","Formal cards: fresh","Stream: fresh"]},
+{key:"F1",date:"Nov 4",title:"Proposal v1 sent",change:"Proposal A v1 is prepared and sent for review. The approval must bind to this exact proposal version, not to an abstract project title.",evidence:"Proposal v1 snapshot + review handoff receipt (synthetic)",invariant:"An artifact checkpoint does not unlock work. Pending approval remains a hard gate.",fresh:true,next:"Wait for proposal approval; research sources may be collected, but implementation remains blocked.",why:"Proposal v1 is now the review target. No approval evidence exists yet.",checkpoint:"Proposal A v1 saved and handed off for review.",unresolved:"Approval pending; video-duration conflict still unresolved.",feed:["Proposal A v1 checkpoint saved","Review handoff recorded","Implementation remains blocked"],states:["done","current","blocked","blocked","blocked","blocked"],gate:"Proposal A v1 is awaiting approval. The gate names the exact version under review.",req:"R1 · unchanged",approval:"Pending → Proposal A v1",impact:"No downstream artifact may claim approved scope yet.",diff:"No requirement change since F0.",source:["Guide: fresh","Review handoff: fresh","Stream: checked"]},
+{key:"F2",date:"Nov 5",title:"Proposal approved",change:"Teacher approval evidence arrives for Proposal A v1. Only work downstream of that approved scope becomes active.",evidence:"Teacher approval receipt tied to Proposal A v1 (synthetic)",invariant:"Approval is a scoped, source-backed fact. It unlocks dependent work but does not erase unresolved requirements.",fresh:true,next:"Start the approved research/paper work under Proposal A v1.",why:"The approval gate is satisfied for v1; the video-duration conflict remains unrelated and unresolved.",checkpoint:"Proposal A v1 approved.",unresolved:"Video-duration conflict remains; defense evidence is future work.",feed:["Proposal A v1 approved","Paper/research lane unlocked","Approval receipt bound to v1"],states:["done","done","current","blocked","blocked","blocked"],gate:"Approval verified for Proposal A v1. Research/paper work is unlocked.",req:"R1 · approved scope",approval:"A1 → Proposal A v1 + R1",impact:"0 stale artifacts. Downstream scope now has an approval anchor.",diff:"No requirement change. New evidence: A1 approval receipt.",source:["Approval: fresh","Guide: fresh","Stream: checked"]},
+{key:"F3",date:"Nov 12",title:"Requirement changed",change:"A newer teacher update changes the required evaluation method. The title/scope remain approved, but two downstream artifacts depend on the changed method.",evidence:"Newer teacher update + R1 dependency map (synthetic)",invariant:"Propagate change only to affected work. Do not invalidate unrelated artifacts or pretend old work still satisfies R2.",fresh:true,next:"Recheck the Methods draft and evaluation script against the new evaluation requirement.",why:"The requirement changed after approval. The title/rationale remain current; two dependent artifacts are stale.",checkpoint:"Proposal scope remains approved; requirement set advanced to R2.",unresolved:"2 artifacts need recheck; video-duration conflict still unresolved.",feed:["Teacher update detected","R2 created from R1","Methods draft marked needs recheck","Evaluation script marked needs recheck"],states:["done","done","recheck","recheck","blocked","blocked"],gate:"Approval remains valid for the unchanged proposal scope, but R2 must be satisfied by affected artifacts.",req:"R2 · evaluation method updated",approval:"A1 → Proposal A v1; scope valid, method-dependent work needs recheck",impact:"Blast radius: Methods draft + evaluation script. Proposal rationale and literature notes remain current.",diff:"R1 → R2\n- generic evaluation method\n+ teacher-specified evaluation method\n≈ proposal title/scope unchanged",source:["Teacher update: fresh","Guide: retained","Formal cards: fresh"]},
+{key:"F4",date:"Nov 18",title:"Formal card appears",change:"A formal LMS card appears for the Nov 23 checkpoint with a slightly different title. It matches a guide-derived provisional milestone.",evidence:"Formal LMS card + earlier guide milestone (synthetic)",invariant:"Promote/merge matching evidence into one milestone; never make the student manage duplicate obligations.",fresh:true,next:"Continue the Nov 23 revision checkpoint under its now-formal LMS identity.",why:"The formal card confirms the existing milestone rather than creating a second job.",checkpoint:"Nov 23 milestone promoted from provisional to formal.",unresolved:"Method-dependent work still needs recheck; video-duration conflict remains.",feed:["Formal LMS card discovered","Matched to existing Nov 23 milestone","Sources merged; no duplicate created"],states:["done","done","recheck","current","blocked","blocked"],gate:"Approval is satisfied; milestone identity now has both guide and formal-card provenance.",req:"R2 · unchanged",approval:"A1 still bound to Proposal A v1",impact:"No new work item. One provisional node gains stronger formal provenance.",diff:"No requirement delta. Source authority changed: guide-only → guide + formal LMS card.",source:["Formal card: fresh","Teacher update: fresh","Guide: retained"]},
+{key:"F5",date:"Nov 23",title:"Returned for revision",change:"Paper v1 is returned with two concrete revision requests. Submission was an event, not a terminal state.",evidence:"Returned-for-revision feedback (synthetic)",invariant:"Preserve the submitted snapshot, reopen the milestone, and make revision the next action.",fresh:true,next:"Revise Paper v1 into Paper v2 using the two returned comments.",why:"The teacher explicitly returned this checkpoint for revision. Earlier prototype work is not the safest next action.",checkpoint:"Paper v1 submitted snapshot preserved; revision request received.",unresolved:"2 revision comments; defense readiness future; video-duration conflict still unresolved.",feed:["Paper v1 submitted","Paper returned for revision","Paper v2 work branch opened"],states:["done","done","done","returned","blocked","blocked"],gate:"Project approval remains valid. The paper checkpoint is reopened until revised.",req:"R2 · current",approval:"A1 valid for proposal scope",impact:"Paper v1 stays immutable as the reviewed snapshot; Paper v2 becomes current.",diff:"Feedback delta\n+ clarify dataset selection\n+ rerun evaluation under R2",source:["Revision feedback: fresh","Formal card: fresh","R2: current"]},
+{key:"F6",date:"Dec 2",title:"Team package submitted",change:"One teammate uploads the final package. This student has no duplicate attachment but has an authorized team receipt/acknowledgement state.",evidence:"Team submission receipt + assignment detail (synthetic)",invariant:"Team submission proof, personal attachment, and ownership are separate facts.",fresh:true,next:"Verify the team receipt and prepare for defense; do not upload a duplicate unless required.",why:"The final package has team-level evidence. The next unfinished obligation is defense readiness.",checkpoint:"Final package receipt verified for the team.",unresolved:"Defense readiness is not proven by file submission.",feed:["Final package version frozen","Teammate upload receipt observed","Team submission verified","Defense remains open"],states:["done","done","done","done","done","current"],gate:"Submission gate is satisfied by team evidence. Defense remains a separate human capability gate.",req:"R2 · final package satisfies current requirements",approval:"A1 retained in audit trail",impact:"No missing-upload warning is generated for this student merely because another teammate uploaded.",diff:"No requirement change. New state evidence: team submission receipt.",source:["Team receipt: fresh","Assignment detail: fresh","Artifacts: current"]},
+{key:"F7",date:"Dec 4",title:"Defense readiness gap",change:"A rehearsal shows the student cannot yet explain one model choice. Files are complete, but human defense readiness is not.",evidence:"Student rehearsal/explain-back checkpoint (synthetic)",invariant:"Generated or submitted files never imply that the student can personally defend the work.",fresh:true,next:"Review the model-choice rationale and rehearse an explain-back before marking defense ready.",why:"This is a human learning gap, not an artifact-generation gap.",checkpoint:"Files submitted; one defense competency remains open.",unresolved:"Student must personally explain the model choice.",feed:["Rehearsal checkpoint run","Model-choice explanation gap found","Defense readiness remains incomplete"],states:["done","done","done","done","done","current"],gate:"Defense gate remains open until the student can explain the flagged decision.",req:"R2 · artifacts complete",approval:"A1 archived as project-scope approval",impact:"Artifact status stays complete; only defense-readiness state is open.",diff:"No requirement change. Human capability evidence changed: defense_ready=false.",source:["Rehearsal: fresh","Team receipt: fresh","Project sources: current"]}
+];
+const labels=["Proposal","Approval","Paper / research","Model / prototype","Final package","Defense"];
+let current=0;
+const stepHost=document.getElementById("steps");
+steps.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.key+" · "+s.title;b.onclick=()=>{current=i;render()};stepHost.appendChild(b)});
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".views button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.view).classList.add("active")});
+function clsText(c){return {done:"verified",current:"current",blocked:"blocked",recheck:"needs recheck",returned:"returned",provisional:"provisional"}[c]||c}
+function render(){
+ const s=steps[current];
+ [...stepHost.children].forEach((b,i)=>b.classList.toggle("active",i===current));
+ document.getElementById("stepTitle").textContent=s.key+" · "+s.title;
+ document.getElementById("stepDate").textContent=s.date+" · synthetic continuity fixture";
+ document.getElementById("whatChanged").textContent=s.change;
+ document.getElementById("evidence").textContent=s.evidence;
+ document.getElementById("invariant").textContent=s.invariant;
+ document.getElementById("pathChange").innerHTML="<b>Current change:</b> "+s.change;
+ document.getElementById("path").innerHTML=labels.map((l,i)=>'<div class="node '+s.states[i]+'"><div class="state">'+clsText(s.states[i])+'</div><b>'+l+'</b><div class="small muted">'+(i===0?"scope & ranked options":i===1?"evidence-backed gate":i===2?"sections, methods, data":i===3?"code, model, prototype":i===4?"version + receipt":"human explain-back")+'</div></div>').join("");
+ document.getElementById("gate").innerHTML="<strong>Gate state</strong><br>"+s.gate;
+ document.getElementById("gateBadge").textContent=current<2?"Approval gate active":current<6?"Project gate state tracked":"Defense gate active";
+ const resume=document.getElementById("resume");resume.classList.toggle("uncertain",!s.fresh);
+ document.getElementById("freshness").textContent=s.fresh?"Sources checked for this fixture step":"Coverage stale — recheck first";
+ document.getElementById("nextAction").textContent=s.next;
+ document.getElementById("resumeWhy").textContent=s.why;
+ document.getElementById("checkpoint").textContent=s.checkpoint;
+ document.getElementById("unresolved").textContent=s.unresolved;
+ document.getElementById("feed").innerHTML=s.feed.map((e,i)=>'<div class="event '+(i===s.feed.length-1?"hot":"")+'"><div class="time">'+s.date+'</div><b>'+e+'</b></div>').join("");
+ document.getElementById("versionChange").innerHTML="<b>Change interpretation:</b> "+s.change;
+ document.getElementById("reqSet").innerHTML='<div class="artifact"><b>'+s.req+'</b><span class="small muted">Every requirement set retains its source/time.</span></div>';
+ document.getElementById("approvalBinding").innerHTML='<div class="artifact locked"><b>'+s.approval+'</b><span class="small muted">Approval never floats free of the version/scope it covered.</span></div>';
+ const stale=current===3?["Methods draft v1","evaluation-script.py"]:current===5?["Paper v1 → preserved reviewed snapshot"]:current===7?["No artifact stale; human readiness open"]:[];
+ document.getElementById("artifacts").innerHTML=[
+   '<div class="artifact '+(stale[0]?"stale":"")+'"><b>Proposal A v1</b><span class="small muted">scope checkpoint</span></div>',
+   '<div class="artifact '+(current===3?"stale":current===5?"stale":"")+'"><b>Paper / Methods</b><span class="small muted">'+(current===3?"needs R2 recheck":current===5?"Paper v2 is current":"tracked against current requirements")+'</span></div>',
+   '<div class="artifact '+(current===3?"stale":"")+'"><b>Model + evaluation</b><span class="small muted">'+(current===3?"evaluation dependency changed":"versioned project artifact")+'</span></div>'
+ ].join("");
+ document.getElementById("submission").innerHTML='<div class="artifact"><b>'+(current>=6?"Team receipt verified":"Not yet submitted")+'</b><span class="small muted">'+(current>=7?"Defense readiness: incomplete":current>=6?"Personal duplicate upload not required in fixture":"Submission and readiness are distinct states")+'</span></div>';
+ document.getElementById("impact").innerHTML="<b>Blast radius</b><br>"+s.impact;
+ document.getElementById("diff").textContent=s.diff;
+ document.getElementById("sourceHealth").innerHTML=s.source.map(x=>'<span class="source '+(x.includes("fresh")||x.includes("current")?"fresh":"")+'">'+x+'</span>').join("");
+}
+render();
+</script>
+</body>
+</html>
