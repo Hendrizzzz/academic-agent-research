@@ -12,5 +12,5 @@
   "must_reconcile": ["F12"],
   "permission_blocked": ["F15"],
   "semantic_change_detected": ["F47"],
-  "truth_actionable_units": 54
+  "truth_catalog_units": 54
 }
