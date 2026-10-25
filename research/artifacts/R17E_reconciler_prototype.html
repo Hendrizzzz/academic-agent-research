@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R17E Academic Reconciler Prototype</title>
+<style>
+:root{font-family:system-ui,sans-serif;color-scheme:light dark;--gap:1rem}
+body{max-width:1050px;margin:auto;padding:1.25rem}
+header{display:grid;gap:.5rem;margin-bottom:1rem}
+h1{font-size:1.8rem;margin:.2rem 0}.muted{opacity:.72}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:1rem 0}
+.metric,.card{border:1px solid #8886;border-radius:14px;padding:1rem}
+.metric strong{font-size:1.5rem;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+button{font:inherit;padding:.55rem .8rem;border-radius:999px;border:1px solid #8888;background:transparent;cursor:pointer}
+button[aria-pressed="true"]{outline:2px solid currentColor}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--gap)}
+.card h2{font-size:1.05rem;margin:.1rem 0 .4rem}.tag{display:inline-block;border:1px solid #8888;border-radius:999px;padding:.18rem .45rem;margin:.12rem .15rem .12rem 0;font-size:.82rem}
+.reason{margin:.7rem 0;padding:.7rem;border-left:4px solid currentColor;background:#8881}
+details{margin-top:.7rem}.actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.8rem}
+.hidden{display:none!important}
+footer{margin-top:1.3rem;padding-top:1rem;border-top:1px solid #8885}
+kbd{border:1px solid #8888;border-bottom-width:2px;border-radius:4px;padding:.05rem .3rem}
+</style>
+</head>
+<body>
+<header>
+  <p class="muted">R17E prototype · synthetic data only · no LMS actions</p>
+  <h1>What changed since your last scan?</h1>
+  <p>Instead of an agent chat or giant planner, the home screen is a diff. Every card says what changed, why it matters, and which evidence supports it.</p>
+</header>
+
+<section class="summary" aria-label="Reconciliation summary">
+  <div class="metric"><strong>3</strong>need attention</div>
+  <div class="metric"><strong>2</strong>safe to continue</div>
+  <div class="metric"><strong>1</strong>blocked by access</div>
+  <div class="metric"><strong>0</strong>verified new submissions</div>
+</section>
+
+<nav class="controls" aria-label="Filter changes">
+  <button data-filter="all" aria-pressed="true">All changes</button>
+  <button data-filter="attention" aria-pressed="false">Needs attention</button>
+  <button data-filter="ready" aria-pressed="false">Ready</button>
+  <button data-filter="blocked" aria-pressed="false">Blocked</button>
+</nav>
+
+<p id="status" role="status" aria-live="polite" class="muted">Showing all 6 changes.</p>
+
+<main class="grid" id="cards">
+  <article class="card" data-state="attention">
+    <span class="tag">NEW TASK</span><span class="tag">Stream</span>
+    <h2>One-page essay found outside Classwork</h2>
+    <p class="reason"><strong>Why surfaced:</strong> actionable wording + due date appeared in an announcement, but no matching formal assignment was observed.</p>
+    <details><summary>Evidence receipt</summary><p>Announcement → requirement text → due date. No submission object observed.</p></details>
+    <div class="actions"><button>Open source</button><button>Draft plan</button></div>
+  </article>
+
+  <article class="card" data-state="attention">
+    <span class="tag">CONFLICT</span><span class="tag">Status</span>
+    <h2>Submission state disagrees</h2>
+    <p class="reason"><strong>Why surfaced:</strong> one surface says Missing while the assignment detail says Turned in. The reconciler refuses to auto-close it.</p>
+    <details><summary>Evidence receipt</summary><p>To-do: MISSING · Detail: TURNED_IN · policy: conflict → human-visible exception.</p></details>
+    <div class="actions"><button>Re-check detail</button><button>Mark resolved</button></div>
+  </article>
+
+  <article class="card" data-state="attention">
+    <span class="tag">CHANGED</span><span class="tag">Comment</span>
+    <h2>Deadline moved from Oct 28 → Oct 30</h2>
+    <p class="reason"><strong>Why surfaced:</strong> a newer teacher comment supersedes the date on the original card.</p>
+    <details><summary>Evidence receipt</summary><p>Classwork due date (older) → teacher comment (newer) → local task projection updated.</p></details>
+    <div class="actions"><button>Accept change</button><button>View history</button></div>
+  </article>
+
+  <article class="card" data-state="ready">
+    <span class="tag">READY</span><span class="tag">PDF milestone</span>
+    <h2>Project checkpoint added to task graph</h2>
+    <p class="reason"><strong>Why surfaced:</strong> the project PDF contains a future checkpoint not represented as a separate formal card.</p>
+    <details><summary>Evidence receipt</summary><p>Formal project → linked PDF → milestone date → dependency node.</p></details>
+    <div class="actions"><button>Open milestone</button><button>Create workcell</button></div>
+  </article>
+
+  <article class="card" data-state="ready">
+    <span class="tag">WAITING FOR RECEIPT</span><span class="tag">External form</span>
+    <h2>Work may be complete, but submission is unverifiable</h2>
+    <p class="reason"><strong>Why surfaced:</strong> the LMS points to an external form and exposes no authoritative completion receipt.</p>
+    <details><summary>Evidence receipt</summary><p>Assignment requirement observed · external hand-in surface · no returned confirmation captured.</p></details>
+    <div class="actions"><button>Open form</button><button>Add receipt</button></div>
+  </article>
+
+  <article class="card" data-state="blocked">
+    <span class="tag">BLOCKED</span><span class="tag">Attachment access</span>
+    <h2>Linked file visible in browser, unreadable to connector</h2>
+    <p class="reason"><strong>Why surfaced:</strong> access mismatch means the system cannot claim the task is fully understood.</p>
+    <details><summary>Evidence receipt</summary><p>Assignment link observed · connector read failed · fallback requires browser-authorized read or student selection.</p></details>
+    <div class="actions"><button>Open file</button><button>Choose fallback</button></div>
+  </article>
+</main>
+
+<footer>
+  <strong>Prototype rule:</strong> models may propose interpretations or artifacts, but only evidence receipts can change task truth. Mutations are a separate, explicit capability.
+</footer>
+
+<script>
+const buttons=[...document.querySelectorAll('[data-filter]')];
+const cards=[...document.querySelectorAll('[data-state]')];
+const status=document.getElementById('status');
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  const f=btn.dataset.filter;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  let n=0;
+  cards.forEach(c=>{
+    const show=f==='all'||c.dataset.state===f;
+    c.classList.toggle('hidden',!show);
+    if(show)n++;
+  });
+  status.textContent=`Showing ${n} ${f==='all'?'changes':f+' changes'}.`;
+}));
+</script>
+</body>
+</html>
