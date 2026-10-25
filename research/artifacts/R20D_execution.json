@@ -1,0 +1,43 @@
+{
+  "baseline_attention_recall": 0.4,
+  "baseline_attention_true_positives": 8,
+  "baseline_formal_due_only_attention_count": 8,
+  "categories": {
+    "confirm_timezone": 1,
+    "dependency_blocked": 3,
+    "done_reported": 1,
+    "human_participation": 3,
+    "no_action": 3,
+    "plan_candidate": 6,
+    "reconcile_status": 1,
+    "request_extension_or_clarification": 1,
+    "undated_backlog": 2,
+    "verify_conflicting_deadline": 1,
+    "verify_group_receipt": 1,
+    "verify_impossible_window": 1
+  },
+  "checks_passed": 35,
+  "checks_total": 35,
+  "date": "2026-10-25",
+  "failed_checks": [],
+  "fixture_count": 24,
+  "holds_test": {
+    "diagnostics": [
+      {
+        "available_minutes": 60,
+        "need_minutes": 120,
+        "reason": "insufficient_time",
+        "task": "P2"
+      }
+    ],
+    "edited_version_hold_count": 2,
+    "hold_count": 2
+  },
+  "mode": "offline_synthetic_no_LMS_or_calendar_access",
+  "negative_scope": "Tests assume manually discovered, perfectly classified sources; no OCR, NLP, school API, user trial, or feasible global optimality measured.",
+  "oracle_attention_count": 20,
+  "typed_planner_attention_count": 20,
+  "typed_planner_attention_recall": 1,
+  "typed_planner_attention_true_positives": 20,
+  "typed_planner_false_positives": 0
+}
