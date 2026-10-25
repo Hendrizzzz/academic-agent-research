@@ -1,0 +1,53 @@
+{
+  "claims": 21,
+  "fixture_cases": 8,
+  "formal_only": {
+    "assertions": {
+      "all_resolved_fields_have_receipts": true,
+      "blocks_ai_authoring_on_protected_task": true,
+      "discovers_pdf_only_milestone": false,
+      "discovers_stream_only": false,
+      "does_not_treat_no_attachment_as_missing": true,
+      "keeps_undated_due_unknown": true,
+      "marks_human_only_work": true,
+      "preserves_status_conflict_receipts": true,
+      "resolves_detail_over_todo_status": true,
+      "surfaces_schedule_conflict": false
+    },
+    "assertions_passed": 7,
+    "assertions_total": 10
+  },
+  "investigated_at": "2026-10-25",
+  "kind": "synthetic_correctness_probe",
+  "limitations": [
+    "Synthetic de-identified fixture derived from observed source-shape failures; not a live LMS/API/browser benchmark.",
+    "No latency, CPU, memory, auth reliability, or student usability measurement.",
+    "Source precedence is deliberately conservative and must be validated against real LMS semantics."
+  ],
+  "multi_source_ledger": {
+    "assertions": {
+      "all_resolved_fields_have_receipts": true,
+      "blocks_ai_authoring_on_protected_task": true,
+      "discovers_pdf_only_milestone": true,
+      "discovers_stream_only": true,
+      "does_not_treat_no_attachment_as_missing": true,
+      "keeps_undated_due_unknown": true,
+      "marks_human_only_work": true,
+      "preserves_status_conflict_receipts": true,
+      "resolves_detail_over_todo_status": true,
+      "surfaces_schedule_conflict": true
+    },
+    "assertions_passed": 10,
+    "assertions_total": 10
+  },
+  "sample_actions": {
+    "comment_change": {"action": "VERIFY", "reasons": ["conflicting source claims"]},
+    "formal_due": {"action": "ACT", "reasons": []},
+    "group_upload": {"action": "DONE", "reasons": []},
+    "human_only": {"action": "HUMAN", "reasons": ["human-only or AI-authoring restriction"]},
+    "pdf_milestone": {"action": "ACT", "reasons": []},
+    "status_conflict": {"action": "DONE", "reasons": ["status conflict preserved; direct detail/submission wins"]},
+    "stream_only": {"action": "ACT", "reasons": []},
+    "undated_form": {"action": "ACT", "reasons": []}
+  }
+}
