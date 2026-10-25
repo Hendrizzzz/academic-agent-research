@@ -45,3 +45,13 @@ State: what actually runs, how to launch it, what source access/AI accounts were
 ## Historic research ownership
 
 Old `manifest.csv` and `research/ACTIVE_MANIFEST.csv` list archived research tasks; they are NOT app implementation backlogs. `LUNA_HANDOFF.md` explains the former two-browser research operation and must NOT be used as the coding agent's implementation loop.
+
+## Low-overhead implementation guidance (owner-approved)
+
+Prefer **direct OpenCode CLI → explicit verified-free model**. Do not install OmniRoute/9Router or build a gateway as an upfront prerequisite. The few necessary parts are a cached model catalog/free-cost gate, one subprocess worker adapter, saved job/checkpoint state and an optional Codex adapter. Make free-model disappearance recoverable without adding a distributed scheduler or elaborate scoring engine.
+
+**Token/usage efficiency:** do not send the entire repo, semester, prior chats or 316 research reports to each worker. Give the task, current requirements, changed source passages, short project checkpoint and relevant file paths. Do not use LLM calls for unchanged-source polling, simple deduplication, hashes, file checks or routine scheduling. Cache and reuse completed work. Bound retries and review iterations; one primary worker per task by default. OpenCode free usage can be more generous at the student's direction but is still subject to availability and rate limits.
+
+**Codex:** optional and off by default for automated escalation. When the owner enables it, use selectively for tasks whose expected benefit justifies consuming plan allowance (e.g. difficult coding or a genuinely unresolved verification issue), respecting a configurable user budget. Track returned usage if available; otherwise avoid claiming an exact balance. OpenCode-only must continue to work independently.
+
+**Context for coding implementers:** AGENTS.md + current decisions + task-specific files/code + a short handoff. No extra ChatGPT Project or context-proxy system is required. A brief build-status note is acceptable if it actually helps agents resume; avoid a new orchestrator product.

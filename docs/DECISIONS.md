@@ -49,3 +49,17 @@ A change to the recommended Electron/TypeScript shape is allowed if it genuinely
 A school may block read-only API authorization or some linked files; free OpenCode offerings may change or disappear; Codex usage can have plan limits; external model output quality varies. The app must handle these truths without inventing access, enabling payment, or losing local work. No promise is made that every specific school source is technically accessible or every academic artifact flawless on first pass.
 
 **Implementation starting point:** [IMPLEMENTATION_HANDOFF.md](IMPLEMENTATION_HANDOFF.md) → [PRD.md](PRD.md) → [SDD.md](SDD.md) → [TDD.md](TDD.md).
+
+## 6. Simple, future-proof AI usage policy — locked 2026-10-25
+
+**Use the existing OpenCode CLI directly. Do not add OmniRoute, 9Router, a second model gateway, a general multi-agent framework, or a separate context-management service to v1.** The app's existing minimal model selector handles current eligible free models and switches when a selected model fails or disappears. An optional compatible gateway can be considered later only for a demonstrated need; it must never bypass free-only pricing or provider permissions.
+
+**Make AI calls only when they add value.** Ordinary Classroom change detection, document hash comparison, queue checks, file existence and formatting checks should use deterministic code. Invoke AI for interpretation, research, writing, coding, useful revisions and judgment that genuinely require it. Do not reprocess unchanged sources or repeatedly summarize an entire course on every poll.
+
+**Use compact, relevant context:** the specific task/rubric, changed source passages, useful current project state and the files the worker actually needs. Reference local paths and let authorized file-capable workers open them; do not stuff a complete semester, all research reports or old chat transcripts into each prompt. Maintain concise, durable progress/checkpoints and reuse completed work. No new vector database or RAG service unless real scale warrants it.
+
+**Conserve Codex:** default is OpenCode free-first, with an OpenCode-free-only mode. Codex usage is **opt-in** and never a routine background polling, paraphrasing or mandatory final-review step. The app may suggest or selectively use Codex for genuinely hard tasks, repeated failures, or user requests **only within the user's enabled preference and explicit usage budget**. Track actual usage when exposed by supported CLIs; otherwise label estimates as estimates. Don't assume exact subscription limits or pretend to know remaining quota. No unlimited agent debates, model-voting panels or recursive revision loops.
+
+**Keep free-model usage sensible too:** free quota is not infinite. Use one working model per task by default, a limited retry/revision policy, cached observations, incremental changes, sensible concurrency and backoff on rate limits. If every permitted worker is exhausted, checkpoint and wait. The user may explicitly choose a more intensive free-model run, but no silent paid fallbacks.
+
+**Implementer context:** the repository is authoritative; use its short AGENTS.md/decisions plus the individual task and touched code. The orchestrator should pass pointers and a concise current-state handoff, not copy huge specification bundles into every prompt. ChatGPT Projects are optional convenience for browser-based agents, not required memory infrastructure. This is an execution guideline, not permission to invent more orchestration architecture.
