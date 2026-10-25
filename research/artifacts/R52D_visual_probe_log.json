@@ -1,0 +1,28 @@
+{
+  "investigated_at": "2026-10-25",
+  "run_epoch": 1792904984,
+  "viewports": {
+    "desktop": {"width": 1365, "height": 768},
+    "mobile": {"width": 390, "height": 844}
+  },
+  "contrast_ratios": {
+    "body": 17.64,
+    "muted": 5.35,
+    "accent": 8.26,
+    "warning": 6.62,
+    "danger": 8.45,
+    "success": 7.4
+  },
+  "results": [
+    {"viewport":"desktop","variant":"mosaic","critical_visible_above_fold":5,"critical_total":5,"critical_detail":{"t1":true,"t2":true,"t4":true,"t6":true,"t7":true},"task_regions_above_fold":8,"interactive_controls":11,"undersized_targets_lt24px":0,"single_h1":false,"h2_count":8,"coverage_receipt_visible":false,"horizontal_overflow_px":0},
+    {"viewport":"desktop","variant":"focus","critical_visible_above_fold":1,"critical_total":5,"critical_detail":{"t1":true,"t2":false,"t4":false,"t6":false,"t7":false},"task_regions_above_fold":1,"interactive_controls":4,"undersized_targets_lt24px":0,"single_h1":true,"h2_count":0,"coverage_receipt_visible":false,"horizontal_overflow_px":0},
+    {"viewport":"desktop","variant":"horizon","critical_visible_above_fold":5,"critical_total":5,"critical_detail":{"t1":true,"t2":true,"t4":true,"t6":true,"t7":true},"task_regions_above_fold":6,"interactive_controls":4,"undersized_targets_lt24px":0,"single_h1":true,"h2_count":2,"coverage_receipt_visible":true,"horizontal_overflow_px":0},
+    {"viewport":"mobile","variant":"mosaic","critical_visible_above_fold":2,"critical_total":5,"critical_detail":{"t1":true,"t2":true,"t4":false,"t6":false,"t7":false},"task_regions_above_fold":3,"interactive_controls":11,"undersized_targets_lt24px":0,"single_h1":false,"h2_count":8,"coverage_receipt_visible":false,"horizontal_overflow_px":0},
+    {"viewport":"mobile","variant":"focus","critical_visible_above_fold":1,"critical_total":5,"critical_detail":{"t1":true,"t2":false,"t4":false,"t6":false,"t7":false},"task_regions_above_fold":1,"interactive_controls":4,"undersized_targets_lt24px":0,"single_h1":true,"h2_count":0,"coverage_receipt_visible":false,"horizontal_overflow_px":0},
+    {"viewport":"mobile","variant":"horizon","critical_visible_above_fold":3,"critical_total":5,"critical_detail":{"t1":true,"t2":true,"t4":false,"t6":false,"t7":true},"task_regions_above_fold":4,"interactive_controls":4,"undersized_targets_lt24px":0,"single_h1":true,"h2_count":2,"coverage_receipt_visible":true,"horizontal_overflow_px":0}
+  ],
+  "notes": [
+    "Automated structural probe only; no human usability study was run.",
+    "Critical-signal visibility means the seeded task region intersects the initial viewport; it does not prove comprehension."
+  ]
+}
