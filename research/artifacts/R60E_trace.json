@@ -1,0 +1,74 @@
+{
+  "investigated_at": "2026-10-25",
+  "evidence": "Executed local original Chromium/Playwright harness; synthetic HTML cases only, no LMS connection",
+  "engine": "installed /usr/bin/chromium via Python Playwright; set_content on HTML fixtures",
+  "case_count": 8,
+  "assertions": "8 fixture-specific checks passed; 2 UI interactions passed after corrections",
+  "records": [
+    {
+      "case": "baseline",
+      "expected_unique_tasks": 2,
+      "class_selector": 1,
+      "aria_article_candidates": 2,
+      "lexical_due_mentions": 2,
+      "after_expand": null
+    },
+    {
+      "case": "css_rename",
+      "expected_unique_tasks": 2,
+      "class_selector": 0,
+      "aria_article_candidates": 2,
+      "lexical_due_mentions": 2,
+      "after_expand": null
+    },
+    {
+      "case": "semantics_removed",
+      "expected_unique_tasks": 2,
+      "class_selector": 0,
+      "aria_article_candidates": 0,
+      "lexical_due_mentions": 2,
+      "after_expand": null
+    },
+    {
+      "case": "cancelled_post",
+      "expected_unique_tasks": 0,
+      "class_selector": 0,
+      "aria_article_candidates": 1,
+      "lexical_due_mentions": 1,
+      "after_expand": null
+    },
+    {
+      "case": "canvas_only",
+      "expected_unique_tasks": 1,
+      "class_selector": 0,
+      "aria_article_candidates": 0,
+      "lexical_due_mentions": 0,
+      "after_expand": null
+    },
+    {
+      "case": "collapsed",
+      "expected_unique_tasks": 2,
+      "class_selector": 1,
+      "aria_article_candidates": 1,
+      "lexical_due_mentions": 1,
+      "after_expand": 2
+    },
+    {
+      "case": "status_conflict",
+      "expected_unique_tasks": 1,
+      "class_selector": 1,
+      "aria_article_candidates": 2,
+      "lexical_due_mentions": 0,
+      "after_expand": null
+    },
+    {
+      "case": "pdf_link_only",
+      "expected_unique_tasks": 1,
+      "class_selector": 0,
+      "aria_article_candidates": 0,
+      "lexical_due_mentions": 1,
+      "after_expand": null
+    }
+  ],
+  "interpretation": "Candidate counts are not task recall/precision. Full run used an equivalent, slightly more verbose local harness; the repository R60E_probe.py is a compact stand-alone reproducer. Lexical mentions may differ when fixture wording changes."
+}
