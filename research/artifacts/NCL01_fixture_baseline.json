@@ -1,0 +1,86 @@
+{
+  "formal_tasks": 48,
+  "informal_tasks": 1,
+  "missing_states": 14,
+  "milestones": 0,
+  "undated": [
+    "C06-W01"
+  ],
+  "active_modeled_sources_exhausted": false,
+  "coverage_debt": [
+    {
+      "course": "C01",
+      "channel": "comments",
+      "state": "partial_browser_view"
+    },
+    {
+      "course": "C02",
+      "channel": "comments",
+      "state": "partial_browser_view"
+    },
+    {
+      "course": "C03",
+      "channel": "comments",
+      "state": "partial_browser_view"
+    },
+    {
+      "course": "C04",
+      "channel": "comments",
+      "state": "partial_browser_view"
+    },
+    {
+      "course": "C05",
+      "channel": "comments",
+      "state": "partial_browser_view"
+    },
+    {
+      "course": "C06",
+      "channel": "comments",
+      "state": "partial_browser_view"
+    },
+    {
+      "course": "C07",
+      "channel": "comments",
+      "state": "partial_browser_view"
+    },
+    {
+      "course": "C08",
+      "channel": "comments",
+      "state": "partial_browser_view"
+    },
+    {
+      "course": "C05",
+      "channel": "attachments",
+      "state": "blocked_linked_pdf"
+    },
+    {
+      "course": "C06",
+      "channel": "external",
+      "state": "unverified_off_platform"
+    }
+  ],
+  "status_conflicts": [
+    {
+      "work_id": "C05-W01",
+      "detailed_state": "GRADED",
+      "todo_preview": "NOT_TURNED_IN",
+      "resolution": "retain_both_use_detailed"
+    }
+  ],
+  "flags": [
+    "C05: linked PDF unreadable; hidden milestones possible",
+    "C06: external form destination unverified",
+    "C07-W01: reported teammate upload is not student attachment proof"
+  ],
+  "archived": {
+    "listed": 47,
+    "deep_scanned": 1,
+    "unscanned": 46,
+    "historical_coverage": "partial"
+  },
+  "gmail": {
+    "scope": "two previously scoped searches",
+    "result": "no_matching_mail",
+    "asserts_notification_absence": false
+  }
+}
