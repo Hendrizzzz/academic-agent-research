@@ -1,0 +1,18 @@
+R04D synthetic fixture execution
+Date: 2026-10-25
+Command: python research/artifacts/R04D_hybrid_detector_fixture.py
+
+SYNTHETIC R04D FIXTURE
+email_only: 0/4 -> []
+classroom_push_only: 1/4 -> ['c1']
+api_poll_only: 3/4 -> ['c1', 'c2', 'c3']
+hybrid_push_poll_browser: 4/4 -> ['c1', 'c2', 'c3', 'c4']
+duplicate_pushes_ignored: 1
+stale_sources: ['browser_comments']
+safe_all_clear: False
+ASSERTIONS: 6/6 passed
+
+Interpretation: this is a deterministic fault-injection fixture, not a real-world
+delivery-rate measurement. It proves the modeled logic fails closed when a
+required source lease is stale, deduplicates an at-least-once event, and recovers
+a deliberately dropped coursework event through reconciliation polling.
