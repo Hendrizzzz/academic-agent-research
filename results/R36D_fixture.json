@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "id": "R36D-synthetic-v1",
+    "created_at": "2026-10-25",
+    "basis": "Anonymized synthetic fixture derived from the observed multi-month CS final-project pattern; no teacher/student identifiers or school-only URLs.",
+    "not_live_test": true
+  },
+  "records": [
+    {"id":"cw_midterm2","source":"coursework","kind":"assignment","title":"Midterm Activity 2","due":"2026-10-22","status":"turned_in","update_time":"2026-10-16T10:00:00Z"},
+    {"id":"ann_topic_search","source":"announcement","kind":"instruction","title":"Find three candidate final-project topics","due":"2026-10-23","status":"open","update_time":"2026-10-22T08:00:00Z"},
+    {"id":"guide_proposals","source":"guide_pdf","kind":"milestone","title":"Submit at least three ranked proposals","window":["2026-11-03","2026-11-06"],"status":"future"},
+    {"id":"guide_approval","source":"guide_pdf","kind":"gate","title":"Proposal approval required before proceeding","predecessor":"guide_proposals","status":"unapproved"},
+    {"id":"guide_consult","source":"guide_pdf","kind":"milestone","title":"Consultations and writing","window":["2026-11-09","2026-12-01"],"requires":"guide_approval","status":"future"},
+    {"id":"guide_intro_methods","source":"guide_pdf","kind":"milestone","title":"Introduction and Methods checkpoint","due":"2026-11-16","requires":"guide_approval","status":"future"},
+    {"id":"guide_rdc","source":"guide_pdf","kind":"milestone","title":"Revised Results/Discussion/Conclusion","due":"2026-11-23","requires":"guide_approval","status":"future"},
+    {"id":"guide_build","source":"guide_pdf","kind":"milestone","title":"Finalize paper, model and prototype","window":["2026-11-24","2026-12-01"],"requires":"guide_approval","status":"future"},
+    {"id":"guide_final","source":"guide_pdf","kind":"milestone","title":"Final package submission","due":"2026-12-02","requires":"guide_approval","status":"future","artifact":"final_package_v3.zip"},
+    {"id":"guide_defense","source":"guide_pdf","kind":"milestone","title":"Defense","window":["2026-12-03","2026-12-10"],"requires":"guide_final","status":"future"},
+    {"id":"req_video_a","source":"guide_pdf","kind":"requirement","field":"video_duration_min","value":10,"title":"Video duration requirement A","update_time":"2026-10-16T09:00:00Z"},
+    {"id":"req_video_b","source":"guide_pdf","kind":"requirement","field":"video_duration_min","value":15,"title":"Video duration requirement B","update_time":"2026-10-16T09:00:00Z"},
+    {"id":"ann_schedule_v1","source":"announcement","kind":"schedule","field":"consultation_day","value":"2026-10-30","title":"Consultation schedule","update_time":"2026-10-24T08:00:00Z","revision_group":"consult"},
+    {"id":"ann_schedule_v2","source":"announcement","kind":"schedule","field":"consultation_day","value":"2026-11-03","title":"Consultation schedule edited","update_time":"2026-10-25T07:00:00Z","revision_group":"consult"},
+    {"id":"status_todo","source":"todo_preview","kind":"submission_state","submission":"exam_x","value":"not_turned_in","observed_rank":1},
+    {"id":"status_detail","source":"assignment_detail","kind":"submission_state","submission":"exam_x","value":"graded","observed_rank":3},
+    {"id":"team_submit","source":"assignment_detail","kind":"team_submission","submission":"team_deck","value":"turned_in","personal_attachment":false,"team_receipt":true},
+    {"id":"artifact_approved","source":"local_artifact","kind":"artifact","artifact_id":"final_package","bytes":"report-v3|model-v8|demo-v2","role":"approved"},
+    {"id":"artifact_upload","source":"submission_receipt","kind":"artifact","artifact_id":"final_package","bytes":"report-v3|model-v7|demo-v2","role":"submitted"}
+  ],
+  "expected_findings": {
+    "hidden_non_coursework_obligations": 9,
+    "approval_gate_block": true,
+    "requirement_conflict": true,
+    "edited_schedule_detected": true,
+    "status_conflict_detected": true,
+    "team_submission_not_false_missing": true,
+    "artifact_version_mismatch": true
+  }
+}
