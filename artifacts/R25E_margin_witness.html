@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R25E Margin Witness</title>
+<style>
+:root{font-family:system-ui,sans-serif;background:#f6f6f2;color:#181818}*{box-sizing:border-box}body{margin:0}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:100vh}.lms{padding:28px 34px;background:#fff}
+.tray{border-left:1px solid #d8d8d2;padding:20px;background:#f1f1ed}.post,.card{border:1px solid #d8d8d2;border-radius:14px;padding:16px;margin:14px 0;background:#fff}
+.post{position:relative}.post h2,.card h3{margin:0 0 8px}.source{font-size:12px;color:#666}.witness{margin-top:8px;border:1px solid #999;border-radius:999px;padding:7px 10px;background:#fff;font-weight:700}
+.state{font-size:12px;font-weight:800;text-transform:uppercase}.evidence{font-size:12px;background:#f6f6f2;border-radius:9px;padding:9px;margin:9px 0;line-height:1.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{padding:8px 10px;border:1px solid #999;border-radius:9px;background:#fff}.actions .primary{background:#181818;color:#fff}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.tray{border-left:0;border-top:1px solid #d8d8d2}.lms{padding:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<main class="lms" aria-labelledby="course-title">
+<h1 id="course-title">Mock LMS · source remains primary</h1>
+<article class="post" id="stream-essay" data-source="stream">
+<h2>Announcement · one-page essay</h2>
+<p>Please submit a one-page essay by <strong>October 30</strong>. Follow the formatting guidance discussed in class.</p>
+<div class="source">Observed in Stream · no formal assignment card in this fixture</div>
+<button class="witness" aria-controls="review-tray">New obligation</button>
+</article>
+<article class="post" id="project-guide" data-source="pdf">
+<h2>Attached project guide</h2>
+<p>Milestone A: proposal. Milestone B: prototype review. Milestone C: final demonstration. Dates are inside the guide.</p>
+<div class="source">Observed in linked PDF · milestones may not have separate cards</div>
+<button class="witness" aria-controls="review-tray">3 milestones</button>
+</article>
+<article class="post" id="group-submission" data-source="detail">
+<h2>Group presentation</h2>
+<p>This view says <strong>Missing</strong>. Separate evidence says a teammate uploaded the shared PDF and the student marked the work turned in.</p>
+<div class="source">Completion evidence conflicts</div>
+<button class="witness" aria-controls="review-tray">Needs reconciliation</button>
+</article>
+<article class="post" id="ordinary-task" data-source="classwork">
+<h2>Week 10 activity</h2>
+<p>Due October 26, 11:59 PM. This formal card is visible in the normal assignment list.</p>
+<div class="source">Structured Classwork item</div>
+<button class="witness" aria-controls="review-tray">Tracked</button>
+</article>
+</main>
+<aside class="tray" id="review-tray" aria-labelledby="tray-title">
+<h1 id="tray-title">Witness tray</h1>
+<p>Not a dashboard. Review only new, changed, or unverifiable academic claims while the source stays visible.</p>
+<div id="status" role="status" aria-live="polite" class="sr-only"></div>
+<section class="card" data-review="essay"><div class="state">New · source-only</div><h3>Essay due Oct 30</h3><div class="evidence">Stream is the authority; no formal card exists in this fixture.</div><div class="actions"><button class="primary" data-action="track">Track</button><button data-action="open">Open source</button><button data-action="ignore">Not an obligation</button></div></section>
+<section class="card" data-review="milestone"><div class="state">New · embedded schedule</div><h3>3 project milestones</h3><div class="evidence">Preserve the PDF as authority rather than inventing cards.</div><div class="actions"><button class="primary" data-action="track">Track</button><button data-action="open">Open source</button></div></section>
+<section class="card" data-review="group"><div class="state">Conflict · do not auto-resolve</div><h3>Group completion</h3><div class="evidence">One status says Missing; other evidence indicates a shared group handoff.</div><div class="actions"><button class="primary" data-action="reconcile">Reconcile</button><button data-action="open">Compare evidence</button></div></section>
+<p class="source">Invariant: states are text-labelled, not color-only; no automatic submission control exists.</p>
+</aside>
+</div>
+<script>
+const map={essay:"stream-essay",milestone:"project-guide",group:"group-submission"};
+document.querySelectorAll("[data-action]").forEach(function(btn){btn.addEventListener("click",function(){
+ const card=btn.closest("[data-review]"),key=card.dataset.review,action=btn.dataset.action;
+ if(action==="open") document.getElementById(map[key]).scrollIntoView({behavior:"smooth",block:"center"});
+ if(action==="track") card.querySelector(".state").textContent="Tracked · pending verification";
+ if(action==="ignore") card.querySelector(".state").textContent="Student marked non-obligation";
+ if(action==="reconcile") card.querySelector(".state").textContent="Reconciliation requested · unresolved";
+ document.getElementById("status").textContent=key+": "+action;
+});});
+</script>
+</body></html>
