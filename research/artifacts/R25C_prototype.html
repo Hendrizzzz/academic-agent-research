@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>R25C Evidence Postcard Prototype</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f6f2;color:#171814;--panel:#fff;--line:#d8d9d2;--muted:#686b62;--accent:#2b4f3f;--warn:#8a4d15;--danger:#8b2f2f}
+*{box-sizing:border-box}body{margin:0}.shell{max-width:1120px;margin:0 auto;padding:28px}.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}h1{font-size:34px;line-height:1.05;margin:6px 0 8px;max-width:760px}.sub{color:var(--muted);max-width:720px;line-height:1.5}.switch{display:flex;gap:6px;flex-wrap:wrap}.switch button,.chip{border:1px solid var(--line);background:var(--panel);padding:9px 12px;border-radius:999px;font-weight:650;cursor:pointer}.switch button[aria-pressed="true"]{background:#171814;color:white;border-color:#171814}.view{display:none;margin-top:26px}.view.active{display:block}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.stack{display:grid;gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 1px 0 rgba(0,0,0,.03)}.card h2,.card h3{margin:0 0 8px}.meta{font-size:13px;color:var(--muted)}.action{display:flex;align-items:flex-start;gap:12px}.badge{min-width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;background:#eceee8}.badge.now{color:var(--accent)}.badge.changed{color:var(--warn)}.badge.conflict{color:var(--danger)}.receipt{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);display:grid;gap:4px}.receipt strong{color:#30332d}.cta{display:inline-flex;margin-top:12px;gap:8px}.cta button{border:0;background:#171814;color:#fff;padding:9px 12px;border-radius:10px;font-weight:700}.cta .ghost{background:#eceee8;color:#171814}.ledger table{width:100%;border-collapse:collapse;font-size:14px}.ledger th,.ledger td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.ledger th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.lens{display:grid;grid-template-columns:1fr 320px;gap:16px}.mock{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;min-height:460px}.mock .fake{height:14px;background:#eceee8;border-radius:8px;margin:11px 0}.mock .fake.sm{width:48%}.mock .fake.md{width:72%}.overlay{border-left:4px solid var(--warn);padding:12px 14px;background:#fff8ed;border-radius:10px;margin:22px 0}.rail{display:grid;gap:10px}.rail .card{border-radius:14px;padding:14px}.classic{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.classic .card{min-height:170px}.number{font-size:38px;font-weight:800}.note{font-size:13px;color:var(--muted);line-height:1.45}.footer{margin-top:24px;color:var(--muted);font-size:13px}.sr{position:absolute;left:-9999px}
+@media(max-width:800px){.top{display:block}.switch{margin-top:16px}.grid,.lens,.classic{grid-template-columns:1fr}.shell{padding:18px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <div><div class="kicker">R25C prototype · synthetic data only</div><h1>Replace the dashboard with a source-aware “academic postcard.”</h1><div class="sub">Show only what changed, what needs action, and what is uncertain. Every claim opens a receipt showing where it came from and why the assistant believes it.</div></div>
+    <div class="switch" role="group" aria-label="Prototype mode">
+      <button data-view="postcard" aria-pressed="true">Postcard</button>
+      <button data-view="lens" aria-pressed="false">Source lens</button>
+      <button data-view="dashboard" aria-pressed="false">Dashboard baseline</button>
+    </div>
+  </div>
+
+  <section id="postcard" class="view active" aria-labelledby="postcard-title">
+    <div class="grid">
+      <div class="stack">
+        <div class="card action"><div class="badge now">1</div><div><h2 id="postcard-title">Do now: weekly evidence upload</h2><div class="meta">Due tomorrow · formal assignment · confidence: high</div><div class="receipt"><div><strong>Source:</strong> Classwork card, opened 12:04</div><div><strong>Required:</strong> upload a document or PDF; activity details + photo if attended</div><div><strong>Not inferred:</strong> whether the activity happened</div></div><div class="cta"><button>Open source</button><button class="ghost">Mark intentional defer</button></div></div></div>
+        <div class="card action"><div class="badge changed">Δ</div><div><h3>Changed: project timing</h3><div class="meta">A Stream announcement conflicts with the older project guide</div><div class="receipt"><div><strong>Older:</strong> guide says one presentation duration</div><div><strong>Newer:</strong> announcement gives a different slot breakdown</div><div><strong>Assistant action:</strong> preserve both; do not silently choose a winner</div></div><div class="cta"><button>Compare sources</button><button class="ghost">Ask teacher later</button></div></div></div>
+        <div class="card action"><div class="badge conflict">?</div><div><h3>Needs confirmation: submission state</h3><div class="meta">To-do preview and assignment detail disagree</div><div class="receipt"><div><strong>Signal A:</strong> To-do says not turned in</div><div><strong>Signal B:</strong> assignment detail shows a graded record</div><div><strong>Rule:</strong> never convert this to a red “Missing” badge until reconciled</div></div><div class="cta"><button>Open both views</button><button class="ghost">Dismiss conflict</button></div></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><h3>Coverage receipt</h3><p class="note">Last checked 12:12. Formal cards ✓ · announcements ✓ · linked PDFs 3/4 · comments partial · external forms link-only. No “all clear” while a required channel is blocked.</p></div>
+        <div class="card ledger"><h3>Source ledger</h3><table><thead><tr><th>Claim</th><th>Source</th><th>State</th></tr></thead><tbody><tr><td>Essay due Fri</td><td>Stream</td><td>observed</td></tr><tr><td>Project milestone</td><td>PDF</td><td>observed</td></tr><tr><td>Group upload owner</td><td>assignment text</td><td>observed</td></tr><tr><td>Personal response content</td><td>human only</td><td>blocked</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lens" class="view" aria-labelledby="lens-title">
+    <div class="lens">
+      <div class="mock"><div class="kicker">Mock Classroom page</div><h2 id="lens-title">Stay in the LMS; annotate only the evidence that changes a decision.</h2><div class="fake md"></div><div class="fake"></div><div class="fake sm"></div><div class="overlay"><strong>Assistant witness:</strong> This announcement contains an actionable essay not represented by a formal assignment card. <button>Save receipt</button></div><div class="fake"></div><div class="fake md"></div><div class="overlay"><strong>Conflict:</strong> this page says “graded,” while the To-do preview said “not turned in.” <button>Compare</button></div></div>
+      <aside class="rail"><div class="card"><strong>Why a lens?</strong><p class="note">It minimizes context switching and makes the assistant prove its claim beside the source instead of asking the student to trust a separate dashboard.</p></div><div class="card"><strong>Guardrail</strong><p class="note">Content scripts may highlight and capture user-authorized evidence, but source text never becomes action authority by itself.</p></div><div class="card"><strong>Fallback</strong><p class="note">If DOM structure changes, fall back to API records or explicit “save this source” capture rather than silent scraping.</p></div></aside>
+    </div>
+  </section>
+
+  <section id="dashboard" class="view" aria-labelledby="dash-title">
+    <h2 id="dash-title">Classic dashboard baseline: familiar, but it hides epistemic problems.</h2>
+    <div class="classic"><div class="card"><div class="kicker">Missing</div><div class="number">14</div><p class="note">Looks decisive, but can collapse status conflicts and intentional non-completion into one alarming count.</p></div><div class="card"><div class="kicker">Upcoming</div><div class="number">4</div><p class="note">Misses requirements hidden in announcements or documents unless the ingestion layer is unusually complete.</p></div><div class="card"><div class="kicker">AI chat</div><div class="number">∞</div><p class="note">Flexible questions, but every turn asks the student to formulate the right query and trust a synthesized answer.</p></div></div>
+  </section>
+
+  <div class="footer">Prototype purpose: compare interaction paradigms, not claim production readiness. Keyboard focus, text labels, and non-color status cues are intentionally included.</div>
+</div>
+<script>
+const buttons=[...document.querySelectorAll('[data-view]')];
+const views=[...document.querySelectorAll('.view')];
+buttons.forEach(btn=>btn.addEventListener('click',()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));views.forEach(v=>v.classList.toggle('active',v.id===btn.dataset.view));}));
+</script>
+</body></html>
