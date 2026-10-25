@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readable assignment reader — R53C prototype</title>
+<style>
+:root { font-family: system-ui, sans-serif; font-size: 100%; line-height: 1.55; color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { text-decoration: underline; text-underline-offset: .15em; }
+.skip { position:absolute; left:.5rem; top:-4rem; padding:.75rem; background:Canvas; color:CanvasText; z-index:10; }
+.skip:focus { top:.5rem; }
+header, main, footer { max-width: 68rem; margin-inline:auto; padding: 1rem; }
+header { border-bottom: 1px solid GrayText; }
+main { display:grid; gap:1rem; }
+nav ul, .facts, .sources { padding-left: 1.25rem; }
+.task { border: 1px solid GrayText; border-radius: .6rem; padding: 1rem; }
+.task h2 { margin-top:0; }
+.status { font-weight:700; }
+.warning { border-left: .35rem solid currentColor; padding-left:.75rem; }
+.meta { display:grid; grid-template-columns: repeat(auto-fit,minmax(12rem,1fr)); gap:.5rem 1rem; }
+.meta div { min-width:0; }
+.meta dt { font-weight:700; }
+.meta dd { margin:0; overflow-wrap:anywhere; }
+summary { cursor:pointer; font-weight:700; padding-block:.4rem; }
+code { overflow-wrap:anywhere; }
+@media (max-width: 30rem) {
+  header, main, footer { padding:.75rem; }
+  .task { padding:.75rem; border-radius:.35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+}
+@media (forced-colors: active) {
+  .task { border: 1px solid CanvasText; }
+  .warning { border-left-color: CanvasText; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to assignments</a>
+<header>
+  <p><strong>Task reader prototype</strong></p>
+  <h1>What needs attention</h1>
+  <p>Five items are shown because they represent different evidence problems. Dates and names are synthetic/de-identified.</p>
+  <nav aria-label="Reader sections">
+    <ul>
+      <li><a href="#now">Do next</a></li>
+      <li><a href="#later">Later or unresolved</a></li>
+      <li><a href="#how">How this reader works</a></li>
+    </ul>
+  </nav>
+  <aside aria-labelledby="coverage-title">
+    <h2 id="coverage-title">Coverage for this view</h2>
+    <p><strong>Checked:</strong> assignment details, announcements, and one linked project document.</p>
+    <p class="warning"><strong>Not verified here:</strong> external form contents and any source that requires a separate authenticated view. “No urgent work” must not be shown while coverage is incomplete.</p>
+  </aside>
+</header>
+<main id="main">
+<section id="now" aria-labelledby="now-heading">
+<h2 id="now-heading">Do next</h2>
+<article class="task" aria-labelledby="task1-title">
+  <p class="status">Due tomorrow · confirmed assignment</p>
+  <h3 id="task1-title">Weekly participation record</h3>
+  <dl class="meta">
+    <div><dt>Due</dt><dd>October 26, 11:59 PM</dd></div>
+    <div><dt>Output</dt><dd>Word or PDF, with photo if participation occurred</dd></div>
+    <div><dt>Evidence</dt><dd>Assignment detail</dd></div>
+  </dl>
+  <h4>What the instructions require</h4>
+  <ul class="facts">
+    <li>Say whether you attended an activity.</li>
+    <li>If no, explain why and stop; do not invent activity details.</li>
+    <li>If yes, include activity details, one-sentence reflection, and a photo.</li>
+  </ul>
+  <details><summary>Source and original wording</summary><p>Open the authoritative assignment detail before submitting. This prototype deliberately keeps paraphrase separate from source text.</p></details>
+</article>
+</section>
+<section id="later" aria-labelledby="later-heading">
+<h2 id="later-heading">Later or unresolved</h2>
+<article class="task" aria-labelledby="task2-title">
+  <p class="status warning">Due October 30 · found only in an announcement · submission status unknown</p>
+  <h3 id="task2-title">One-page essay</h3>
+  <p>Important requirement is not represented as a formal assignment card in the observed course.</p>
+  <details><summary>Why this is marked unresolved</summary><p>The announcement supplies the deadline and output, but the LMS did not expose an authoritative submission state.</p></details>
+</article>
+<article class="task" aria-labelledby="task3-title">
+  <p class="status warning">No due date displayed · external form</p>
+  <h3 id="task3-title">Preliminary quiz</h3>
+  <p>Do not guess a deadline. Keep this visible until a source provides one or the student dismisses it after checking.</p>
+</article>
+<article class="task" aria-labelledby="task4-title">
+  <p class="status">Future project · milestones found in a linked PDF</p>
+  <h3 id="task4-title">Final project milestones</h3>
+  <ol>
+    <li>Ranked proposals: November 3–6.</li>
+    <li>Introduction and Methods: November 16.</li>
+    <li>Revised later sections: November 23.</li>
+    <li>Final package: December 2.</li>
+  </ol>
+  <p>These are document-derived milestones, not separate LMS assignment cards.</p>
+</article>
+<article class="task" aria-labelledby="task5-title">
+  <p class="status warning">Status conflict</p>
+  <h3 id="task5-title">Preliminary examination</h3>
+  <dl class="meta">
+    <div><dt>Assignment detail</dt><dd>Graded</dd></div>
+    <div><dt>To-do preview</dt><dd>Not turned in</dd></div>
+  </dl>
+  <p>The reader preserves both claims and prefers the more direct detail view for the working state; it never hides the discrepancy.</p>
+</article>
+</section>
+<section id="how" aria-labelledby="how-heading">
+<h2 id="how-heading">How this reader works</h2>
+<ul>
+  <li>Uses normal headings, lists, links, definition lists, and native disclosure controls.</li>
+  <li>Never relies on color alone for urgency or uncertainty.</li>
+  <li>Shows concise task facts first, while keeping source/original wording one action away.</li>
+  <li>Respects browser zoom, system contrast, and reduced-motion preferences.</li>
+  <li>Works as readable HTML when scripts fail or are disabled.</li>
+</ul>
+</section>
+</main>
+<footer><p>R53C prototype. Synthetic/de-identified data; no school account content is embedded.</p></footer>
+</body>
+</html>
