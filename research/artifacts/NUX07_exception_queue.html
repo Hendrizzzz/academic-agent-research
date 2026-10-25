@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUX07 Exception Queue Prototype</title>
+<style>
+  :root { font-family: Inter, system-ui, sans-serif; color-scheme: light dark; }
+  body { margin:0; background:#f4f5f7; color:#17191d; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 80px; }
+  h1 { font-size:1.5rem; margin:.25rem 0; }
+  .sub { color:#5a616d; margin:.35rem 0 1.5rem; }
+  .rail { display:grid; gap:14px; }
+  .card { background:white; border:1px solid #d9dde3; border-radius:16px; padding:18px; box-shadow:0 2px 10px rgba(0,0,0,.04); }
+  .eyebrow { font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#5a616d; }
+  .title { font-size:1.08rem; font-weight:750; margin:6px 0; }
+  .why { color:#4c535e; line-height:1.45; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  button, label.button {
+    min-height:44px; min-width:44px; border:1px solid #aeb5bf; background:#fff; color:#17191d;
+    border-radius:10px; padding:0 14px; font:inherit; font-weight:650; display:inline-flex; align-items:center;
+    justify-content:center; cursor:pointer;
+  }
+  button.primary, label.primary { background:#17191d; color:#fff; border-color:#17191d; }
+  button:focus-visible, label.button:focus-visible { outline:3px solid #7aa7ff; outline-offset:2px; }
+  .muted { color:#69717d; font-size:.9rem; }
+  .preview { margin-top:14px; padding:12px; border-radius:12px; background:#f6f7f9; display:none; }
+  .preview img { max-width:180px; max-height:180px; border-radius:10px; display:block; margin-top:8px; }
+  .check { margin:4px 0; }
+  .saved { padding:10px 12px; background:#eef7ef; border-radius:10px; margin-top:12px; }
+  .footer { margin-top:18px; padding:14px; border:1px dashed #bcc3cd; border-radius:12px; color:#505864; }
+  input[type=file] { position:absolute; left:-9999px; }
+  @media (prefers-color-scheme:dark) {
+    body { background:#111418; color:#f2f4f7; }
+    .card { background:#1b1f24; border-color:#333a44; }
+    .sub,.why,.muted,.eyebrow,.footer { color:#b9c0ca; }
+    button,label.button { background:#22272e; color:#f2f4f7; border-color:#555f6b; }
+    button.primary,label.primary { background:#f2f4f7; color:#111418; border-color:#f2f4f7; }
+    .preview { background:#15191d; }
+    .saved { background:#1b3521; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Prototype A · exception-only human involvement</div>
+  <h1>Needs you · 2</h1>
+  <p class="sub">Everything else keeps running. These are the only facts or actions the assistant cannot truthfully supply.</p>
+
+  <section class="rail" aria-label="Human exception queue">
+    <article class="card" id="photoCard">
+      <div class="eyebrow">Authentic evidence</div>
+      <div class="title">Add the real photo required by this task</div>
+      <p class="why">The task requires your own handwritten work or participation evidence. The assistant can check the selected file's type, dimensions and visible framing, but it will not invent the reflection or claim the image proves participation.</p>
+      <div class="actions">
+        <label class="button primary" for="photo">Take / choose photo</label>
+        <input id="photo" type="file" accept="image/*" capture="environment">
+        <button type="button" id="laterPhoto">Later</button>
+      </div>
+      <div class="preview" id="preview" role="status" aria-live="polite">
+        <strong>Requirement comparison</strong>
+        <div class="check">✓ Image file selected</div>
+        <div class="check" id="resolutionCheck">• Resolution not checked yet</div>
+        <div class="check">• Handwriting, authorship and participation remain human facts</div>
+        <img id="img" alt="Preview of the selected evidence image">
+        <p class="muted" id="fileMeta"></p>
+      </div>
+    </article>
+
+    <article class="card" id="groupCard">
+      <div class="eyebrow">Group ownership</div>
+      <div class="title">Who is responsible for the shared submission?</div>
+      <p class="why">The LMS evidence does not establish the uploader. Save this answer for this task only; do not silently reuse it for another project.</p>
+      <div class="actions" id="roleActions">
+        <button type="button" data-role="I upload">I upload</button>
+        <button type="button" data-role="Teammate uploads">Teammate uploads</button>
+        <button type="button" data-role="Everyone submits">Everyone submits</button>
+        <button type="button" data-role="Not sure">Not sure</button>
+      </div>
+      <div id="roleSaved" class="saved" hidden role="status" aria-live="polite"></div>
+    </article>
+
+    <article class="card">
+      <div class="eyebrow">Non-interrupting work</div>
+      <div class="title">Research, drafting and format checks continue silently</div>
+      <p class="why">Minor preferences, routine source gathering, reversible local edits and image-quality checks should not create approval prompts. Surface them in history, not as modals.</p>
+    </article>
+  </section>
+
+  <div class="footer">
+    Prototype note: camera capture uses the HTML <code>capture</code> hint where supported and falls back to the normal file picker. This demo performs only local file/dimension checks; it does not authenticate images or submit anything.
+  </div>
+</main>
+
+<script>
+const photo = document.getElementById('photo');
+const preview = document.getElementById('preview');
+const img = document.getElementById('img');
+const meta = document.getElementById('fileMeta');
+const resolutionCheck = document.getElementById('resolutionCheck');
+
+photo.addEventListener('change', () => {
+  const file = photo.files && photo.files[0];
+  if (!file) return;
+  preview.style.display = 'block';
+  meta.textContent = file.name + ' · ' + Math.round(file.size / 1024) + ' KB';
+  const url = URL.createObjectURL(file);
+  img.onload = () => {
+    const longEdge = Math.max(img.naturalWidth, img.naturalHeight);
+    resolutionCheck.textContent = longEdge >= 1200
+      ? '✓ Resolution is plausibly adequate for a legibility review (' + img.naturalWidth + '×' + img.naturalHeight + ')'
+      : '⚠ Low resolution may make handwriting hard to read (' + img.naturalWidth + '×' + img.naturalHeight + ')';
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+});
+
+document.getElementById('laterPhoto').addEventListener('click', () => {
+  const el = document.createElement('div');
+  el.className = 'saved';
+  el.setAttribute('role','status');
+  el.textContent = 'Queued without blocking other work. No reminder policy was assumed.';
+  document.getElementById('photoCard').appendChild(el);
+});
+
+document.querySelectorAll('[data-role]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const saved = document.getElementById('roleSaved');
+    saved.hidden = false;
+    saved.textContent = 'Saved for this task only: ' + btn.dataset.role + '.';
+    document.getElementById('roleActions').hidden = true;
+  });
+});
+</script>
+</body>
+</html>
