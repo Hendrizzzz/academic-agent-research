@@ -53,6 +53,7 @@ def status_conflict(list_state, detail_state):
             "needs_review": list_state != detail_state}
 
 def run():
+    assert len(formal) == 48 and sum(r.state == "missing" for r in formal) == 14
     results = {}
     for name, found in [
         ("calendar_only", calendar_only()),
