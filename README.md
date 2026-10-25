@@ -1,33 +1,30 @@
-# Academic Agent — independent research, real Classroom evidence & provisional SDD/TDD
+# Academic Agent — Windows-First Autonomous Coursework Preparation
 
-## Run with two GPT-6 Luna copy/paste operators
+**Project stage:** **Research finished as 316 written work units; implementation specification ready; app development next.** This is a **private** research and implementation workspace. Do not mistake the existing numerous research prototypes for a working, connected academic-agent application.
 
-**Start with [LUNA_HANDOFF.md](LUNA_HANDOFF.md).** It adapts the owner's GoWhiX and GuroHQ browser research operation: lane 1 Brave, lane 2 Chrome, five fresh research chats per lane, a 10-minute wait between checks, `node tools/next.mjs <lane> 5 <running IDs>`, `node tools/get.mjs <ID>` to paste unchanged, and `node tools/check.mjs <ID>` to confirm the result exists. Routine access confirmations are checked; expanded account/school permissions are escalated to the owner. No special hourly pause is included.
+## What we're building
 
-**Primary original source:** [Private Classroom reconnaissance](context/CLASSROOM_RECONNAISSANCE.md) — exact original student-provided 359-line Markdown report; contains private course details and must not be made public. All informed worker prompts include the [research context brief](context/RESEARCH_BRIEF.md), while 15 context-blind inventors intentionally receive only their standalone missions first. [Open question register](research/QUESTION_REGISTER.md) preserves doubts, new directions and decisions that need evidence.
+A student-controlled, low-maintenance desktop application that reads authorized Google Classroom sources, discovers coursework and changing requirements, uses **currently available OpenCode free models** to autonomously plan/research/create/verify deliverables, preserves multi-month projects and resumes after restarts, then saves editable outputs in local folders for review. Optional Codex CLI may assist. Polished Marginalia-inspired student UI: **Today, Folio, Needs you**, with actual work/preview and simple controls rather than agent supervision.
 
+**Local preparation ONLY:** no automatic Classroom attachment, Turn In, submissions, emailing, posting or other external school writes. Student handles final submission. **Zero additional spending:** no paid inference/hosting or hidden paid fallback. If no verified free AI model is available, preserve work and wait rather than charge the student.
 
+## Implementation — start here
 
-**PRIVATE, RESEARCH PREPARATION ONLY. No completed investigations or implemented agent are claimed.**
+- **[Decisions: locked behavior vs engineering freedom](docs/DECISIONS.md)**
+- **[Implementation handoff: first useful vertical slice](docs/IMPLEMENTATION_HANDOFF.md)**
+- **[PRD — product requirements](docs/PRD.md)**
+- **[SDD — implementation contracts and preferred architecture](docs/SDD.md)**
+- **[TDD — practical acceptance checks](docs/TDD.md)**
+- [Sanitized eight-course Classroom findings](docs/RECONNAISSANCE_FINDINGS.md)
 
-## Active program — 316 work units
+**Preferred starting stack (revisable):** Electron desktop shell; React/TypeScript UI; separately managed Node/TypeScript agent process; SQLite and local folders; OpenCode CLI dynamic/free-model adapter (required); optional Codex CLI; read-only Classroom API/authorized browser inspection; existing document/code tools. Engineers may choose better internal details and document meaningful deviations. Build a real end-to-end OpenCode-free-only assignment-to-file workflow rather than overengineering ahead of it.
 
-- **250 diverse independent investigators** covering Classroom, other students/teachers and LMS platforms, **UI/UX first**, open-source solutions, authorized web/browser/API extraction, models, stack/form factor, persistent projects, deliverables, reliability and unconstrained invention.
-- **50 evidence-gated topic syntheses** and **16 cross-system audits**.
-- **45 new distinctive missions**, including **15 blind invention prompts** that initially do not see our proposed architecture.
-- Original `manifest.csv` remains an **archive of 444 earlier research units** (350 legacy investigations), not a mandatory queue. Do not erase the older prompts; new findings may justify activating reserve topics.
+## Research archive (preserved)
 
-Start: [Active strategy](research/ACTIVE_STRATEGY.md) · [Active manifest](research/ACTIVE_MANIFEST.csv) · [Diverse first wave](research/FIRST_WAVE.md) · [Research director](research/DIRECTOR_PROMPT.md) · [Domain atlas](research/DOMAINS.md).
+The previous research program contained **250 independent reports + 50 syntheses + 16 final audits**. The original `manifest.csv` and `research/ACTIVE_MANIFEST.csv` remain historical research inventories. They are **not** implementation TODO lists and their old status metadata should not be used to claim current development progress.
 
-Product foundation: [PRD](docs/PRD.md) · [SDD](docs/SDD.md) · [TDD](docs/TDD.md) · [Sanitized Classroom findings](docs/RECONNAISSANCE_FINDINGS.md).
+Useful evidence: [Post-research audit](docs/POST_RESEARCH_AUDIT_2026-10-25.md), [cross-system conclusion](results/X16.md), [prototype synthesis](results/S15.md), [OpenCode/CLI feasibility report](results/R66D.md), [UX concept challenge](results/NUX10.md), [emergent questions archive](research/EMERGENT_QUESTIONS.md).
 
-```bash
-python tools/validate.py
-python -m unittest discover -s tests -v
-python tools/next.py --limit 16
-python tools/start_result.py NIN01
-```
+The exact 359-line original user-provided Classroom reconnaissance is preserved in this PRIVATE repository at `context/CLASSROOM_RECONNAISSANCE.md`. It contains confidential student/teacher/account links: do not publish it, copy it to a public app repo, or inject it wholesale into unrelated services. Use sanitized scenarios in development/testing.
 
-Outputs should be **concise but complete**: strong short findings, dated evidence and source links, serious alternatives and uncertainty, separate complete tests/code/prototypes/datasets. No boilerplate padded to arbitrary word count. Prompts are starting points, not limits. Novel topics belong in `research/EMERGENT_QUESTIONS.md`.
-
-Deciding *what product to build* and whether it should be local background software, desktop app, browser extension, hybrid, existing software integration or no-build workaround is central research—not settled architecture. Zero additional spend; no made-up model access, sources or user observations; protect user school data. Social media read-only and no real submissions during research.
+The former research-only orchestrator instructions in `LUNA_HANDOFF.md` are retained as history. **Coding agents must follow [AGENTS.md](AGENTS.md) and the new implementation handoff, not restart research.**
