@@ -1,0 +1,55 @@
+R40D synthetic task-identity probe
+Executed: 2026-10-25 (Asia/Manila)
+Command:
+python research/artifacts/R40D_identity_graph_probe.py research/artifacts/R40D_identity_fixture.csv
+
+{
+  "fixture": "research/artifacts/R40D_identity_fixture.csv",
+  "cases": 24,
+  "strategies": {
+    "exact_title_course": {
+      "tp": 2,
+      "fp": 1,
+      "tn": 11,
+      "fn": 10,
+      "unknown_positive": 0,
+      "unknown_negative": 0,
+      "precision": 0.667,
+      "recall": 0.167
+    },
+    "fuzzy_title_date": {
+      "tp": 10,
+      "fp": 5,
+      "tn": 7,
+      "fn": 2,
+      "unknown_positive": 0,
+      "unknown_negative": 0,
+      "precision": 0.667,
+      "recall": 0.833
+    },
+    "evidence_gated_graph": {
+      "tp": 11,
+      "fp": 0,
+      "tn": 11,
+      "fn": 0,
+      "unknown_positive": 1,
+      "unknown_negative": 1,
+      "precision": 1.0,
+      "recall": 0.917
+    }
+  }
+}
+
+Notable fuzzy false merges:
+- recurring journals
+- recurring week tasks
+- quiz vs quiz review
+- same external URL reused
+- same title re-created native IDs
+
+Evidence-gated unresolved:
+- stream-only wording variant (gold same-root)
+- quiz vs quiz review (gold distinct)
+
+Interpretation:
+Synthetic result supports conservative typed linking over title/date dedup. It does not validate extraction of anchors, milestone classification, or semantic relation labeling on real LMS prose.
