@@ -1,0 +1,5 @@
+R43D OFFLINE FIXTURE 2026-10-25 | 15 anonymized constructed obligations / 5 LMS
+feed-only visible: 5/15; source-audit readable: 13/15; denied/uninspected: 2/15
+status distribution: {"discovered_needs_receipt": 12, "needs_reconciliation": 1, "needs_source_access": 2}
+PASS: 8 contract checks (shape, platform breadth, labels, counts, expected statuses, 3 receipt cases, contradictory due dates, JSON restart)
+NOT TESTED: live LMS accuracy, extraction/OCR, legal permissions, consent, actual school accounts, user timings, network and submission
