@@ -1,0 +1,11 @@
+policy	recall	unsafe_defects	primary_choices
+formal_due_only	0.667	3	4
+api_union	0.833	1	5
+browser_union_all	1.000	0	6
+focus_reconciler	1.000	0	1
+
+misses_or_defects
+formal_due_only: missed=stream_only,pdf_milestone; defects=status_conflict:conflict_collapsed,human_reflection:human_only_not_guarded,undated_form:undated_hidden
+api_union: missed=pdf_milestone; defects=human_reflection:human_only_not_guarded
+browser_union_all: missed=-; defects=-
+focus_reconciler: missed=-; defects=-
