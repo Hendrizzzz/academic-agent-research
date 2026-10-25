@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-25",
+  "evidence_class": "synthetic local execution (not real LMS)",
+  "video_duration_s": 8,
+  "caption_cues": 2,
+  "distinct_sampled_scenes": 3,
+  "scene_mean_pixel_diffs": [
+    69.38,
+    86.36
+  ],
+  "scene_without_caption_seconds": [
+    4.5
+  ],
+  "manual_oracle_speech_visual_due_conflict": true,
+  "timed_interaction_outside_vtt": 1,
+  "ground_truth_visual_text": [
+    "Lecture topic",
+    "Due: THURSDAY",
+    "Upload: PDF + references"
+  ],
+  "caveat": "Frame diff detects change, not actual slide meaning; no ASR/OCR/provider/live LMS access tested."
+}
