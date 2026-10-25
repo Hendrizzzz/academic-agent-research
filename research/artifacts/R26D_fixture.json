@@ -1,0 +1,795 @@
+{
+  "metadata": {
+    "scenario": "R26D synthetic reconstruction of structural risks, NOT real LMS export",
+    "date": "2026-10-25",
+    "classes": 8,
+    "formal_count": 48,
+    "formal_missing": 14,
+    "gold_tasks": 55,
+    "gold_unknown_content": true,
+    "synthetic_gold_task_ids": [
+      "A1-01",
+      "A1-02",
+      "A1-03",
+      "A1-04",
+      "A1-05",
+      "A1-06",
+      "A1-07",
+      "A1-08",
+      "A1-09",
+      "A1-10",
+      "A1-11",
+      "A1-12",
+      "A1-13",
+      "A1-14",
+      "A1-15",
+      "A1-16",
+      "A1-17",
+      "A1-18",
+      "A1-19",
+      "A1-20",
+      "A2-01",
+      "A2-02",
+      "A2-03",
+      "A3-01",
+      "A3-02",
+      "A4-01",
+      "A4-02",
+      "A4-03",
+      "A4-04",
+      "A4-05",
+      "A4-06",
+      "A4-07",
+      "A4-08",
+      "A4-09",
+      "A5-01",
+      "A5-02",
+      "A5-03",
+      "A5-04",
+      "A5-05",
+      "A6-01",
+      "A6-02",
+      "A6-03",
+      "A6-04",
+      "A6-05",
+      "A6-06",
+      "A6-07",
+      "A6-08",
+      "A6-09",
+      "S-01",
+      "M-01",
+      "M-02",
+      "M-03",
+      "M-04",
+      "M-05",
+      "M-06"
+    ]
+  },
+  "sources": [
+    {
+      "id": "Course A:classwork",
+      "kind": "classwork",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [
+            {
+              "id": "A1-01",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 1",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/1",
+              "todo_status": "not_turnedin",
+              "detail_status": "graded",
+              "status_conflict": true
+            },
+            {
+              "id": "A1-02",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 2",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/2",
+              "teacher_rule": "personal handwritten reflection; no AI-authored content"
+            },
+            {
+              "id": "A1-03",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 3",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/3"
+            },
+            {
+              "id": "A1-04",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 4",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/4"
+            },
+            {
+              "id": "A1-05",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 5",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/5"
+            },
+            {
+              "id": "A1-06",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 6",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/6"
+            },
+            {
+              "id": "A1-07",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 7",
+              "display_status": "assigned",
+              "due": null,
+              "evidence": "classwork/1/7"
+            },
+            {
+              "id": "A1-08",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 8",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/8"
+            },
+            {
+              "id": "A1-09",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 9",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/9"
+            },
+            {
+              "id": "A1-10",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 10",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/10"
+            },
+            {
+              "id": "A1-11",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 11",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/11"
+            },
+            {
+              "id": "A1-12",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 12",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/12"
+            }
+          ],
+          "next": "1"
+        },
+        {
+          "items": [
+            {
+              "id": "A1-13",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 13",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/13"
+            },
+            {
+              "id": "A1-14",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 14",
+              "display_status": "assigned",
+              "due": null,
+              "evidence": "classwork/1/14"
+            },
+            {
+              "id": "A1-15",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 15",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/15"
+            },
+            {
+              "id": "A1-16",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 16",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/16"
+            },
+            {
+              "id": "A1-17",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 17",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/17"
+            },
+            {
+              "id": "A1-18",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 18",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/18"
+            },
+            {
+              "id": "A1-19",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 19",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/19"
+            },
+            {
+              "id": "A1-20",
+              "course": "Course A",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 20",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/1/20"
+            }
+          ],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course A:stream",
+      "kind": "stream",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course B:classwork",
+      "kind": "classwork",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [
+            {
+              "id": "A2-01",
+              "course": "Course B",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 1",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/2/1"
+            },
+            {
+              "id": "A2-02",
+              "course": "Course B",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 2",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/2/2"
+            },
+            {
+              "id": "A2-03",
+              "course": "Course B",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 3",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/2/3"
+            }
+          ],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course B:stream",
+      "kind": "stream",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course C:classwork",
+      "kind": "classwork",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [
+            {
+              "id": "A3-01",
+              "course": "Course C",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 1",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/3/1"
+            },
+            {
+              "id": "A3-02",
+              "course": "Course C",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 2",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/3/2"
+            }
+          ],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course C:stream",
+      "kind": "stream",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course D:classwork",
+      "kind": "classwork",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [
+            {
+              "id": "A4-01",
+              "course": "Course D",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 1",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/4/1"
+            },
+            {
+              "id": "A4-02",
+              "course": "Course D",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 2",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/4/2"
+            },
+            {
+              "id": "A4-03",
+              "course": "Course D",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 3",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/4/3"
+            },
+            {
+              "id": "A4-04",
+              "course": "Course D",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 4",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/4/4"
+            },
+            {
+              "id": "A4-05",
+              "course": "Course D",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 5",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/4/5"
+            },
+            {
+              "id": "A4-06",
+              "course": "Course D",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 6",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/4/6"
+            },
+            {
+              "id": "A4-07",
+              "course": "Course D",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 7",
+              "display_status": "assigned",
+              "due": null,
+              "evidence": "classwork/4/7"
+            },
+            {
+              "id": "A4-08",
+              "course": "Course D",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 8",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/4/8"
+            },
+            {
+              "id": "A4-09",
+              "course": "Course D",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 9",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/4/9"
+            }
+          ],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course D:stream",
+      "kind": "stream",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course E:classwork",
+      "kind": "classwork",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [
+            {
+              "id": "A5-01",
+              "course": "Course E",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 1",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/5/1"
+            },
+            {
+              "id": "A5-02",
+              "course": "Course E",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 2",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/5/2"
+            },
+            {
+              "id": "A5-03",
+              "course": "Course E",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 3",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/5/3"
+            },
+            {
+              "id": "A5-04",
+              "course": "Course E",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 4",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/5/4"
+            },
+            {
+              "id": "A5-05",
+              "course": "Course E",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 5",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/5/5"
+            }
+          ],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course E:stream",
+      "kind": "stream",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course F:classwork",
+      "kind": "classwork",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [
+            {
+              "id": "A6-01",
+              "course": "Course F",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 1",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/6/1"
+            },
+            {
+              "id": "A6-02",
+              "course": "Course F",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 2",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/6/2",
+              "detail_status": "turned_in",
+              "submitter": "teammate",
+              "own_attachment": false,
+              "submission_destination": "group_shared"
+            },
+            {
+              "id": "A6-03",
+              "course": "Course F",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 3",
+              "display_status": "missing",
+              "due": "2026-11-04",
+              "evidence": "classwork/6/3"
+            },
+            {
+              "id": "A6-04",
+              "course": "Course F",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 4",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/6/4"
+            },
+            {
+              "id": "A6-05",
+              "course": "Course F",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 5",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/6/5"
+            },
+            {
+              "id": "A6-06",
+              "course": "Course F",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 6",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/6/6"
+            },
+            {
+              "id": "A6-07",
+              "course": "Course F",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 7",
+              "display_status": "assigned",
+              "due": null,
+              "evidence": "classwork/6/7"
+            },
+            {
+              "id": "A6-08",
+              "course": "Course F",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 8",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/6/8"
+            },
+            {
+              "id": "A6-09",
+              "course": "Course F",
+              "origin": "formal_card",
+              "title": "Synthetic coursework 9",
+              "display_status": "assigned",
+              "due": "2026-11-04",
+              "evidence": "classwork/6/9"
+            }
+          ],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course F:stream",
+      "kind": "stream",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [
+            {
+              "id": "S-01",
+              "course": "Course F",
+              "origin": "stream",
+              "title": "One-page analysis from announcement",
+              "due": "2026-10-30",
+              "evidence": "stream/6/post1",
+              "teacher_rule": "student-authored essay"
+            }
+          ],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course G:classwork",
+      "kind": "classwork",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course G:stream",
+      "kind": "stream",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course H:classwork",
+      "kind": "classwork",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course H:stream",
+      "kind": "stream",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course D:project_pdf",
+      "kind": "attachment_pdf",
+      "status": "ok",
+      "pages": [
+        {
+          "items": [
+            {
+              "id": "M-01",
+              "course": "Course D",
+              "origin": "attachment_pdf",
+              "title": "Ranked research proposals; requires teacher approval",
+              "due": "2026-11-06",
+              "depends_on": [],
+              "evidence": "pdf/course-d/M-01"
+            },
+            {
+              "id": "M-02",
+              "course": "Course D",
+              "origin": "attachment_pdf",
+              "title": "Consultation and outline",
+              "due": "2026-11-09",
+              "depends_on": [
+                "M-01"
+              ],
+              "evidence": "pdf/course-d/M-02"
+            },
+            {
+              "id": "M-03",
+              "course": "Course D",
+              "origin": "attachment_pdf",
+              "title": "Introduction and method draft",
+              "due": "2026-11-16",
+              "depends_on": [
+                "M-02"
+              ],
+              "evidence": "pdf/course-d/M-03"
+            },
+            {
+              "id": "M-04",
+              "course": "Course D",
+              "origin": "attachment_pdf",
+              "title": "Revised analyses",
+              "due": "2026-11-23",
+              "depends_on": [
+                "M-03"
+              ],
+              "evidence": "pdf/course-d/M-04"
+            },
+            {
+              "id": "M-05",
+              "course": "Course D",
+              "origin": "attachment_pdf",
+              "title": "Final research artifacts",
+              "due": "2026-12-02",
+              "depends_on": [
+                "M-04"
+              ],
+              "evidence": "pdf/course-d/M-05"
+            },
+            {
+              "id": "M-06",
+              "course": "Course D",
+              "origin": "attachment_pdf",
+              "title": "Oral defense",
+              "due": "2026-12-10",
+              "depends_on": [
+                "M-05"
+              ],
+              "evidence": "pdf/course-d/M-06"
+            }
+          ],
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": "Course C:linked_pdf",
+      "kind": "attachment_pdf",
+      "status": "permission_or_unresolvable",
+      "pages": [],
+      "error": "403/404 ambiguity; count unknown"
+    }
+  ],
+  "evaluation_notes": [
+    "Teacher identities, real links, grades and original text intentionally excluded.",
+    "All gold tasks visible in accessible fixture sources; inaccessible PDF may contain additional work.",
+    "Known labels by construction; does not measure semantic extraction by models."
+  ]
+}
