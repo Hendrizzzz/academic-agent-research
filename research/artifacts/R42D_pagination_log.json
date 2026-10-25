@@ -1,0 +1,6 @@
+{
+  "default": {"calls": 1, "detected_p31": false, "returned": 10},
+  "limit100": {"calls": 1, "detected_p31": false, "returned": 12},
+  "note": "Mock API only; not a live Google Classroom test or a semantic task extraction test.",
+  "paged": {"calls": 3, "detected_p31": true, "returned": 35}
+}
