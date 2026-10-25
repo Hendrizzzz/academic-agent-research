@@ -1,0 +1,26 @@
+{
+  "status": "synthetic_architecture_probe_only",
+  "fixture_count": 15,
+  "variants": [
+    {"variant":"full","cases":15,"correct":15,"mismatches":[]},
+    {"variant":"no_coverage_gate","cases":15,"correct":12,"mismatches":[
+      {"case":"stream_only_not_scanned","expected":"PARTIAL_BLOCKED","got":"ALL_CLEAR"},
+      {"case":"pdf_milestone_not_scanned","expected":"PARTIAL_BLOCKED","got":"ALL_CLEAR"},
+      {"case":"source_access_denied","expected":"PARTIAL_BLOCKED","got":"COMPLETE"}
+    ]},
+    {"variant":"no_conflict_gate","cases":15,"correct":13,"mismatches":[
+      {"case":"conflicting_submission_state","expected":"NEEDS_USER","got":"COMPLETE"},
+      {"case":"reviewers_disagree","expected":"NEEDS_USER","got":"COMPLETE"}
+    ]},
+    {"variant":"no_receipt_gate","cases":15,"correct":13,"mismatches":[
+      {"case":"group_upload_no_receipt","expected":"READY_TO_SUBMIT","got":"SUBMITTED_VERIFIED"},
+      {"case":"external_form_no_receipt","expected":"READY_TO_SUBMIT","got":"SUBMITTED_VERIFIED"}
+    ]},
+    {"variant":"unbounded_retry","cases":15,"correct":14,"mismatches":[
+      {"case":"persistent_tool_failure","expected":"PARTIAL_BLOCKED","got":"RETRY"}
+    ]},
+    {"variant":"no_independent_verifier","cases":15,"correct":14,"mismatches":[
+      {"case":"self_review_passes_external_check_fails","expected":"NEEDS_USER","got":"COMPLETE"}
+    ]}
+  ]
+}
