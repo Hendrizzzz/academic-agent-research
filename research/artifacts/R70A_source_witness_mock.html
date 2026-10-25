@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R70A — Evidence Inbox (synthetic)</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif;line-height:1.5}
+body{max-width:850px;margin:2rem auto;padding:0 1rem}
+header{border-bottom:2px solid currentColor;padding-bottom:1rem}
+small,.sub{opacity:.8} .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+article{border:1px solid #777;border-radius:9px;padding:1rem}
+button{border:1px solid currentColor;border-radius:6px;padding:.4rem .7rem;cursor:pointer;background:transparent;color:inherit}
+button:focus-visible{outline:3px solid #1772d0;outline-offset:2px}
+.status{font-weight:700}.unseen{border-style:dashed}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1rem}
+dt{font-weight:700}dd{margin:0}
+#detail{border-top:1px solid;padding-top:1rem;min-height:4rem}
+</style>
+<header>
+  <p class="sub">UX hypothesis • no real accounts or live school data</p>
+  <h1>Evidence Inbox</h1>
+  <p>Instead of another dashboard, see only what changed, which source is unverified, and the next honest action.</p>
+</header>
+<h2>Source coverage</h2>
+<dl>
+ <dt>Formal tasks</dt><dd>Seen in example API pass</dd>
+ <dt>Announcements</dt><dd>Seen in example API pass</dd>
+ <dt>Teacher comments</dt><dd><strong>Not checked</strong> — open original source</dd>
+ <dt>Linked PDFs</dt><dd><strong>Partial</strong> — attached milestone not yet reviewed</dd>
+ <dt>Submission</dt><dd><strong>Needs remote receipt</strong></dd>
+</dl>
+<h2>Today's three exceptions</h2>
+<section class="cols" aria-label="Mock work exceptions">
+ <article><p class="status">1 · New obligation</p><h3>Essay in Stream</h3><p>Not a formal assignment card. Due text captured, submission channel unknown.</p><button data-detail="Stream-only item: open the original announcement and verify the accepted hand-in path. No submission attempted.">Inspect evidence</button></article>
+ <article><p class="status">2 · Approval blocks work</p><h3>Project milestone</h3><p>PDF mentions a future section deadline, but earlier proposal approval is not established.</p><button data-detail="PDF milestone: preserve relative order; do not treat the next stage as ready without proposal approval.">Inspect evidence</button></article>
+ <article class="unseen"><p class="status">3 · Do not claim done</p><h3>Team upload</h3><p>Another group member may upload. Your current attempt has no independently checked receipt.</p><button data-detail="Teammate file != verifiable own submission. Ask uploader only if needed; open the student's own submission details.">Inspect evidence</button></article>
+</section>
+<h2>Evidence details</h2>
+<p id="detail" role="status" aria-live="polite">Select “Inspect evidence” to see the reason and next verification step.</p>
+<p><small>This is a static synthetic user-facing mock. It does not connect to an LMS, scrape pages, or submit work. “Seen” means hypothetical fixture coverage, not proof of actual access. No private links or grades are included.</small></p>
+<script>
+const detail=document.getElementById('detail');
+document.querySelectorAll('[data-detail]').forEach(button=>button.addEventListener('click',()=>{
+ detail.textContent=button.dataset.detail;
+}));
+</script>
+</html>
