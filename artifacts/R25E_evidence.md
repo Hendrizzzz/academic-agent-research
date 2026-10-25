@@ -1,0 +1,29 @@
+# R25E evidence log — 2026-10-25
+
+Evidence levels: **primary** = vendor/spec/repository inspected directly; **community anecdote** = unsolicited public report, not prevalence evidence; **private observation** = the authorized one-student reconnaissance; **prototype** = local deterministic fixture, not a human study.
+
+| Claim / observation | Evidence level | Source checked 2026-10-25 | Implication / limit |
+|---|---|---|---|
+| The private Classroom case has 8 enrolled courses, 48 formal cards, 14 displayed Missing, a Stream-only essay, PDF milestones, a group-only upload pattern, and contradictory status views. | private observation | context/CLASSROOM_RECONNAISSANCE.md | Use as a falsification fixture, not a population estimate. |
+| Classroom exposes separate CourseWork, CourseWorkMaterials and Announcements resources. | primary | https://developers.google.com/workspace/classroom/guides/manage-coursework | A single assignment list is not the complete source universe. |
+| Classroom API turnIn is restricted to the student and to coursework/add-on attachments created by the same developer project; submission comments are not exposed by the API. | primary | https://developers.google.com/workspace/classroom/reference/rest/v1/courses.courseWork.studentSubmissions/turnIn ; https://developers.google.com/workspace/classroom/tutorials/assignment-workflows | A generic student agent cannot truthfully promise API submission for arbitrary teacher-created work; browser/manual handoff plus read-back receipt is safer. |
+| Gemini's Classroom connected app can retrieve recent assignments/details/due dates and announcements for eligible 18+ students. | primary | https://support.google.com/gemini/answer/16865250 | Serious no-build comparator; documented capability does not prove discovery of every Stream/PDF obligation. |
+| Moodle Timeline requires configured due/reminder dates and visibility, and only shows a bounded set per course. | primary | https://docs.moodle.org/501/en/Timeline_block | Cross-LMS dashboard completeness is unsafe to assume. |
+| Schoology cannot automatically detect submissions from some LTI/external tools and does not trigger submission/overdue notifications for them. | primary | https://uc.powerschool-docs.com/en/schoology/latest/external-tools-add-and-grade | Completion state can be unknowable from the LMS shell alone. |
+| Teams collaboration-group assignments can be turned in by one member. | primary | https://support.microsoft.com/en-us/education/assignments/turn-in-an-assignment-in-microsoft-teams | My upload and group submitted are different evidence states. |
+| Recent Canvas users describe To-do/Modules/Grades divergence and missed work. | community anecdote | https://www.reddit.com/r/canvas/comments/1wh2157/finding_all_assignments/ ; https://www.reddit.com/r/canvas/comments/1vzkcos/assignments_not_showing_up_in_to_do_list/ | Useful failure pattern, not frequency evidence. |
+| W3C says status changes should be exposed to assistive technology without forcing focus and warns live regions can become too chatty. | primary | https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html | Exception UI should batch polite status updates and avoid alert spam. |
+| Planit is a calendar/scraper planner; repository metadata showed last push 2025-02-25 and no detected license. | primary repository inspection | https://github.com/tanjeffreyz/planit | Interesting scraper pattern, weak reuse candidate without explicit license/current maintenance. |
+| SemesterDash uses a Moodle browser extension + Next.js/PostgreSQL dashboard; metadata showed no detected license and last push 2026-02-23. | primary repository inspection | https://github.com/Noammandelbaum/semester-dash | Demonstrates extension sync feasibility but adds backend/account complexity and unresolved distribution work. |
+| RubricTrail is a maintained Apache-2.0 local-first evidence-linked planner with runnable no-account demo and explicit verification reports. | primary repository inspection | https://github.com/Sion612/rubrictrail | Reuse/inspiration candidate for local evidence storage, recovery, and requirement traceability. |
+| Canvas Pilot is an AGPL-3.0 local-first Canvas agent using scan → approval → execute with student review. | primary repository inspection | https://github.com/X-isdoingreat/canvas-pilot | Strong architectural comparator for human-in-the-loop workflows, but Canvas-specific. |
+
+## Executed prototype / falsification probe
+
+Artifacts: artifacts/R25E_margin_witness.html, artifacts/R25E_probe.mjs, artifacts/R25E_probe_output.json.
+
+The local probe executed on 2026-10-25 and passed 12/12 deterministic checks: source-preserving main view; Stream-only task surfaced; PDF milestones surfaced; contradiction not normalized to complete; ordinary formal task retained; role=status + aria-live=polite; explicit textual states; no auto-submit control; and four fixture-presence checks. This verifies only authored invariants. It does **not** establish discovery accuracy, usability, accessibility with real assistive technology, or improved student outcomes.
+
+## Reproducible next test
+
+Counterbalanced within-subject test on 20 de-identified/synthetic multi-source packets modeled on the private baseline. Conditions: (A) native Classroom + eligible Gemini + a fixed weekly Stream/PDF sweep, (B) conventional unified dashboard, (C) Margin Witness overlay. Include one quiet week, Stream-only task, PDF milestone, changed instruction, group submission, inaccessible source, and false-positive announcement. Measure consequential misses, false “teacher said” memory, source-open rate, correction time, daily intervention minutes, confidence calibration, and abandonment. Pre-register a stop rule: if A matches C on consequential recall and false-clear rate with materially less attention/maintenance, do not build C.
