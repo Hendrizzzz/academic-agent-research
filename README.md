@@ -17,7 +17,9 @@ A student-controlled, low-maintenance desktop application that reads authorized 
 - **[TDD — practical acceptance checks](docs/TDD.md)**
 - [Sanitized eight-course Classroom findings](docs/RECONNAISSANCE_FINDINGS.md)
 
-**Preferred starting stack (revisable):** Electron desktop shell; React/TypeScript UI; separately managed Node/TypeScript agent process; SQLite and local folders; OpenCode CLI dynamic/free-model adapter (required); optional Codex CLI; read-only Classroom API/authorized browser inspection; existing document/code tools. Engineers may choose better internal details and document meaningful deviations. Build a real end-to-end OpenCode-free-only assignment-to-file workflow rather than overengineering ahead of it.
+**Intelligence and usage:** Agent-led, quality-first adaptive effort. OpenCode free-first; choose adequate context, workers and reviews for each task. Routine unchanged-source checks shouldn't waste tokens; complex work is allowed longer context, extra specialists and deeper verification. Codex is optional, user-enabled and used thoughtfully. No rigid one-worker/short-prompt ceilings; no required OmniRoute/9Router. See [Decision §6](docs/DECISIONS.md#6-agent-led-quality-and-usage-balance--locked-2026-10-25).
+
+**Preferred starting stack (revisable): Electron desktop shell; React/TypeScript UI; separately managed Node/TypeScript agent process; SQLite and local folders; OpenCode CLI dynamic/free-model adapter (required); optional Codex CLI; read-only Classroom API/authorized browser inspection; existing document/code tools. Engineers may choose better internal details and document meaningful deviations. Build a real end-to-end OpenCode-free-only assignment-to-file workflow rather than overengineering ahead of it.
 
 ## Research archive (preserved)
 

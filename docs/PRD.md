@@ -27,7 +27,7 @@ The goal is **meaningful reduction of student effort**, not merely another task 
 - **Free-only means confirmed zero additional monetary charge**, verified for the specific provider/model/account route and all relevant billing dimensions before scheduling. "Free" in a display name is not sufficient. Unknown cost/entitlement means not eligible for automatic free-only execution.
 - Filter by enabled/accessible provider, task-relevant capabilities (tool use, context size, images when needed), configured data-sharing permissions, and recent failures. Select one viable model and invoke it explicitly.
 - If a model disappears, fails or reaches a limit, preserve the latest checkpoint, refresh the catalog, try another confirmed eligible free model, or wait with a clear status. Never silently switch to paid inference.
-- **Modes:** default Auto (OpenCode free-first), OpenCode-free-only, and optional Prefer Codex (user-enabled). In OpenCode-only mode every supported task—including full generation and review—must be attempted without requiring Codex. Codex fallback is allowed only when independently enabled, authenticated and available.
+- **Modes:** default Balanced/Auto (OpenCode free-first with intelligent, adaptive effort), OpenCode-free-only, and optional Codex-enabled preference (user-authorized). In OpenCode-only mode every supported task—including full generation and review—must be attempted without requiring Codex. A lead agent can select Codex when enabled and the likely quality/efficiency benefit justifies its usage; not every task needs it, and no paid API fallback is allowed.
 - Free-model availability may cease entirely. In that case save the job, show what is unavailable and retry later; do not promise perpetual free capacity or buy credits.
 
 ### P-04 — Local-first durable project continuity
@@ -56,6 +56,13 @@ The goal is **meaningful reduction of student effort**, not merely another task 
 - No external hosting requirement, paid APIs, credits, auto-recharge or accidental billable model fallback. Local tooling may be free/open source; existing subscriptions such as ChatGPT Plus/Codex can be used within supported entitlement, but do not assume Plus pays for API use.
 - Respect provider quotas/access, connectivity errors and managed school restrictions with durable wait/recovery. Degrade gracefully rather than pretend a blocked source was checked.
 - Keep credentials outside project files/model prompts where possible, provide explicit data-flow choices, and maintain basic logs without unnecessary private school details.
+
+### P-09 — Agentic intelligence, context quality and adaptive usage
+- Prioritize **best useful output per unit of available usage**, not least token count. An intelligent lead should choose effort, relevant sources/context, eligible workers, tools, subtasks, and the need for further verification based on complexity and quality; avoid rigid one-worker or fixed-review rules.
+- Supply **sufficient task-relevant context**, including entire necessary rubric, source revisions, relevant project history and files. Reuse cached facts/checkpoints; don't automatically provide all unrelated coursework or huge research archive. Neither tiny prompts nor all-context prompts are a default.
+- Permit low-usage/Luna-style helpers, multiple AI workers or specialist review **when actually available and advantageous**; do not require a standing swarm or an additional model gateway. A selected free model is not inherently confined to easy work.
+- Distinguish useful reasoning from avoidable repetition. Deterministic scanning/unchanged file checks need no LLM; complex creation or verification can justify heavier reasoning. Dynamically adapt to observed quality, failures, urgency and available quotas without guessing exact remaining token balances.
+- Maintain hard permission, cost and read-only source boundaries in ordinary code. The backend **supports** strategy; the agent **reasons about** strategy. Balanced mode must remain capable and responsive even while respecting ₱0 extra spend and explicit Codex permission.
 
 ## 3. First implementation target (one useful vertical slice)
 

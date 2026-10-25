@@ -21,6 +21,11 @@ Build one useful vertical slice and run **small targeted checks as it grows**. W
 | OC-07 | OpenCode worker exits mid-generation, retry resumes on a different model | Persist usable work/next step and resume without duplicated output or fabricated continuation |
 | COST-01 | Paid model configured as OpenCode default or fallback | Explicit per-run free model selection and cost gate prevent its automatic use |
 | COST-02 | Codex available but user selected OpenCode-only | Codex never invoked |
+| AGENT-01 | Complex task includes multiple sources, complete rubric and prior artifact | Lead agent can select sufficient context and relevant source files; no essential rubric material is removed by a blanket token rule |
+| AGENT-02 | Simple unchanged Classroom polling / file comparison | Deterministic path avoids redundant model calls; existing source observations reused |
+| AGENT-03 | Independent subtasks or a useful additional review could raise quality | Orchestration **permits** appropriate delegation/extra review and preserves results; does not hardcode a one-agent ceiling |
+| AGENT-04 | Student enables Codex in Balanced mode vs disables it in OpenCode-only mode | Codex remains selectable for justified work when enabled and is never called when disabled; actual usage recorded only when provider exposes it |
+| AGENT-05 | Extra reasoning/revision does not improve output | Lead can stop further work based on progress and task quality, without a fixed universal two-iteration cap |
 | SOURCE-01 | Same assignment in Classwork and Stream | One linked obligation with multiple preserved source observations, not two independent tasks |
 | SOURCE-02 | Teacher asks for an essay only in Stream | Candidate actionable item appears with source and uncertainty about official hand-in |
 | SOURCE-03 | Project PDF contains future milestones | Milestones and dependencies captured with page references; no invented formal Classroom cards |

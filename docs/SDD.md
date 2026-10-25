@@ -28,7 +28,7 @@ Responsibilities and durable data boundaries matter more than the exact implemen
 |---|---|---|
 | Source reader | Inspect authorized Classroom work, Stream, relevant comments, Drive links, PDFs and changes; capture source, account identity, timestamp, coverage/blocked state | No access to denied school resources; empty feed is not complete coverage |
 | Requirement interpreter | Convert observations into versioned source-linked obligations, criteria, dates, teacher revisions and confidence | Generated inference is not an official Classroom assignment |
-| Work coordinator | Schedule work, decide if suitable for AI preparation, checkpoint/resume, request needed human facts | One live chat or one model remains available forever |
+| Agent-led work coordinator | Let a reasoning lead choose plan, relevant context, suitable workers/tools and verification effort per task; schedule and checkpoint the decisions | Fixed backend task-to-model mapping, artificially short prompts, one worker forever |
 | OpenCode catalog/free gate | Refresh enabled models, verify model/provider/account zero-charge route and usable capabilities, select explicitly | A free-sounding name or stale cache guarantees no bill |
 | Worker runner | Invoke selected CLI in scoped project directory, consume events, record outputs/errors/retries, switch worker from checkpoint | Provider/model may mutate school account or silently invoke paid fallback |
 | Artifact toolkit | Use established generators, format checks, rendering and task-specific verification; keep editable source | Successful file write proves rubric correctness |
@@ -56,7 +56,7 @@ Avoid a giant chat prompt as authoritative memory. Keep machine-readable state p
 1. **Observe:** obtain permitted source view/API data, detect actual changes, retain evidence/partial coverage and verify correct Google account. Don't depend solely on notifications or Classroom To-do.
 2. **Interpret:** make/update obligation and requirement snapshot. Resolve obvious latest authoritative edits; flag genuinely contradictory instructions with rationale. Do not automatically treat whichever instruction is "strictest" as authoritative.
 3. **Plan:** choose eligible automatic preparation or an appropriate student/teacher participation handoff. Schedule useful work without needless chat interruptions.
-4. **Select worker:** invoke one eligible OpenCode free model for supported tasks in Free-only mode. Prefer deterministic operations where clearly sufficient. Optional Codex may be routed only by a configured mode and allowed entitlement.
+4. **Reason and route:** a lead agent inspects task difficulty, authoritative evidence, available context, progress, urgency and permitted workers, and chooses an appropriate strategy. It may use a free OpenCode model for the entire task or delegate separable subtasks and verification to additional eligible workers where useful. Prefer deterministic operations where sufficient. Optional Codex is available only when the student enables it and its contribution justifies usage.
 5. **Execute:** place worker in a task-scoped project directory with limited tools and clear required output paths. Worker writes actual artifacts and concise progress/checkpoint notes. Persist stable checkpoints before retrying.
 6. **Verify:** confirm files exist, open/render, pass relevant structural checks (e.g. code tests, presentation readability, spreadsheet formula checks, task-specific evidence), and compare key rubric items to current source versions. Self-review is one signal, not conclusive independent proof.
 7. **Save/recover:** persist actual local deliverables and review metadata, show "Ready to review" only for the prepared state. If requirements change, invalidate the affected readiness and enqueue scoped revision. A new worker must be able to resume from persisted state.
@@ -74,13 +74,23 @@ Representative work states: `DISCOVERED → UNDERSTANDING → READY_TO_PREPARE �
 - Run with an **explicit** model selection, e.g. `opencode run --model <provider/model> --format json ...` if the installed CLI version supports those options. Never depend on OpenCode's implicit default (which may be paid or change). Use a non-shell subprocess with bounded working dir and collected stdout/stderr/exit state.
 - On provider failure/rate limit/disappearance: classify the error; save/keep progress; mark that model temporarily unavailable; refresh catalog; select another eligible free model and resume from the saved checkpoint. Bound retries; wait if none eligible. **Do not use Codex when Free-only mode is selected**.
 - If all free models vanish, the product honestly enters `WAITING_MODEL` with local outputs intact. Automatic adaptation improves resilience; it cannot guarantee perpetual free inference.
-- Prefer a minimal adapter around OpenCode CLI's existing agent loop; **do not build your own language-model serving gateway or parallel agent swarm** for v1.
+- Prefer a minimal adapter around OpenCode CLI's existing agent loop. Allow useful **dynamic delegation and parallel independent subtasks**, but do not require a permanent swarm, custom inference gateway or complicated orchestration framework for v1.
 
 ### Optional Codex path
 A separate adapter may invoke legitimately available Codex CLI via supported user account authentication and current plan capacity. It is never a precondition for OpenCode-free-only mode. No assumption of OpenAI API credits from a ChatGPT Plus plan.
 
 ### Cost/egress rule
 Any route with unverified nonzero price or unapproved school-data transmission is excluded before starting. Disabled paid fallbacks are enforced by the **app's model selection**, not solely a model-provider UI checkbox. Store the evidence and time of eligibility check without logging sensitive credentials.
+
+## 5A. Intelligent context and compute strategy
+
+The system must be **agentic rather than a rigid backend heuristic**. A lead agent can plan, gather the files that matter, inspect task/rubric complexity, choose whether to ask for more evidence, and decide when a helper agent or an additional review genuinely improves the output. A normal program executes those choices, saves intermediate work and enforces absolute permissions and no-new-charge constraints.
+
+- **Right-sized context:** pass the full relevant instructions/rubric, current source revisions, project checkpoint, related artifacts and file paths. If a long project requires large context, provide it. Do not repeatedly send the entire semester or chat transcript when it adds no value.
+- **Adaptive compute:** simple changes can skip AI or use a lightweight worker; substantial research/code/design may need several phases, specialist subagents or deep verification. Do not hardcode universal caps such as exactly one agent or two revisions. Avoid unbounded loops by assessing actual improvements and remaining budget.
+- **Quality-aware routing:** current free OpenCode model capability matters; not all models have equal tools/modalities. When Codex has been approved, choose it if likely to improve difficult work or reduce wasted repeated free attempts, while protecting usage. The user can override worker preference; OpenCode-only must work on its own.
+- **Optional Luna workers:** treat prior named Luna research operators as workflow references; no assumption they expose a stable API. Add as a supported worker only when executable through an authorized interface.
+- **Observability:** record which worker was used, reason/phase, task result and usage data when actually available. Don't invent provider quotas or create a heavyweight scoring infrastructure first.
 
 ## 6. Source-access and output boundaries
 
