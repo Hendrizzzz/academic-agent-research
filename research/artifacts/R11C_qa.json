@@ -1,0 +1,122 @@
+{
+  "environment": {
+    "python_pptx": "1.0.2",
+    "render_engine": "LibreOffice headless",
+    "fixture": "synthetic; no student information"
+  },
+  "native": {
+    "filename": "native.pptx",
+    "slides": [
+      {
+        "slide": 1,
+        "text_shapes": 4,
+        "charts": 0,
+        "pictures": 0,
+        "notes": true,
+        "meaningful_alt_pictures": 0,
+        "geometry_outside": 0
+      },
+      {
+        "slide": 2,
+        "text_shapes": 8,
+        "charts": 0,
+        "pictures": 0,
+        "notes": true,
+        "meaningful_alt_pictures": 0,
+        "geometry_outside": 0
+      },
+      {
+        "slide": 3,
+        "text_shapes": 3,
+        "charts": 1,
+        "pictures": 1,
+        "notes": true,
+        "meaningful_alt_pictures": 1,
+        "geometry_outside": 0
+      }
+    ],
+    "openxml_zip_ok": true,
+    "text_xml_nodes": 15
+  },
+  "flattened": {
+    "filename": "flattened.pptx",
+    "slides": [
+      {
+        "slide": 1,
+        "text_shapes": 0,
+        "charts": 0,
+        "pictures": 1,
+        "notes": true,
+        "meaningful_alt_pictures": 0,
+        "geometry_outside": 0
+      },
+      {
+        "slide": 2,
+        "text_shapes": 0,
+        "charts": 0,
+        "pictures": 1,
+        "notes": true,
+        "meaningful_alt_pictures": 0,
+        "geometry_outside": 0
+      },
+      {
+        "slide": 3,
+        "text_shapes": 0,
+        "charts": 0,
+        "pictures": 1,
+        "notes": true,
+        "meaningful_alt_pictures": 0,
+        "geometry_outside": 0
+      }
+    ],
+    "openxml_zip_ok": true,
+    "text_xml_nodes": 0
+  },
+  "overflow_fixture": {
+    "filename": "overflow_fixture.pptx",
+    "slides": [
+      {
+        "slide": 1,
+        "text_shapes": 5,
+        "charts": 0,
+        "pictures": 0,
+        "notes": true,
+        "meaningful_alt_pictures": 0,
+        "geometry_outside": 1
+      },
+      {
+        "slide": 2,
+        "text_shapes": 8,
+        "charts": 0,
+        "pictures": 0,
+        "notes": true,
+        "meaningful_alt_pictures": 0,
+        "geometry_outside": 0
+      },
+      {
+        "slide": 3,
+        "text_shapes": 3,
+        "charts": 1,
+        "pictures": 1,
+        "notes": true,
+        "meaningful_alt_pictures": 1,
+        "geometry_outside": 0
+      }
+    ],
+    "openxml_zip_ok": true,
+    "text_xml_nodes": 16
+  },
+  "assertions": {
+    "native_text_mutation_roundtrip": true,
+    "native_all_slides_have_text": true,
+    "native_notes": true,
+    "native_editable_chart": true,
+    "native_alt_text_on_demo_icon": true,
+    "flattened_no_meaningful_alt": true,
+    "flattened_has_zero_text_shapes": true,
+    "flattened_notes_present": true,
+    "native_in_bounds": true,
+    "fault_detected": true,
+    "all_pptx_valid_zip": true
+  }
+}
