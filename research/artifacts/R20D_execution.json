@@ -37,7 +37,7 @@
   "negative_scope": "Tests assume manually discovered, perfectly classified sources; no OCR, NLP, school API, user trial, or feasible global optimality measured.",
   "oracle_attention_count": 20,
   "typed_planner_attention_count": 20,
-  "typed_planner_attention_recall": 1,
+  "typed_planner_attention_recall": 1.0,
   "typed_planner_attention_true_positives": 20,
   "typed_planner_false_positives": 0
 }
