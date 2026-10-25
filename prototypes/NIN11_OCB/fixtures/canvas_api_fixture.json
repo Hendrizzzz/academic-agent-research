@@ -1,0 +1,28 @@
+{
+  "course": {"id": 42, "name": "Biology 101"},
+  "assignments": [
+    {
+      "id": 7,
+      "name": "Cell lab",
+      "description": "<p>Submit your observations.</p>",
+      "due_at": "2026-11-02T23:59:00Z",
+      "points_possible": 20,
+      "html_url": "https://canvas.example/courses/42/assignments/7",
+      "submission": {
+        "attempt": 1,
+        "workflow_state": "submitted",
+        "submitted_at": "2026-10-24T10:00:00Z",
+        "score": 18,
+        "comment": "Clear evidence; label the diagram."
+      }
+    },
+    {
+      "id": 8,
+      "name": "Read chapter 4",
+      "description": "<p>Prepare questions.</p>",
+      "due_at": "2026-11-05T12:00:00Z",
+      "points_possible": 0,
+      "html_url": "https://canvas.example/courses/42/assignments/8"
+    }
+  ]
+}
