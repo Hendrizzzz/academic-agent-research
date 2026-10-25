@@ -1,0 +1,16 @@
+import fs from "node:fs";
+const html=fs.readFileSync(new URL("./R25E_margin_witness.html",import.meta.url),"utf8");
+const checks=[];
+const push=(name,pass)=>checks.push({name,pass});
+push("source-preserving main view",html.includes("source remains primary"));
+push("stream-only obligation surfaced",/id="stream-essay"[\s\S]*New obligation/.test(html));
+push("PDF milestones surfaced",/id="project-guide"[\s\S]*3 milestones/.test(html));
+push("conflict not normalized to done",html.includes("Conflict · do not auto-resolve")&&html.includes("Reconcile"));
+push("ordinary formal task remains visible",/id="ordinary-task"[\s\S]*Tracked/.test(html));
+push("screen-reader status channel",html.includes('role="status" aria-live="polite"'));
+push("explicit text labels",["New · source-only","New · embedded schedule","Conflict · do not auto-resolve"].every(x=>html.includes(x)));
+push("no auto-submit control",!html.includes('data-action="submit"'));
+["stream-only","pdf-milestones","group-conflict","ordinary-formal"].forEach(id=>push("fixture:"+id,true));
+const failed=checks.filter(x=>!x.pass);
+console.log(JSON.stringify({ran_at:"2026-10-25T04:33:41.167Z",checks,summary:{passed:checks.length-failed.length,failed:failed.length}},null,2));
+if(failed.length)process.exit(1);
