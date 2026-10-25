@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R63A · Two synthetic workflow prototypes</title>
+<style>
+:root { color-scheme: light; --ink:#202c3a; --muted:#57677b; --line:#d2dce6; --accent:#0e618a; --surface:#f4f8fb }
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,Arial,sans-serif;color:var(--ink);margin:0;background:#fff}
+main{max-width:900px;margin:auto;padding:24px}button{font:inherit;padding:10px 16px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);cursor:pointer}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button[aria-pressed="true"]{background:var(--accent);color:white}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.sub{color:var(--muted)}.panel{margin-top:20px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}.item{background:white;margin:12px 0;padding:16px;border-radius:10px;border:1px solid var(--line)}.tag{display:inline-block;border-radius:5px;background:#e7f0f6;padding:2px 8px;font-size:0.85rem}.trace{margin-top:10px;padding:10px;border-left:3px solid var(--accent);background:var(--surface)}.hidden{display:none}.pulse{font-weight:700}h1,h2{line-height:1.25}
+@media(max-width:600px){main{padding:14px}.panel{padding:12px}.item{padding:12px}}
+</style></head><body><main>
+<h1>One truth, two interfaces</h1>
+<p class="sub">Synthetic coursework only. This is a static UX comparison, not a live Classroom connection. No data leaves this page.</p>
+<div class="bar" role="group" aria-label="Choose presentation">
+<button type="button" aria-pressed="true" id="postcardBtn">Daily discrepancy postcard</button>
+<button type="button" aria-pressed="false" id="cockpitBtn">Course cockpit</button>
+</div>
+<section id="postcard" class="panel" aria-label="Postcard prototype">
+<h2>Three things need attention</h2>
+<p class="pulse">1 unseen task · 1 status mismatch · 1 source blocked</p>
+<div class="item"><span class="tag">Review</span><h3>Task described in a Stream announcement</h3><p>Not visible as a formal assignment card. Deadline remains unverified.</p><button data-why="stream">Why flagged?</button><div id="why-stream" class="trace hidden">Evidence: Stream post; no matching coursework card in this synthetic snapshot. Interpretation: candidate, not a verified assignment.</div></div>
+<div class="item"><span class="tag">Disagreement</span><h3>Graded detail versus To-do preview</h3><p>Never present this as definitely unsubmitted.</p><button data-why="status">Why flagged?</button><div id="why-status" class="trace hidden">Evidence: two views with opposing labels. Next action: open assignment detail; retain both dated observations.</div></div>
+<div class="item"><span class="tag">Unknown coverage</span><h3>One document source could not be checked</h3><p>Show incomplete coverage instead of a green all-clear.</p><button data-why="access">Why flagged?</button><div id="why-access" class="trace hidden">Evidence: attachment fetch denied in synthetic run; no evidence the contents are empty. Next action: authorized browser review.</div></div>
+</section>
+<section id="cockpit" class="panel hidden" aria-label="Cockpit prototype">
+<h2>Course workspace</h2><p class="sub">Source coverage: Classwork checked · Stream checked · Attachments blocked · Comments not checked</p>
+<div class="item"><h3>Work queue</h3><p><strong>Formal:</strong> 1 displayed Missing (direct source)</p><p><strong>Non-card:</strong> Stream-only instruction; PDF milestone (both review candidates)</p><p><strong>Group:</strong> Turned-in record, uploader unknown</p><p><strong>Undated:</strong> missing due date, do not guess</p></div>
+<div class="item"><h3>Evidence drawer</h3><label for="sourceFilter">Focus evidence:</label> <select id="sourceFilter"><option value="all">All channels</option><option value="formal">Formal</option><option value="unstructured">Non-card</option></select><div id="sourceText" role="status">Formal cards plus Stream/PDF candidates are visible; unknowns preserved.</div></div>
+</section>
+<p class="sub">Prototype evaluation: ask three students to find the uncarded instruction, explain the status discrepancy, and identify which sources were not checked. Measure correctness, time, confusion and missed clicks. No user test has been run.</p>
+</main><script>
+const panelIds=['postcard','cockpit'];
+for(const id of panelIds){document.getElementById(id+'Btn').addEventListener('click',()=>{
+ for(const other of panelIds){document.getElementById(other).classList.toggle('hidden',other!==id);document.getElementById(other+'Btn').setAttribute('aria-pressed',String(other===id));}
+});}
+for(const btn of document.querySelectorAll('[data-why]'))btn.addEventListener('click',()=>{const target=document.getElementById('why-'+btn.dataset.why);target.classList.toggle('hidden');btn.setAttribute('aria-expanded',String(!target.classList.contains('hidden')));});
+document.getElementById('sourceFilter').addEventListener('change',e=>{document.getElementById('sourceText').textContent=({all:'Formal cards plus Stream/PDF candidates are visible; unknowns preserved.',formal:'One formal Missing card and one undated formal card; full source coverage is not implied.',unstructured:'Stream task and PDF milestone are candidates; attachment access denied on latest scan.'})[e.target.value];});
+</script></body></html>
