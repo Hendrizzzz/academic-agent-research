@@ -1,0 +1,41 @@
+{
+  "run_date": "2026-10-25",
+  "environment": "Python stdlib, offline, local fixture, no model, no LMS connection",
+  "oracle_recall": {
+    "formal_only": {
+      "found": 48,
+      "gold": 55
+    },
+    "multi_source_first_page_only": {
+      "found": 47,
+      "gold": 55
+    },
+    "multi_source_complete_pages": {
+      "found": 55,
+      "gold": 55
+    }
+  },
+  "coverage": {
+    "source_channels": 18,
+    "checked": 17,
+    "blocked": 1,
+    "safe_all_clear": false,
+    "unseen_tasks_in_blocked_source": "unknown"
+  },
+  "synthetic_status_conflicts_found": 1,
+  "synthetic_team_acknowledgements_flagged": 1,
+  "changed_M03_invalidation": [
+    "M-03",
+    "M-04",
+    "M-05",
+    "M-06"
+  ],
+  "recovery": {
+    "crash_rollback": true,
+    "accepted_once_then_duplicate": true,
+    "unique_event_receipts": 1,
+    "recovered_due": "2026-11-18"
+  },
+  "checks": "PASS",
+  "interpretation": "Structural regression tests only; recall is upper bound with hand-labeled machine-readable tasks, not ML quality."
+}
