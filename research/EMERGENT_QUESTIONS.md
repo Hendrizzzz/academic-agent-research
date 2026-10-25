@@ -1335,3 +1335,10 @@ Investigators actively add unanticipated discoveries, fields and hypotheses. Thi
 | 2026-10-25 | **Five-second capture versus background sync:** does a user-invoked activeTab capture habit outperform a persistent OAuth integration when school policy, seven-day test-token expiry, and rendered-only evidence are included? | A thin extension has lower permission surface and sees browser-visible evidence, while persistent APIs reduce interaction but can be policy/scoping limited. | Two-week consented diary: compare captures/day, missed critical changes, reauth/admin failures and weekly maintenance. Reject capture if interaction tax erases the miss-rate benefit. | P1 |
 | 2026-10-25 | **Portable source witnesses:** can the same claim/receipt schema survive Classroom, Canvas, Moodle and Teams so switching adapters does not destroy provenance or project state? | R46C's radical alternative is to treat LMS objects as evidence providers, not the canonical task database. | Export/import 30 mixed-LMS synthetic term bundles through four adapters; score lost claims, duplicated obligations, conflict preservation and schema-specific exceptions. | P1 |
 
+
+
+## R46D — beyond dashboard and chat navigation (2026-10-25)
+
+| Date | New question / opportunity | Evidence / uncertainty | Decisive test | Priority |
+|---|---|---|---|---|
+| 2026-10-25 | **Coverage-receipt empty state:** when the discrepancy inbox is empty, can a small record of which sources were checked and when prevent “empty” from being mistaken for “nothing due”? | The private baseline has incomplete connector coverage. No student test was run. | Compare no receipt, timestamp-only, and per-source coverage receipt on anonymized hidden-task scenarios; measure false-all-clear judgments and review time. | P0 |
