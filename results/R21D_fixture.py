@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""R21D: offline deterministic fresh-session rescan fixture. No network, school data or writes.
+"""R21D: offline deterministic fresh-session rescan fixture. No network, school data or external writes.
 Run: python3 R21D_fixture.py. All values and claims are synthetic, apart from shape/count
 inspired by a de-identified one-account Classroom reconnaissance.
 """
