@@ -19,6 +19,9 @@ Build one useful vertical slice and run **small targeted checks as it grows**. W
 | OC-05 | All free models unavailable | Show recoverable WAITING_MODEL; no paid fallback, invoice-triggering API route, or false "finished" |
 | OC-06 | Model enabled for wrong account or lacks tool/image capability | Exclude or use explicit permitted extraction path; report what is unavailable |
 | OC-07 | OpenCode worker exits mid-generation, retry resumes on a different model | Persist usable work/next step and resume without duplicated output or fabricated continuation |
+| OC-08 | Primary model is free, but subagent, inherited override, small/helper, maintenance/compaction or fallback model has unknown/paid pricing | Entire effective route is verified as free, safely overridden/disabled, or the free-only run is blocked before any unapproved call |
+| OC-09 | Installed OpenCode version differs from expected agent/config syntax | Adapter uses supported installed interface and verifies effective config; errors honestly instead of bypassing cost gate |
+| OC-10 | Agent needs research, planning and specialist critique | Native OpenCode primary/subagent/tool features may perform useful delegation without a duplicate mandatory app-agent framework |
 | COST-01 | Paid model configured as OpenCode default or fallback | Explicit per-run free model selection and cost gate prevent its automatic use |
 | COST-02 | Codex available but user selected OpenCode-only | Codex never invoked |
 | AGENT-01 | Complex task includes multiple sources, complete rubric and prior artifact | Lead agent can select sufficient context and relevant source files; no essential rubric material is removed by a blanket token rule |
@@ -38,6 +41,10 @@ Build one useful vertical slice and run **small targeted checks as it grows**. W
 | FILE-01 | OpenCode prepares a DOCX or other chosen first deliverable | Real file saved locally, opens/renders, appropriate expected structure, rubric requirements inspected |
 | FILE-02 | File type expands to PPTX/XLSX/code later | Native structure/renders/tests are checked as appropriate, not only a model's "looks good" text |
 | FILE-03 | Reviewer requests a targeted revision | New file/version is saved and shown, prior useful artifact recoverable |
+| QUALITY-01 | Report contains rubric criteria, factual references and citation URLs | Structural checks plus substantive rubric coverage, source validation when feasible and honest uncertainty; no pass solely for file existence |
+| QUALITY-02 | PPTX/DOCX technically renders but includes unreadable/overlapping content | Visual review identifies and prompts correction, not "verified" solely because render succeeded |
+| CONTEXT-01 | Genuine teacher feedback or student preference correction is supplied | Sourced global/course/project context influences relevant later work and can be revised or undone |
+| CONTEXT-02 | Complex project depends on full rubric and previous approved artifact | Native agent can retrieve all necessary relevant context; no universal short-prompt ceiling or unrelated archive dump |
 | MEMORY-01 | Kill worker or app in the middle of work, restart service | Restore work order, source/requirement revision, completed files, current next step; continue |
 | MEMORY-02 | Model chat/session evaporates | Fresh worker reconstructs the next step from saved local project state |
 | WINDOW-01 | Close main desktop window with an active queued task | Engine continues while computer is awake; UI reopening shows current actual state |
@@ -49,13 +56,14 @@ Build one useful vertical slice and run **small targeted checks as it grows**. W
 | UI-01 | Work completes, changes or needs student input | Today/Folio reflects real state, evidence and artifact preview, not theatrical activity |
 | UI-02 | Student pauses, resumes or takes over editing | App preserves files and work order, gives clear control with no unintended background edits |
 | UI-03 | Narrow window or keyboard-only use | Core action/review/ask flows remain navigable, readable and show focus |
+| UI-04 | Ordinary soon-due work exists without any exceptions | Upcoming / Next 7 days makes routine obligations immediately reachable, including work already being prepared |
 
 ## 3. Lightweight implementation sequence
 
 **First checkpoint — real vertical slice, not architecture demo**
 - Working desktop window + background process + project folder.
 - One authorized/sanitized assignment, extracted requirements, **actual OpenCode free model** worker execution, locally generated editable artifact, review screen, pause/revision, basic file check.
-- Model-catalog refresh, hard cost gate, one simulated model failure, one kill-and-restart, one external-write impossibility check.
+- Model-catalog refresh and effective **primary/subagent/helper** cost gate, one simulated model failure, one kill-and-restart, one external-write impossibility check. Check actual substantive rubric criteria as well as file structure.
 
 **Then expand without new research gates:** multiple Classroom courses/Stream and PDFs, teacher updates, project dependencies, Codex optional adapter, additional file generators, improved UI/horizon, installer and background startup.
 

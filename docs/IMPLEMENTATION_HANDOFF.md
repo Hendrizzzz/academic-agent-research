@@ -2,15 +2,12 @@
 
 **State:** Research completed as reports; product requirements reconciled; **application implementation has not been performed in this repository by this document change**. This is the **coding-agent entry point**, not a prompt to resume the 316-task research operation.
 
-## Read just enough
+## Read enough context, not everything automatically
 
-1. `docs/DECISIONS.md` — decisions and what remains flexible.
-2. `docs/PRD.md` — binding capabilities and v1 exclusions.
-3. `docs/SDD.md` — recommended structure and functional/data contracts.
-4. `docs/TDD.md` — small, development-time acceptance checks.
-5. `docs/RECONNAISSANCE_FINDINGS.md` — sanitized real-student failure cases.
-
-Read `docs/POST_RESEARCH_AUDIT_2026-10-25.md`, specific `results/*.md` and relevant source/prototype artifacts **only when solving a concrete implementation issue**. Do NOT read all 1,500+ research files or launch new research agents. Original `context/CLASSROOM_RECONNAISSANCE.md` is sensitive and unnecessary for routine initial code; keep private.
+- **Entry point:** `AGENTS.md`, `docs/DECISIONS.md`, the assigned implementation task and actual code.
+- **For initial architecture/first complete vertical slice**, read the relevant PRD, SDD, TDD and sanitized Classroom findings; broad context is appropriate for broad decisions.
+- **For later focused work**, read only the relevant spec sections and source files. Never automatically load the full 316-report research archive, all historical chats or the raw private Classroom reconnaissance. Consult selected research only if it answers a live technical question.
+- Share durable handoffs as real files/commits and concise status, not repeated giant prompt attachments. ChatGPT Projects and an extra retrieval service are optional, not dependencies.
 
 ## Mission
 
@@ -41,6 +38,16 @@ Do not replace OpenCode-free-only with Codex-dependent execution. Don't hardcode
 ## Completion report when the first slice exists
 
 State: what actually runs, how to launch it, what source access/AI accounts were verified, an example real saved artifact, which checks actually passed, any blockers and the next small working improvement. No future-tense claims about unimplemented features or fake screenshots. Keep the student experience central.
+
+## Final implementation refinements
+
+1. **Agent intelligence:** Prefer native OpenCode primary agent, subagents, tools, permissions and compaction instead of duplicating a general agent engine. The academic app owns durable source/project context, credential boundaries, user workflow, files and verification. Use another orchestration component only if actual integration needs it.
+2. **Entire-session free-only accounting:** inspect installed OpenCode version and effective merged configuration. Verify **main, inherited/overridden subagents, small/helper/maintenance/compaction and fallback** model routes. Never assume an explicitly free main model makes every internal call free.
+3. **Quality:** Review substantive rubric criteria, source/citation truth, calculations, code tests and rendered visual/readability where appropriate. Let the lead spend more model effort if it genuinely improves quality.
+4. **Learning:** Remember genuine student corrections, course-specific instructor feedback and current project decisions in a light sourced, reversible student/course/project structure.
+5. **UX:** Calm Today/Folio/Needs you, but always make Upcoming/Next 7 days accessible.
+6. **Decision boundaries:** Product and observable SDD contracts are binding; library/config/process/model decisions can change as implementers discover better ways. Fix problems, refine tests and keep going. No new research tournament or architecture-freeze ceremony.
+
 
 ## Historic research ownership
 
