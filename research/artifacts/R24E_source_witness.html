@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R24E | Course source witness (offline mock)</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:light dark}
+body{max-width:910px;margin:1.5rem auto;padding:0 1rem;line-height:1.55}
+header{border-bottom:1px solid #999;padding-bottom:1rem}h1{margin:.1rem 0}.small{font-size:.9rem}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem}section{border:1px solid #888;border-radius:12px;padding:1rem}
+label{display:block;font-weight:700;margin:.6rem 0}select,button{font:inherit;padding:.55rem;border-radius:6px;max-width:100%}
+button{cursor:pointer}ul{padding-left:1.25rem}li{padding:.25rem 0}
+.note{border-left:4px solid #888;padding-left:1rem}.danger{font-weight:700}
+@media(max-width:680px){.layout{grid-template-columns:1fr}}
+</style></head><body>
+<header><p class="small">Offline, de-identified UI concept • research prototype, not an LMS client</p>
+<h1>Course source witness</h1><p>Instead of declaring “You’re caught up,” show what was inspected, what was inaccessible, and where evidence conflicts.</p></header>
+<div class="layout"><section aria-labelledby="device"><h2 id="device">1. What works here?</h2>
+<label for="scenario">Device / browser situation</label>
+<select id="scenario"><option value="managed">School-managed Chromebook: installs blocked</option><option value="brave">Personal Windows laptop: Brave tab active</option><option value="mac">Personal Mac: Safari, no extension</option><option value="api">School-approved read-only API grant</option><option value="denied">No access authorization</option></select>
+<p id="lane" role="status"></p><p id="reason" class="small"></p>
+<p class="note small">This selector models capabilities, not a real device probe or authentication check. No browser cookies or tokens are accessed.</p></section>
+<section aria-labelledby="audit-title"><h2 id="audit-title">2. Did we actually inspect it?</h2>
+<ul id="coverage"><li>Formal cards: checked (48 observed in historical private baseline)</li><li>Stream: unverified — one Stream-only obligation existed in baseline</li><li>PDF project timeline: unverified</li><li>Comments: unverified</li><li>External forms: unknown</li></ul>
+<button id="simulate">Simulate a user-checked Stream (mock)</button>
+<p id="coverageStatus" class="danger" aria-live="polite">Not all channels checked. No all-clear.</p></section></div>
+<section><h2>3. What does “submitted” mean?</h2>
+<p><strong>Group attachment:</strong> Evidence exists, but individual submission unverified.</p>
+<p><strong>To-do vs detail mismatch:</strong> Needs reconciliation, not automatically Missing or Done.</p>
+<p><strong>Verified submission:</strong> Requires fresh remote read-back tied to the exact task and owner; this mock has none.</p>
+</section><footer class="small">Research fixture only: no real logins, installs, persistent storage, network calls or verified remote receipts. Keyboard-operable native controls and text live region; assistive-technology testing not performed.</footer>
+<script>
+function chooseLane(c){
+  if(!c.authorized) return {mode:"native-lms-only",reason:"No permission to import. Use the original LMS."};
+  if(c.officialAPI && c.schoolGrant) return {mode:"scoped-api",reason:"Authorized API reads only; Stream, PDFs, comments and external tools still require coverage checks."};
+  if(c.extensionAllowed && c.browserActive) return {mode:"gesture-witness",reason:"User-invoked capture in the active, logged-in browser tab; no background guarantee."};
+  if(c.shareAvailable) return {mode:"file-postcard",reason:"Use browser Print to PDF or OS share into a local inbox; manual refresh required."};
+  return {mode:"native-lms-only",reason:"Read source directly; do not pretend background scanning is available."};
+}
+const scenarios={
+managed:{authorized:true,extensionAllowed:false,browserActive:false,shareAvailable:true},
+brave:{authorized:true,extensionAllowed:true,browserActive:true,shareAvailable:true},
+mac:{authorized:true,extensionAllowed:false,browserActive:false,shareAvailable:true},
+api:{authorized:true,officialAPI:true,schoolGrant:true},
+denied:{authorized:false,shareAvailable:true}
+};
+let streamMock=false;const selector=document.querySelector("#scenario");
+function render(){
+const choice=chooseLane(scenarios[selector.value]);document.querySelector("#lane").textContent="Suggested source route: "+choice.mode;document.querySelector("#reason").textContent=choice.reason;
+document.querySelector("#coverageStatus").textContent=streamMock?"Stream simulated checked. PDF, comments and external tools remain unknown. No all-clear.":"Not all channels checked. No all-clear.";
+}
+selector.addEventListener("change",render);
+document.querySelector("#simulate").addEventListener("click",()=>{streamMock=!streamMock;document.querySelector("#simulate").textContent=streamMock?"Undo simulated check":"Simulate a user-checked Stream (mock)";document.querySelector("#coverage").children[1].textContent=streamMock?"Stream: checked only in fictional sample; changes after capture unknown":"Stream: unverified — one Stream-only obligation existed in baseline";render();});
+render();
+</script></body></html>
