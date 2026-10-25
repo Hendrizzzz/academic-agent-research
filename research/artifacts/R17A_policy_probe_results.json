@@ -1,0 +1,24 @@
+{
+  "probe": "R17A adaptive-orchestration policy probe",
+  "date": "2026-10-25",
+  "scope": "Deterministic policy implementation only; not a model-quality or user-study benchmark.",
+  "passed": 15,
+  "total": 15,
+  "checks": [
+    {"case":"formal_card_reconcile","expected_mode":"deterministic","actual_mode":"deterministic","pass":true},
+    {"case":"stream_only_obligation","expected_mode":"deterministic","actual_mode":"deterministic","pass":true},
+    {"case":"pdf_future_milestone","expected_mode":"deterministic","actual_mode":"deterministic","pass":true},
+    {"case":"conflicting_status","expected_mode":"deterministic","actual_mode":"deterministic","pass":true},
+    {"case":"sequential_assignment_reasoning","expected_mode":"single_agent","actual_mode":"single_agent","pass":true},
+    {"case":"independent_web_research","expected_mode":"parallel_workers","actual_mode":"parallel_workers","pass":true},
+    {"case":"research_with_shared_dependency","expected_mode":"single_agent","actual_mode":"single_agent","pass":true},
+    {"case":"spreadsheet_renderer_check","expected_mode":"specialist","actual_mode":"specialist","pass":true},
+    {"case":"image_deliverable","expected_mode":"specialist","actual_mode":"specialist","pass":true},
+    {"case":"quota_failure","expected_mode":"single_agent","actual_mode":"single_agent","pass":true},
+    {"case":"source_403","expected_mode":"deterministic","actual_mode":"deterministic","pass":true},
+    {"case":"authorized_submission","expected_mode":"single_agent","actual_mode":"single_agent","pass":true},
+    {"case":"quota_triggers_zero_cost_fallback","expected_provider":"approved_zero_cost_fallback","actual_provider":"approved_zero_cost_fallback","pass":true},
+    {"case":"available_does_not_route_away","expected_provider":"primary","actual_provider":"primary","pass":true},
+    {"case":"external_action_requires_receipt","expected_receipt":true,"actual_receipt":true,"pass":true}
+  ]
+}
