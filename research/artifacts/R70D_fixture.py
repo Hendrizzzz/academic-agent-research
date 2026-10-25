@@ -91,7 +91,7 @@ def run():
     assert evidence_postcard(SCENARIOS[5])['verified_submitted']==set()
     assert evidence_postcard(SCENARIOS[10])['ids']=={'I'}
     assert not evidence_postcard(SCENARIOS[11])['ids']
-    print(json.dumps({'fixture':'R70D synthetic v1', 'tests':'8 invariants passed',
+    print(json.dumps({'fixture':'R70D synthetic v1', 'tests':'9 invariants passed',
                       'scores':scores,'views':outputs}, indent=2, sort_keys=True))
 
 if __name__=='__main__':
