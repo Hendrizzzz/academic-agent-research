@@ -1,0 +1,27 @@
+{
+  "fixture_version": "1.0",
+  "created": "2026-10-25",
+  "principal": "student-A",
+  "oracle_task_keys": ["classroom:C1:c1", "classroom:C1:c2", "classroom:C1:c3", "classroom:C1:c4", "canvas:V1:v1", "canvas:V1:v2", "teams:T1:t1"],
+  "feeds": [
+    {"id":"cw","platform":"classroom","channel":"coursework","status":"complete","pages":[
+      {"next":"p2","records":[{"id":"cw1","course":"C1","task":"c1","kind":"formal","account":"student-A","title":"Lab short report","status_value":"GRADED","due":"2026-10-28T18:00:00+08:00"}]},
+      {"next":null,"records":[{"id":"cw2","course":"C1","task":"c2","kind":"formal","account":"student-A","title":"Form questionnaire","status_value":"ASSIGNED","due":null}]}
+    ]},
+    {"id":"ann","platform":"classroom","channel":"announcements","status":"complete","pages":[{"next":null,"records":[{"id":"a1","course":"C1","task":"c3","kind":"informal","account":"student-A","title":"One page evidence memo","status_value":null,"due":"2026-10-30T23:59:00+08:00"}]}]},
+    {"id":"pdf","platform":"classroom","channel":"linked_pdf","status":"unreadable","error":"403_ATTACHMENT_DENIED","pages":[]},
+    {"id":"todo","platform":"classroom","channel":"todo","status":"complete","pages":[{"next":null,"records":[{"id":"to1","course":"C1","task":"c1","kind":"summary","account":"student-A","title":"Lab short report","status_value":"NOT_SUBMITTED","due":"2026-10-28T18:00:00+08:00"}]}]},
+    {"id":"canvas_assign","platform":"canvas","channel":"assignments","status":"complete","pages":[{"next":null,"records":[{"id":"cv1","course":"V1","task":"v1","kind":"formal","account":"student-A","title":"Problem set","status_value":"SUBMITTED","due":"2026-11-02T23:59:00+08:00","student_due":"2026-11-01T23:59:00+08:00"}]}]},
+    {"id":"canvas_ann","platform":"canvas","channel":"announcements","status":"complete","pages":[{"next":null,"records":[{"id":"cv2","course":"V1","task":"v2","kind":"informal","account":"student-A","title":"Attend optional lab then submit signed checklist","status_value":null,"due":null}]}]},
+    {"id":"teams_me","platform":"teams","channel":"student_assignments","status":"complete","pages":[{"next":null,"records":[{"id":"tm1","course":"T1","task":"t1","kind":"formal","account":"student-A","title":"Research poster","instructions":null,"status_value":"WORKING","due":"2026-11-05T16:00:00+08:00"}]}]},
+    {"id":"teams_detail","platform":"teams","channel":"class_assignment_detail","status":"complete","pages":[{"next":null,"records":[{"id":"td1","course":"T1","task":"t1","kind":"detail","account":"student-A","title":"Research poster","instructions":"Provide a captioned source table","status_value":null,"due":"2026-11-05T16:00:00+08:00"}]}]},
+    {"id":"schoology","platform":"schoology","channel":"assignments","status":"denied","error":"401_NOT_AUTHORIZED","pages":[]},
+    {"id":"mail","platform":"mail","channel":"searched_notifications","status":"complete","pages":[{"next":null,"records":[]}]},
+    {"id":"foreign","platform":"classroom","channel":"coursework_other_identity","status":"complete","pages":[{"next":null,"records":[{"id":"bad","course":"C1","task":"other","kind":"formal","account":"student-B","title":"Different student's item"}]}]}
+  ],
+  "oracle_notes": {
+    "classroom:C1:c4":"A future stage exists only within unreadable PDF; intentionally absent from accessible records.",
+    "matching":"All non-PDF task labels were human-authored annotations, NOT automatically extracted from teacher prose.",
+    "privacy":"All IDs, course labels, tasks, records and timestamps are invented; no school links or PII."
+  }
+}
