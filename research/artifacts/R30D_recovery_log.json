@@ -1,0 +1,105 @@
+{
+  "investigated_at": "2026-10-25",
+  "kind": "synthetic process-crash SQL fixture; no live LMS/browser",
+  "python": "3.13.5",
+  "cases": 8,
+  "passed": 8,
+  "checks": [
+    {
+      "case": "before_send",
+      "result": "PASS",
+      "observed": {
+        "stage": "before_send",
+        "exit_code": 29,
+        "recovery": "UNKNOWN_REMOTE",
+        "status": "UNKNOWN_REMOTE",
+        "attempts": 1,
+        "receipt": null,
+        "remote_posts": 0
+      }
+    },
+    {
+      "case": "after_remote",
+      "result": "PASS",
+      "observed": {
+        "stage": "after_remote",
+        "exit_code": 29,
+        "recovery": "CONFIRMED",
+        "status": "CONFIRMED",
+        "attempts": 1,
+        "receipt": "remote-receipt-001",
+        "remote_posts": 1
+      }
+    },
+    {
+      "case": "after_ack",
+      "result": "PASS",
+      "observed": {
+        "stage": "after_ack",
+        "exit_code": 29,
+        "recovery": "CONFIRMED",
+        "status": "CONFIRMED",
+        "attempts": 1,
+        "receipt": "remote-receipt-001",
+        "remote_posts": 1
+      }
+    },
+    {
+      "case": "destination_unreachable",
+      "result": "PASS",
+      "observed": {
+        "stage": "after_remote",
+        "exit_code": 29,
+        "recovery": "UNKNOWN_REMOTE",
+        "status": "UNKNOWN_REMOTE",
+        "attempts": 1,
+        "receipt": null,
+        "remote_posts": 1
+      }
+    },
+    {
+      "case": "expired_browser_login",
+      "result": "PASS",
+      "observed": {
+        "stage": "after_remote",
+        "exit_code": 29,
+        "recovery": "LOGIN_REQUIRED",
+        "status": "LOGIN_REQUIRED",
+        "attempts": 1,
+        "receipt": null,
+        "remote_posts": 1
+      }
+    },
+    {
+      "case": "changed_requirements",
+      "result": "PASS",
+      "observed": {
+        "stage": "after_remote",
+        "exit_code": 29,
+        "recovery": "REAPPROVAL_REQUIRED",
+        "status": "REAPPROVAL_REQUIRED",
+        "attempts": 1,
+        "receipt": null,
+        "remote_posts": 1
+      }
+    },
+    {
+      "case": "partial_page_resume_dedup_stale_replay",
+      "result": "PASS",
+      "observed": {
+        "partial_count": 2,
+        "reconciled_count": 4,
+        "stale_version_preserved": 1,
+        "coverage_incomplete_during_partial": true
+      }
+    },
+    {
+      "case": "naive_replay_negative_control",
+      "result": "PASS",
+      "observed": {
+        "duplicate_remote_posts": 2,
+        "illustrative_only": true
+      }
+    }
+  ]
+}
